@@ -1,6 +1,6 @@
 """Wikibase Log Record"""
 
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Optional
 
 from fetch_data.api_data.constant import WIKIBASE_API_TIMESTAMP_FORMAT
@@ -24,7 +24,7 @@ class WikibaseLogRecord:
         self.id = record["logid"]
         self.log_date = datetime.strptime(
             record["timestamp"], WIKIBASE_API_TIMESTAMP_FORMAT
-        )
+        ).replace(tzinfo=UTC)
         self.user = record["user"] if "user" in record else None
         try:
             self.log_type = compile_log_type(record)
