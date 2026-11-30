@@ -409,6 +409,7 @@ class WikibaseStrawberryModel:
         def get_preloaded(attr: str):
             return getattr(model, attr) if attr in state.dict else None
 
+        api_quantity = get_preloaded("api_quantity_observations")
         connectivity = get_preloaded("connectivity_observations")
         external_identifier = get_preloaded("external_identifier_observations")
         log_month = get_preloaded("log_month_observations")
@@ -430,6 +431,14 @@ class WikibaseStrawberryModel:
             languages=WikibaseLanguageSetStrawberryModel.marshal(model),
             urls=WikibaseURLSetStrawberryModel.marshal(model),
             wikibase_type=model.wikibase_type or WikibaseType.UNKNOWN,
+            _api_quantity_observations=(
+                [
+                    WikibaseAPIQuantityObservationStrawberryModel.marshal(o)
+                    for o in api_quantity
+                ]
+                if api_quantity is not None
+                else None
+            ),
             _connectivity_observations=(
                 [
                     WikibaseConnectivityObservationStrawberryModel.marshal(o)
