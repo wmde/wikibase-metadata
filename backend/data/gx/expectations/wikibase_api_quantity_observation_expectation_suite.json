@@ -1,0 +1,29 @@
+{
+	"expectations": [
+		{
+			"id": "bf425eb5-0507-400e-abe3-36cf3507c968",
+			"kwargs": { "column": "total_items" },
+			"meta": {},
+			"severity": "critical",
+			"type": "expect_column_to_exist"
+		},
+		{
+			"id": "a655ff35-b95a-42c4-a289-86050b3d3ad4",
+			"kwargs": { "column": "total_lexemes" },
+			"meta": {},
+			"severity": "critical",
+			"type": "expect_column_to_exist"
+		},
+		{
+			"id": "1a7f16b0-4fa1-4293-828c-9e48fea996da",
+			"kwargs": { "column": "total_properties" },
+			"meta": {},
+			"severity": "critical",
+			"type": "expect_column_to_exist"
+		}
+	],
+	"id": "6503fc15-feff-49d8-a94d-0c2da8d02d11",
+	"meta": { "great_expectations_version": "1.25.0" },
+	"name": "wikibase_api_quantity_observation_expectation_suite",
+	"notes": null
+}

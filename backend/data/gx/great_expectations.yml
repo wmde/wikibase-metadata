@@ -454,5 +454,14 @@ fluent_datasources:
             partitioner:
         query: SELECT * FROM wikibase_software WHERE url IS NOT NULL AND NOT
           archived
+      wikibase_api_quantity_observation_table:
+        type: table
+        id: 33da3b54-3e07-4662-8a6d-e6496af3083f
+        batch_metadata: {}
+        batch_definitions:
+          FULL_TABLE:
+            id: 61db5212-083d-44d0-be5d-6fa46c2a6f8c
+            partitioner:
+        table_name: wikibase_api_quantity_observation
     connection_string: $DATABASE_URL_SYNC
 data_context_id: 14fd50bc-47c8-4033-9643-e60c471dc6c5
