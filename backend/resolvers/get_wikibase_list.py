@@ -1,6 +1,9 @@
 """Get Wikibase List"""
 
 from typing import Optional
+from collections import OrderedDict
+import json
+from time import monotonic
 
 from sqlalchemy import func, select
 from strawberry import Info
@@ -17,6 +20,12 @@ from model.strawberry.output import (
 from resolvers.util import get_filtered_wikibase_query, get_sorted_wikibase_query
 
 
+WIKIBASE_PAGE_CACHE_TTL = 60
+WIKIBASE_PAGE_CACHE_MAXSIZE = 500
+
+# Cache entries contain (expiry_time, Page).
+_wikibase_page_cache = OrderedDict()
+
 async def get_wikibase_page(
     page_number: PageNumberType,
     page_size: PageSizeType,
@@ -31,6 +40,15 @@ async def get_wikibase_page(
     )
     query = get_sorted_wikibase_query(query, sort_by)
 
+    cache_key = get_wikibase_page_cache_key(
+        query, page_number, page_size
+    )
+
+    cached_page = get_cached_wikibase_page(cache_key)
+
+    if cached_page is not None:
+        return cached_page
+
     async with get_async_session() as async_session:
         total_count = await async_session.scalar(
             # pylint: disable-next=not-callable
@@ -40,18 +58,27 @@ async def get_wikibase_page(
         if page_size == -1:
             paginated_query = query
         else:
-            paginated_query = query.offset((page_number - 1) * page_size).limit(
-                page_size
-            )
+            paginated_query = query.offset(
+                (page_number - 1) * page_size
+            ).limit(page_size)
 
-        results = (await async_session.scalars(paginated_query)).all()
+        results = (
+            await async_session.scalars(paginated_query)
+        ).all()
 
-        return Page.marshal(
+        page = Page.marshal(
             page_number,
             page_size,
             total_count,
-            [WikibaseStrawberryModel.marshal(c) for c in results],
+            [
+                WikibaseStrawberryModel.marshal(c)
+                for c in results
+            ],
         )
+
+    cache_wikibase_page(cache_key, page)
+
+    return page
 
 
 def compile_selected_fields(info: Info) -> list[str]:
@@ -76,3 +103,59 @@ def compile_selected_fields(info: Info) -> list[str]:
             raise NotImplementedError(selection)
 
     return results
+
+def get_wikibase_page_cache_key(query, page_number, page_size):
+    """Create a cache key from the SQL query and pagination."""
+
+    compiled_query = query.compile()
+
+    return json.dumps(
+        {
+            "query": compiled_query.string,
+            "params": compiled_query.params,
+            "page_number": page_number,
+            "page_size": page_size,
+        },
+        sort_keys=True,
+        default=str,
+    )
+
+
+def get_cached_wikibase_page(cache_key):
+    """Get a cached page if it exists and has not expired."""
+
+    cached_entry = _wikibase_page_cache.get(cache_key)
+
+    if cached_entry is None:
+        return None
+
+    expiry_time, page = cached_entry
+
+    if monotonic() >= expiry_time:
+        del _wikibase_page_cache[cache_key]
+        return None
+
+    # Mark the entry as recently used.
+    _wikibase_page_cache.move_to_end(cache_key)
+
+    return page
+
+
+def cache_wikibase_page(cache_key, page):
+    """Store a page in the cache."""
+
+    _wikibase_page_cache[cache_key] = (
+        monotonic() + WIKIBASE_PAGE_CACHE_TTL,
+        page,
+    )
+
+    _wikibase_page_cache.move_to_end(cache_key)
+
+    while len(_wikibase_page_cache) > WIKIBASE_PAGE_CACHE_MAXSIZE:
+        _wikibase_page_cache.popitem(last=False)
+
+
+def clear_wikibase_page_cache():
+    """Clear all cached Wikibase pages."""
+
+    _wikibase_page_cache.clear()
