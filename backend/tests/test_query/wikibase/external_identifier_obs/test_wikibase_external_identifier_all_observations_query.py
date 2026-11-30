@@ -1,6 +1,6 @@
 """Test Wikibase All External Identifier Observations"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -48,7 +48,7 @@ async def wikibase_with_two_ei_observations(db_session):
         obs1 = WikibaseExternalIdentifierObservationModel()
         obs1.wikibase_id = wikibase.id
         obs1.returned_data = True
-        obs1.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs1.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         obs1.total_external_identifier_properties = 16
         obs1.total_external_identifier_statements = 32
         obs1.total_url_properties = 64
@@ -60,7 +60,7 @@ async def wikibase_with_two_ei_observations(db_session):
         obs2 = WikibaseExternalIdentifierObservationModel()
         obs2.wikibase_id = wikibase.id
         obs2.returned_data = False
-        obs2.observation_date = datetime(2024, 3, 2, tzinfo=timezone.utc)
+        obs2.observation_date = datetime(2024, 3, 2, tzinfo=UTC)
         obs2.total_external_identifier_properties = 1
         obs2.total_external_identifier_statements = 2
         obs2.total_url_properties = None

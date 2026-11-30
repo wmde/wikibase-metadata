@@ -1,6 +1,6 @@
 """Test Aggregate Recent Changes Query"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -44,15 +44,15 @@ async def wikibases_with_recent_changes(db_session):  # pylint: disable=unused-a
         obs = WikibaseRecentChangesObservationModel()
         obs.wikibase_id = wikibase.id
         obs.returned_data = True
-        obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         obs.human_change_count = 10
         obs.human_change_user_count = 5
         obs.human_change_active_user_count = 1
         obs.bot_change_count = 6
         obs.bot_change_user_count = 2
         obs.bot_change_active_user_count = 1
-        obs.first_change_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
-        obs.last_change_date = datetime(2024, 3, 5, tzinfo=timezone.utc)
+        obs.first_change_date = datetime(2024, 3, 1, tzinfo=UTC)
+        obs.last_change_date = datetime(2024, 3, 5, tzinfo=UTC)
         session.add(obs)
 
         wikibase_suite = WikibaseModel(
@@ -70,15 +70,15 @@ async def wikibases_with_recent_changes(db_session):  # pylint: disable=unused-a
         suite_obs = WikibaseRecentChangesObservationModel()
         suite_obs.wikibase_id = wikibase_suite.id
         suite_obs.returned_data = True
-        suite_obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        suite_obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         suite_obs.human_change_count = 10
         suite_obs.human_change_user_count = 5
         suite_obs.human_change_active_user_count = 1
         suite_obs.bot_change_count = 6
         suite_obs.bot_change_user_count = 2
         suite_obs.bot_change_active_user_count = 1
-        suite_obs.first_change_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
-        suite_obs.last_change_date = datetime(2024, 3, 5, tzinfo=timezone.utc)
+        suite_obs.first_change_date = datetime(2024, 3, 1, tzinfo=UTC)
+        suite_obs.last_change_date = datetime(2024, 3, 5, tzinfo=UTC)
         session.add(suite_obs)
         await session.flush()
 

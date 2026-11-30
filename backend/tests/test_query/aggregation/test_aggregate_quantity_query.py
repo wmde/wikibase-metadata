@@ -1,6 +1,6 @@
 """Test Aggregate Quantity Query"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -44,7 +44,7 @@ async def wikibases_with_quantity_observation(
         obs = WikibaseQuantityObservationModel()
         obs.wikibase_id = wikibase.id
         obs.returned_data = True
-        obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         obs.total_items = 2
         obs.total_lexemes = 4
         obs.total_properties = 1
@@ -67,7 +67,7 @@ async def wikibases_with_quantity_observation(
         suite_obs = WikibaseQuantityObservationModel()
         suite_obs.wikibase_id = wikibase_suite.id
         suite_obs.returned_data = True
-        suite_obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        suite_obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         suite_obs.total_items = 10
         suite_obs.total_lexemes = 0
         suite_obs.total_properties = 5

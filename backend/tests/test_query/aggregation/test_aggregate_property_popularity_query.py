@@ -1,6 +1,6 @@
 """Test Aggregate Property Popularity Query"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -66,7 +66,7 @@ async def wikibases_with_property_popularity(
         obs = WikibasePropertyPopularityObservationModel()
         obs.wikibase_id = wikibase.id
         obs.returned_data = True
-        obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         session.add(obs)
         await session.flush()
         await session.refresh(obs)
@@ -102,7 +102,7 @@ async def wikibases_with_property_popularity(
         suite_obs = WikibasePropertyPopularityObservationModel()
         suite_obs.wikibase_id = wikibase_suite.id
         suite_obs.returned_data = True
-        suite_obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        suite_obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         session.add(suite_obs)
         await session.flush()
         await session.refresh(suite_obs)

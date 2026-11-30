@@ -1,6 +1,6 @@
 """Test Wikibase All Connectivity Observations Query"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from freezegun import freeze_time
 import pytest
@@ -56,7 +56,7 @@ async def wikibase_with_connectivity_observations(db_session):
         obs1 = WikibaseConnectivityObservationModel()
         obs1.wikibase_id = wikibase.id
         obs1.returned_data = True
-        obs1.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs1.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         obs1.returned_links = 0
         obs1.connectivity = None
         obs1.average_connected_distance = None
@@ -68,7 +68,7 @@ async def wikibase_with_connectivity_observations(db_session):
         obs2 = WikibaseConnectivityObservationModel()
         obs2.wikibase_id = wikibase.id
         obs2.returned_data = True
-        obs2.observation_date = datetime(2024, 3, 2, tzinfo=timezone.utc)
+        obs2.observation_date = datetime(2024, 3, 2, tzinfo=UTC)
         obs2.returned_links = 1
         obs2.connectivity = 1 / 4
         obs2.average_connected_distance = 1.0
@@ -96,7 +96,7 @@ async def wikibase_with_connectivity_observations(db_session):
         obs3 = WikibaseConnectivityObservationModel()
         obs3.wikibase_id = wikibase.id
         obs3.returned_data = False
-        obs3.observation_date = datetime(2024, 3, 3, tzinfo=timezone.utc)
+        obs3.observation_date = datetime(2024, 3, 3, tzinfo=UTC)
         session.add(obs3)
         await session.flush()
         await session.refresh(obs3)

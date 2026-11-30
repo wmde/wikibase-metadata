@@ -1,6 +1,6 @@
 """Test Wikibase All Statistics Observations"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -46,7 +46,7 @@ async def wikibase_with_three_statistics_observations(db_session):
         obs0 = WikibaseStatisticsObservationModel()
         obs0.wikibase_id = wikibase.id
         obs0.returned_data = False
-        obs0.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs0.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         session.add(obs0)
         await session.flush()
         await session.refresh(obs0)
@@ -54,7 +54,7 @@ async def wikibase_with_three_statistics_observations(db_session):
         obs1 = WikibaseStatisticsObservationModel()
         obs1.wikibase_id = wikibase.id
         obs1.returned_data = True
-        obs1.observation_date = datetime(2024, 3, 2, tzinfo=timezone.utc)
+        obs1.observation_date = datetime(2024, 3, 2, tzinfo=UTC)
         obs1.total_pages = 12655622
         obs1.content_pages = 851723
         obs1.total_files = 30
@@ -70,7 +70,7 @@ async def wikibase_with_three_statistics_observations(db_session):
         obs2 = WikibaseStatisticsObservationModel()
         obs2.wikibase_id = wikibase.id
         obs2.returned_data = False
-        obs2.observation_date = datetime(2024, 3, 3, tzinfo=timezone.utc)
+        obs2.observation_date = datetime(2024, 3, 3, tzinfo=UTC)
         session.add(obs2)
         await session.flush()
         await session.refresh(obs2)

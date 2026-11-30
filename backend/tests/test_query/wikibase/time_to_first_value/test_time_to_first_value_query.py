@@ -1,6 +1,6 @@
 """Test Recent Changes Observation Query"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -57,18 +57,16 @@ async def wikibase_with_ttfv_observation(db_session):
 
         observation = WikibaseTimeToFirstValueObservationModel(wikibase_id=wikibase.id)
         observation.returned_data = True
-        observation.initiation_date = datetime(
-            2012, 10, 26, 20, 5, 9, tzinfo=timezone.utc
-        )
+        observation.initiation_date = datetime(2012, 10, 26, 20, 5, 9, tzinfo=UTC)
         session.add(observation)
         await session.flush()
         await session.refresh(observation)
 
         item_dates = [
-            (1, datetime(2012, 10, 29, 18, 18, 48, tzinfo=timezone.utc)),
-            (15, datetime(2012, 10, 29, 17, 3, 21, tzinfo=timezone.utc)),
-            (100, datetime(2012, 10, 29, 21, 48, 13, tzinfo=timezone.utc)),
-            (1001, datetime(2013, 8, 11, 4, 55, 58, tzinfo=timezone.utc)),
+            (1, datetime(2012, 10, 29, 18, 18, 48, tzinfo=UTC)),
+            (15, datetime(2012, 10, 29, 17, 3, 21, tzinfo=UTC)),
+            (100, datetime(2012, 10, 29, 21, 48, 13, tzinfo=UTC)),
+            (1001, datetime(2013, 8, 11, 4, 55, 58, tzinfo=UTC)),
         ]
 
         item_date_ids = []

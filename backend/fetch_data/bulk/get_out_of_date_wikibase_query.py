@@ -1,6 +1,6 @@
 """Get Out of Date Wikibase Queries"""
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from sqlalchemy import Select, and_, not_, or_
 from fetch_data.bulk.get_wikibase_query import (
     get_connectivity_obs_wikibases_query,
@@ -43,14 +43,14 @@ def get_wikibase_with_out_of_date_connectivity_obs_query() -> (
                 or_(
                     WikibaseConnectivityObservationModel.observation_date
                     > (
-                        datetime.now(tz=timezone.utc)
+                        datetime.now(tz=UTC)
                         - timedelta(weeks=1, hours=SAFE_HOUR_MARGIN)
                     ),
                     and_(
                         WikibaseConnectivityObservationModel.returned_data,
                         WikibaseConnectivityObservationModel.observation_date
                         > (
-                            datetime.now(tz=timezone.utc)
+                            datetime.now(tz=UTC)
                             - timedelta(weeks=4, hours=SAFE_HOUR_MARGIN)
                         ),
                     ),
@@ -74,14 +74,14 @@ def get_wikibase_with_out_of_date_external_identifier_obs_query() -> (
                 or_(
                     WikibaseExternalIdentifierObservationModel.observation_date
                     > (
-                        datetime.now(tz=timezone.utc)
+                        datetime.now(tz=UTC)
                         - timedelta(weeks=1, hours=SAFE_HOUR_MARGIN)
                     ),
                     and_(
                         WikibaseExternalIdentifierObservationModel.returned_data,
                         WikibaseExternalIdentifierObservationModel.observation_date
                         > (
-                            datetime.now(tz=timezone.utc)
+                            datetime.now(tz=UTC)
                             - timedelta(weeks=4, hours=SAFE_HOUR_MARGIN)
                         ),
                     ),
@@ -105,14 +105,14 @@ def get_wikibase_with_out_of_date_log_first_obs_query() -> Select[tuple[Wikibase
                     or_(
                         WikibaseLogMonthObservationModel.observation_date
                         > (
-                            datetime.now(tz=timezone.utc)
+                            datetime.now(tz=UTC)
                             - timedelta(weeks=40, hours=SAFE_HOUR_MARGIN)
                         ),
                         and_(
                             WikibaseLogMonthObservationModel.returned_data,
                             WikibaseLogMonthObservationModel.observation_date
                             > (
-                                datetime.now(tz=timezone.utc)
+                                datetime.now(tz=UTC)
                                 - timedelta(weeks=52, hours=SAFE_HOUR_MARGIN)
                             ),
                         ),
@@ -137,14 +137,14 @@ def get_wikibase_with_out_of_date_log_last_obs_query() -> Select[tuple[WikibaseM
                     or_(
                         WikibaseLogMonthObservationModel.observation_date
                         > (
-                            datetime.now(tz=timezone.utc)
+                            datetime.now(tz=UTC)
                             - timedelta(weeks=1, hours=SAFE_HOUR_MARGIN)
                         ),
                         and_(
                             WikibaseLogMonthObservationModel.returned_data,
                             WikibaseLogMonthObservationModel.observation_date
                             > (
-                                datetime.now(tz=timezone.utc)
+                                datetime.now(tz=UTC)
                                 - timedelta(weeks=4, hours=SAFE_HOUR_MARGIN)
                             ),
                         ),
@@ -169,14 +169,14 @@ def get_wikibase_with_out_of_date_property_popularity_obs_query() -> (
                 or_(
                     WikibasePropertyPopularityObservationModel.observation_date
                     > (
-                        datetime.now(tz=timezone.utc)
+                        datetime.now(tz=UTC)
                         - timedelta(weeks=1, hours=SAFE_HOUR_MARGIN)
                     ),
                     and_(
                         WikibasePropertyPopularityObservationModel.returned_data,
                         WikibasePropertyPopularityObservationModel.observation_date
                         > (
-                            datetime.now(tz=timezone.utc)
+                            datetime.now(tz=UTC)
                             - timedelta(weeks=4, hours=SAFE_HOUR_MARGIN)
                         ),
                     ),
@@ -198,14 +198,14 @@ def get_wikibase_with_out_of_date_quantity_obs_query() -> Select[tuple[WikibaseM
                 or_(
                     WikibaseQuantityObservationModel.observation_date
                     > (
-                        datetime.now(tz=timezone.utc)
+                        datetime.now(tz=UTC)
                         - timedelta(weeks=1, hours=SAFE_HOUR_MARGIN)
                     ),
                     and_(
                         WikibaseQuantityObservationModel.returned_data,
                         WikibaseQuantityObservationModel.observation_date
                         > (
-                            datetime.now(tz=timezone.utc)
+                            datetime.now(tz=UTC)
                             - timedelta(weeks=4, hours=SAFE_HOUR_MARGIN)
                         ),
                     ),
@@ -229,14 +229,14 @@ def get_wikibase_with_out_of_date_recent_changes_obs_query() -> (
                 or_(
                     WikibaseRecentChangesObservationModel.observation_date
                     > (
-                        datetime.now(tz=timezone.utc)
+                        datetime.now(tz=UTC)
                         - timedelta(weeks=1, hours=SAFE_HOUR_MARGIN)
                     ),
                     and_(
                         WikibaseRecentChangesObservationModel.returned_data,
                         WikibaseRecentChangesObservationModel.observation_date
                         > (
-                            datetime.now(tz=timezone.utc)
+                            datetime.now(tz=UTC)
                             - timedelta(weeks=4, hours=SAFE_HOUR_MARGIN)
                         ),
                     ),
@@ -258,14 +258,14 @@ def get_wikibase_with_out_of_date_software_obs_query() -> Select[tuple[WikibaseM
                 or_(
                     WikibaseSoftwareVersionObservationModel.observation_date
                     > (
-                        datetime.now(tz=timezone.utc)
+                        datetime.now(tz=UTC)
                         - timedelta(weeks=1, hours=SAFE_HOUR_MARGIN)
                     ),
                     and_(
                         WikibaseSoftwareVersionObservationModel.returned_data,
                         WikibaseSoftwareVersionObservationModel.observation_date
                         > (
-                            datetime.now(tz=timezone.utc)
+                            datetime.now(tz=UTC)
                             - timedelta(weeks=4, hours=SAFE_HOUR_MARGIN)
                         ),
                     ),
@@ -287,14 +287,14 @@ def get_wikibase_with_out_of_date_stats_obs_query() -> Select[tuple[WikibaseMode
                 or_(
                     WikibaseStatisticsObservationModel.observation_date
                     > (
-                        datetime.now(tz=timezone.utc)
+                        datetime.now(tz=UTC)
                         - timedelta(weeks=1, hours=SAFE_HOUR_MARGIN)
                     ),
                     and_(
                         WikibaseStatisticsObservationModel.returned_data,
                         WikibaseStatisticsObservationModel.observation_date
                         > (
-                            datetime.now(tz=timezone.utc)
+                            datetime.now(tz=UTC)
                             - timedelta(weeks=4, hours=SAFE_HOUR_MARGIN)
                         ),
                     ),
@@ -318,14 +318,14 @@ def get_wikibase_with_out_of_date_time_to_first_value_obs_query() -> (
                 or_(
                     WikibaseTimeToFirstValueObservationModel.observation_date
                     > (
-                        datetime.now(tz=timezone.utc)
+                        datetime.now(tz=UTC)
                         - timedelta(weeks=40, hours=SAFE_HOUR_MARGIN)
                     ),
                     and_(
                         WikibaseTimeToFirstValueObservationModel.returned_data,
                         WikibaseTimeToFirstValueObservationModel.observation_date
                         > (
-                            datetime.now(tz=timezone.utc)
+                            datetime.now(tz=UTC)
                             - timedelta(weeks=52, hours=SAFE_HOUR_MARGIN)
                         ),
                     ),
@@ -347,14 +347,14 @@ def get_wikibase_with_out_of_date_user_obs_query() -> Select[tuple[WikibaseModel
                 or_(
                     WikibaseUserObservationModel.observation_date
                     > (
-                        datetime.now(tz=timezone.utc)
+                        datetime.now(tz=UTC)
                         - timedelta(weeks=1, hours=SAFE_HOUR_MARGIN)
                     ),
                     and_(
                         WikibaseUserObservationModel.returned_data,
                         WikibaseUserObservationModel.observation_date
                         > (
-                            datetime.now(tz=timezone.utc)
+                            datetime.now(tz=UTC)
                             - timedelta(weeks=4, hours=SAFE_HOUR_MARGIN)
                         ),
                     ),

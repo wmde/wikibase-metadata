@@ -1,6 +1,6 @@
 """Test create_ttfv_observation"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 import re
 
 import pytest
@@ -91,9 +91,7 @@ async def test_create_ttfv_observation_success(
                 == wikibase_with_script_path.id
             )
         )
-        assert after.initiation_date == datetime(
-            2026, 11, 19, 0, 0, 0, tzinfo=timezone.utc
-        )
+        assert after.initiation_date == datetime(2026, 11, 19, 0, 0, 0, tzinfo=UTC)
         assert len(after.item_date_models) == 5
 
 
@@ -169,7 +167,5 @@ async def test_create_ttfv_observation_success_missing_values(
                 == wikibase_with_script_path.id
             )
         )
-        assert after.initiation_date == datetime(
-            2026, 11, 19, 0, 0, 0, tzinfo=timezone.utc
-        )
+        assert after.initiation_date == datetime(2026, 11, 19, 0, 0, 0, tzinfo=UTC)
         assert len(after.item_date_models) == 4

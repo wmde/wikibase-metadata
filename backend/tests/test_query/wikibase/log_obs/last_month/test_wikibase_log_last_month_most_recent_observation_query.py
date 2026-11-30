@@ -1,6 +1,6 @@
 """Test Wikibase Most Recent Log Observation"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from freezegun import freeze_time
 import pytest
@@ -53,7 +53,7 @@ async def wikibase_with_log_observation(db_session):
             wikibase_id=wikibase.id, first_month=False
         )
         observation.returned_data = True
-        observation.observation_date = datetime(2024, 3, 3, tzinfo=timezone.utc)
+        observation.observation_date = datetime(2024, 3, 3, tzinfo=UTC)
         observation.first_log_date = None
         observation.last_log_date = None
         observation.log_count = 0
