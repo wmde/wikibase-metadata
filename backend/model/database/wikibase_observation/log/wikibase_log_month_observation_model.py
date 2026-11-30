@@ -78,7 +78,7 @@ class WikibaseLogMonthObservationModel(ModelBase, WikibaseObservationModel):
     def __init__(self, wikibase_id: int, first_month: bool):
         self.wikibase_id = wikibase_id
         self.first_month = first_month
-        self.observation_date = datetime.now(tz=UTC)
+        self.observation_date = datetime.now(UTC)
 
     def __str__(self) -> str:
         return (
