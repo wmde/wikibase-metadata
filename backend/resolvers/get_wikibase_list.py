@@ -19,12 +19,12 @@ from model.strawberry.output import (
 )
 from resolvers.util import get_filtered_wikibase_query, get_sorted_wikibase_query
 
-
 WIKIBASE_PAGE_CACHE_TTL = 60
 WIKIBASE_PAGE_CACHE_MAXSIZE = 500
 
 # Cache entries contain (expiry_time, Page).
 _wikibase_page_cache = OrderedDict()
+
 
 async def get_wikibase_page(
     page_number: PageNumberType,
@@ -40,9 +40,7 @@ async def get_wikibase_page(
     )
     query = get_sorted_wikibase_query(query, sort_by)
 
-    cache_key = get_wikibase_page_cache_key(
-        query, page_number, page_size
-    )
+    cache_key = get_wikibase_page_cache_key(query, page_number, page_size)
 
     cached_page = get_cached_wikibase_page(cache_key)
 
@@ -58,22 +56,17 @@ async def get_wikibase_page(
         if page_size == -1:
             paginated_query = query
         else:
-            paginated_query = query.offset(
-                (page_number - 1) * page_size
-            ).limit(page_size)
+            paginated_query = query.offset((page_number - 1) * page_size).limit(
+                page_size
+            )
 
-        results = (
-            await async_session.scalars(paginated_query)
-        ).all()
+        results = (await async_session.scalars(paginated_query)).all()
 
         page = Page.marshal(
             page_number,
             page_size,
             total_count,
-            [
-                WikibaseStrawberryModel.marshal(c)
-                for c in results
-            ],
+            [WikibaseStrawberryModel.marshal(c) for c in results],
         )
 
     cache_wikibase_page(cache_key, page)
@@ -103,6 +96,7 @@ def compile_selected_fields(info: Info) -> list[str]:
             raise NotImplementedError(selection)
 
     return results
+
 
 def get_wikibase_page_cache_key(query, page_number, page_size):
     """Create a cache key from the SQL query and pagination."""

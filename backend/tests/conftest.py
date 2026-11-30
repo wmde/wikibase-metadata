@@ -21,6 +21,7 @@ from model.database import (
     WikibaseUserObservationModel,
 )
 from model.enum import WikibaseLogType, WikibaseUserType, WikibaseType
+from resolvers.get_wikibase_list import clear_wikibase_page_cache
 
 load_dotenv()
 
@@ -396,3 +397,14 @@ async def wikibase_with_user_observation(
         await session.flush()
 
         return wikibase.id, observation.id
+
+
+@pytest.fixture(autouse=True)
+def clear_wikibase_page_cache_fixture():
+    """Clear the Wikibase page cache between tests."""
+
+    clear_wikibase_page_cache()
+
+    yield
+
+    clear_wikibase_page_cache()
