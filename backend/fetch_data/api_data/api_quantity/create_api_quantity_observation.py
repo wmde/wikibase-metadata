@@ -46,15 +46,6 @@ async def create_api_quantity_observation(wikibase_id: int):
         try:
             namespaces = await get_namespaces(api_url=wikibase.action_api_url())
 
-            item_namespace_id = parse_namespace(
-                namespaces, prop="defaultcontentmodel", value="wikibase-item"
-            )
-            if item_namespace_id is not None:
-                observation.total_items = await fetch_total_page_count(
-                    api_url=wikibase.action_api_url(), namespace_id=item_namespace_id
-                )
-                observation.returned_data = True
-
             lexeme_namespace_id = parse_namespace(
                 namespaces, prop="defaultcontentmodel", value="wikibase-lexeme"
             )
@@ -62,7 +53,6 @@ async def create_api_quantity_observation(wikibase_id: int):
                 observation.total_lexemes = await fetch_total_page_count(
                     api_url=wikibase.action_api_url(), namespace_id=lexeme_namespace_id
                 )
-                observation.returned_data = True
 
             property_namespace_id = parse_namespace(
                 namespaces, prop="defaultcontentmodel", value="wikibase-property"
@@ -72,7 +62,14 @@ async def create_api_quantity_observation(wikibase_id: int):
                     api_url=wikibase.action_api_url(),
                     namespace_id=property_namespace_id,
                 )
-                observation.returned_data = True
+
+            item_namespace_id = parse_namespace(
+                namespaces, prop="defaultcontentmodel", value="wikibase-item"
+            )
+            if item_namespace_id is not None:
+                observation.total_items = await fetch_total_page_count(
+                    api_url=wikibase.action_api_url(), namespace_id=item_namespace_id
+                )
 
         except (
             APIError,
@@ -85,11 +82,15 @@ async def create_api_quantity_observation(wikibase_id: int):
             TooManyRedirects,
         ):
             logger.error("SuspectWikibaseOfflineError", extra={"wikibase": wikibase.id})
-            observation.returned_data = False
 
         except (ChunkedEncodingError, IncompleteRead, JSONDecodeError, ProtocolError):
             logger.warning("APIQuantityDataError", extra={"wikibase": wikibase.id})
-            observation.returned_data = False
+
+        observation.returned_data = (
+            observation.total_items is not None
+            or observation.total_lexemes is not None
+            or observation.total_properties is not None
+        )
 
         wikibase.api_quantity_observations.append(observation)
 

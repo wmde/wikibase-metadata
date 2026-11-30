@@ -32,8 +32,8 @@ class WikibaseAPIQuantityObservationStrawberryModel(WikibaseObservationStrawberr
 
         if model.returned_data and (
             model.total_items is None
-            or model.total_lexemes is None
-            or model.total_properties is None
+            and model.total_lexemes is None
+            and model.total_properties is None
         ):
             raise ValueError(
                 f"Quantity Observation {model.id}: Expected totals when observation returned data"
