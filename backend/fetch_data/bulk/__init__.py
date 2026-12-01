@@ -1,6 +1,7 @@
 """Bulk Update Wikibases"""
 
 from fetch_data.bulk.update_all import (
+    update_all_api_quantity_observations,
     update_all_connectivity_observations,
     update_all_external_identifier_observations,
     update_all_log_observations,

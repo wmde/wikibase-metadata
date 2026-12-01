@@ -9,6 +9,7 @@ from fetch_data.api_data import (
     create_user_observation,
 )
 from fetch_data.bulk import (
+    update_all_api_quantity_observations,
     update_all_connectivity_observations,
     update_all_external_identifier_observations,
     update_all_log_observations,
