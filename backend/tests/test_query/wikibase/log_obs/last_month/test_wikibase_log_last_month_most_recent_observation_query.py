@@ -70,7 +70,7 @@ async def wikibase_with_log_observation(db_session):
     return wikibase_id, observation_id
 
 
-@freeze_time(datetime(2024, 4, 1, tzinfo=timezone.utc))
+@freeze_time(datetime(2024, 4, 1, tzinfo=UTC))
 @pytest.mark.asyncio
 @pytest.mark.log
 @pytest.mark.query
