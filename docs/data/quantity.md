@@ -11,8 +11,8 @@ For each of those retrieved, we query the `allpages` endpoint for all pages with
 ##### Example Query:
 
 ```graphql
-query MyQuery {
-	wikibase(wikibaseId: 43) {
+query MyQuery($wikibaseId: Int!) {
+	wikibase(wikibaseId: $wikibaseId) {
 		id
 		apiQuantityObservations {
 			mostRecent {
