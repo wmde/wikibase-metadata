@@ -1,6 +1,6 @@
 """Test Wikibase List"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -76,7 +76,7 @@ async def extension_software_data(db_session):
                 software_name=ext["name"],
             )
             software.url = ext["url"]
-            software.data_fetched = datetime(2024, 3, 1, tzinfo=timezone.utc)
+            software.data_fetched = datetime(2024, 3, 1, tzinfo=UTC)
             software.archived = ext["archived"]
             software.description = ext["description"]
             software.latest_version = ext["latest_version"]

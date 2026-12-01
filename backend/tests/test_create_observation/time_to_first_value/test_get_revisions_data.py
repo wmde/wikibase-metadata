@@ -1,6 +1,6 @@
 """Test fetch revision data"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -49,4 +49,4 @@ async def test_get_revisions_data_full_data(wikibase_with_script_path, mocker):
 
     assert results[0].id == 5
     assert results[0].title == "Item:Q1"
-    assert results[0].log_date == datetime(2026, 11, 19, 0, 0, 1, tzinfo=timezone.utc)
+    assert results[0].log_date == datetime(2026, 11, 19, 0, 0, 1, tzinfo=UTC)

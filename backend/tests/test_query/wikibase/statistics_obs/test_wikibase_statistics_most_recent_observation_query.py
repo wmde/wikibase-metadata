@@ -1,6 +1,6 @@
 """Test Wikibase Most Recent Statistics Observation Query"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -46,7 +46,7 @@ async def wikibase_with_statistics(db_session):
         obs = WikibaseStatisticsObservationModel()
         obs.wikibase_id = wikibase.id
         obs.returned_data = True
-        obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         obs.total_pages = 12655622
         obs.content_pages = 851723
         obs.total_files = 30

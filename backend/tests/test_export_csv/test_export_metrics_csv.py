@@ -1,6 +1,6 @@
 """Test Export Metrics CSV"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 import re
 
 import pytest
@@ -113,7 +113,7 @@ async def wikibases(db_session):  # pylint: disable=too-many-locals, too-many-st
         quantity_obs = WikibaseQuantityObservationModel()
         quantity_obs.wikibase_id = primary_wikibase_id
         quantity_obs.returned_data = True
-        quantity_obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        quantity_obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         quantity_obs.total_items = 100
         quantity_obs.total_lexemes = 10
         quantity_obs.total_properties = 20
@@ -123,7 +123,7 @@ async def wikibases(db_session):  # pylint: disable=too-many-locals, too-many-st
         ei_obs = WikibaseExternalIdentifierObservationModel()
         ei_obs.wikibase_id = primary_wikibase_id
         ei_obs.returned_data = True
-        ei_obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        ei_obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         ei_obs.total_external_identifier_properties = 5
         ei_obs.total_external_identifier_statements = 50
         ei_obs.total_url_properties = 3
@@ -133,9 +133,9 @@ async def wikibases(db_session):  # pylint: disable=too-many-locals, too-many-st
         rc_obs = WikibaseRecentChangesObservationModel()
         rc_obs.wikibase_id = primary_wikibase_id
         rc_obs.returned_data = True
-        rc_obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
-        rc_obs.first_change_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
-        rc_obs.last_change_date = datetime(2024, 3, 5, tzinfo=timezone.utc)
+        rc_obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
+        rc_obs.first_change_date = datetime(2024, 3, 1, tzinfo=UTC)
+        rc_obs.last_change_date = datetime(2024, 3, 5, tzinfo=UTC)
         rc_obs.human_change_count = 10
         rc_obs.human_change_user_count = 5
         rc_obs.human_change_active_user_count = 1
@@ -161,7 +161,7 @@ async def wikibases(db_session):  # pylint: disable=too-many-locals, too-many-st
         sv_obs = WikibaseSoftwareVersionObservationModel()
         sv_obs.wikibase_id = primary_wikibase_id
         sv_obs.returned_data = True
-        sv_obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        sv_obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         session.add(sv_obs)
         await session.flush()
         await session.refresh(sv_obs)
