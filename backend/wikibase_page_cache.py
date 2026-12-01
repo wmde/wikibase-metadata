@@ -1,3 +1,5 @@
+"""Wikibase Page Cache"""
+
 from collections import OrderedDict
 import json
 from time import monotonic
