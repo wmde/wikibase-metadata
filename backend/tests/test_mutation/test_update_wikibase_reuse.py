@@ -40,9 +40,9 @@ mutation MyMutation($wikibaseId: Int!, $reuse: Boolean!) {
 
 
 @pytest.fixture
-async def wikibase(db_session):
+async def wikibase(clear_wikibase_page_cache_fixture):
     """Create a test wikibase"""
-    async with AsyncSession(bind=db_session) as session:
+    async with AsyncSession(bind=clear_wikibase_page_cache_fixture) as session:
         wikibase = WikibaseModel(
             wikibase_name="Test Wikibase",
             base_url="https://example.com",
@@ -55,9 +55,9 @@ async def wikibase(db_session):
 
 
 @pytest.fixture
-async def wikibases_mixed_reuse(db_session):
+async def wikibases_mixed_reuse(clear_wikibase_page_cache_fixture):
     """Create wikibases with mixed reuse flags - 3 reuse=True, 2 reuse=False"""
-    async with AsyncSession(bind=db_session) as session:
+    async with AsyncSession(bind=clear_wikibase_page_cache_fixture) as session:
         for i in range(3):
             wikibase = WikibaseModel(
                 wikibase_name=f"Reuse True Wikibase {i}",
@@ -82,9 +82,9 @@ async def wikibases_mixed_reuse(db_session):
 
 
 @pytest.fixture
-async def wikibase_reuse_false_fixture(db_session):
+async def wikibase_reuse_false_fixture(clear_wikibase_page_cache_fixture):
     """Create wikibases"""
-    async with AsyncSession(bind=db_session) as session:
+    async with AsyncSession(bind=clear_wikibase_page_cache_fixture) as session:
         for i in range(2):
             wikibase = WikibaseModel(
                 wikibase_name=f"Reuse False Wikibase {i}",

@@ -400,7 +400,7 @@ async def wikibase_with_user_observation(
 
 
 @pytest.fixture(autouse=True)
-def clear_wikibase_page_cache_fixture():
+def clear_wikibase_page_cache_fixture(db_session):
     """Clear the Wikibase page cache between tests."""
 
     clear_wikibase_page_cache()
