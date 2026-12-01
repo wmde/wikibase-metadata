@@ -20,6 +20,7 @@ from fetch_data.bulk import (
     update_all_stats_observations,
     update_all_time_to_first_value_observations,
     update_all_user_observations,
+    update_out_of_date_api_quantity_observations,
     update_out_of_date_connectivity_observations,
     update_out_of_date_external_identifier_observations,
     update_out_of_date_log_first_observations,

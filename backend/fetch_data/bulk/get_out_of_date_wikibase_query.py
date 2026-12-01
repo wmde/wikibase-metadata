@@ -3,6 +3,7 @@
 from datetime import UTC, datetime, timedelta
 from sqlalchemy import Select, and_, not_, or_
 from fetch_data.bulk.get_wikibase_query import (
+    get_api_quantity_obs_wikibases_query,
     get_connectivity_obs_wikibases_query,
     get_external_identifier_obs_wikibases_query,
     get_log_obs_wikibases_query,
@@ -15,6 +16,7 @@ from fetch_data.bulk.get_wikibase_query import (
     get_user_obs_wikibases_query,
 )
 from model.database import (
+    WikibaseAPIQuantityObservationModel,
     WikibaseConnectivityObservationModel,
     WikibaseExternalIdentifierObservationModel,
     WikibaseLogMonthObservationModel,
@@ -29,6 +31,34 @@ from model.database import (
 )
 
 SAFE_HOUR_MARGIN = -6
+
+
+def get_wikibase_with_out_of_date_api_quantity_obs_query() -> (
+    Select[tuple[WikibaseModel]]
+):
+    """Query Wikibases with Out of Date API Quantity Observations"""
+
+    base_query = get_api_quantity_obs_wikibases_query()
+    query = base_query.where(
+        not_(
+            WikibaseModel.api_quantity_observations.any(
+                or_(
+                    WikibaseAPIQuantityObservationModel.observation_date
+                    > (datetime.now(UTC) - timedelta(weeks=1, hours=SAFE_HOUR_MARGIN)),
+                    and_(
+                        WikibaseAPIQuantityObservationModel.returned_data,
+                        WikibaseAPIQuantityObservationModel.observation_date
+                        > (
+                            datetime.now(UTC)
+                            - timedelta(weeks=4, hours=SAFE_HOUR_MARGIN)
+                        ),
+                    ),
+                )
+            )
+        )
+    )
+
+    return query
 
 
 def get_wikibase_with_out_of_date_connectivity_obs_query() -> (
@@ -172,7 +202,7 @@ def get_wikibase_with_out_of_date_property_popularity_obs_query() -> (
                         ),
                     ),
                 )
-            ),
+            )
         )
     )
 
@@ -252,7 +282,7 @@ def get_wikibase_with_out_of_date_software_obs_query() -> Select[tuple[WikibaseM
                         ),
                     ),
                 )
-            ),
+            )
         )
     )
 
