@@ -8,6 +8,66 @@ We query the wikibase's action api (`/[scriptPath]/api.php`) for the namespaces 
 
 For each of those retrieved, we query the `allpages` endpoint for all pages within the namespace, and save the number of unique page titles.
 
+##### Example Query:
+
+```graphql
+query MyQuery {
+	wikibase(wikibaseId: 43) {
+		id
+		apiQuantityObservations {
+			mostRecent {
+				id
+				observationDate
+				returnedData
+				totalItems
+				totalLexemes
+				totalProperties
+			}
+		}
+	}
+}
+```
+
+Result:
+
+```json
+{
+	"data": {
+		"wikibase": {
+			"id": "43",
+			"apiQuantityObservations": {
+				"mostRecent": {
+					"id": "76",
+					"observationDate": "2024-06-24T08:58:24",
+					"returnedData": true,
+					"totalItems": 86,
+					"totalLexemes": 0,
+					"totalProperties": 48
+				}
+			}
+		}
+	}
+}
+```
+
+##### Example Mutation:
+
+To fetch data for a specific wikibase:
+
+```graphql
+mutation MyMutation($wikibaseId: Int!) {
+	fetchApiQuantityData(wikibaseId: $wikibaseId)
+}
+```
+
+Result:
+
+```json
+{
+	"fetchApiQuantityData": true
+}
+```
+
 #### SPARQL Quantity
 
 Using SPARQL, we query for the total number of items, lexemes, and properties in the data.
@@ -33,6 +93,7 @@ query MyQuery {
 				totalItems
 				totalLexemes
 				totalProperties
+				totalTriples
 			}
 		}
 	}
@@ -53,12 +114,11 @@ Result:
 					"returnedData": true,
 					"totalItems": 86,
 					"totalLexemes": 0,
-					"totalProperties": 48
+					"totalProperties": 48,
+					"totalTriples": 1000
 				}
 			}
 		}
 	}
 }
 ```
-
-Data abbreviated for brevity.
