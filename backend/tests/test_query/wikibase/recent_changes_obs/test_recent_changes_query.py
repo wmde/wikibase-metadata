@@ -1,6 +1,6 @@
 """Test Recent Changes Observation Query"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -60,13 +60,9 @@ async def wikibase_with_recent_changes_observation(db_session):
         observation.bot_change_active_user_count = 1
         # observation.first_change_date = datetime(2024, 3, 1, 12, 0, 0)
         # observation.last_change_date = datetime(2024, 3, 5, 12, 0, 0)
-        observation.first_change_date = datetime(
-            2024, 3, 1, 12, 0, 0, tzinfo=timezone.utc
-        )
-        observation.last_change_date = datetime(
-            2024, 3, 5, 12, 0, 0, tzinfo=timezone.utc
-        )
-        observation.observation_date = datetime(2024, 3, 6, tzinfo=timezone.utc)
+        observation.first_change_date = datetime(2024, 3, 1, 12, 0, 0, tzinfo=UTC)
+        observation.last_change_date = datetime(2024, 3, 5, 12, 0, 0, tzinfo=UTC)
+        observation.observation_date = datetime(2024, 3, 6, tzinfo=UTC)
         session.add(observation)
         await session.flush()
         await session.refresh(wikibase)

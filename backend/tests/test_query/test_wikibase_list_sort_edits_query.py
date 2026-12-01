@@ -1,6 +1,6 @@
 """Test Sort Wikibase List"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -31,7 +31,7 @@ async def eleven_wikibases_with_one_recent_changes(db_session):
                 observation = WikibaseRecentChangesObservationModel()
                 observation.wikibase_id = wikibase.id
                 observation.returned_data = True
-                observation.observation_date = datetime(2024, 3, 6, tzinfo=timezone.utc)
+                observation.observation_date = datetime(2024, 3, 6, tzinfo=UTC)
                 observation.human_change_count = 10
                 observation.human_change_user_count = 5
                 observation.human_change_active_user_count = 1
@@ -39,10 +39,10 @@ async def eleven_wikibases_with_one_recent_changes(db_session):
                 observation.bot_change_user_count = 2
                 observation.bot_change_active_user_count = 1
                 observation.first_change_date = datetime(
-                    2024, 3, 1, 12, 0, 0, tzinfo=timezone.utc
+                    2024, 3, 1, 12, 0, 0, tzinfo=UTC
                 )
                 observation.last_change_date = datetime(
-                    2024, 3, 5, 12, 0, 0, tzinfo=timezone.utc
+                    2024, 3, 5, 12, 0, 0, tzinfo=UTC
                 )
                 session.add(observation)
         await session.flush()

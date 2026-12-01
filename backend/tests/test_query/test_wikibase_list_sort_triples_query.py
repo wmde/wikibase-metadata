@@ -1,6 +1,6 @@
 """Test Sort Wikibase List"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -31,7 +31,7 @@ async def eleven_wikibases_with_one_quantity(db_session):
                 observation = WikibaseQuantityObservationModel()
                 observation.wikibase_id = wikibase.id
                 observation.returned_data = True
-                observation.observation_date = datetime(2024, 3, 6, tzinfo=timezone.utc)
+                observation.observation_date = datetime(2024, 3, 6, tzinfo=UTC)
                 observation.total_triples = 8
                 observation.total_items = 0
                 observation.total_lexemes = 0

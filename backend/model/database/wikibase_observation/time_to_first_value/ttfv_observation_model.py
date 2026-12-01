@@ -1,6 +1,6 @@
 """Wikibase Time to First Value Observation Table"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Optional
 from sqlalchemy import DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -32,5 +32,5 @@ class WikibaseTimeToFirstValueObservationModel(ModelBase, WikibaseObservationMod
 
     def __init__(self, wikibase_id: int):
         self.wikibase_id = wikibase_id
-        self.observation_date = datetime.now(timezone.utc)
+        self.observation_date = datetime.now(UTC)
         self.item_date_models = []

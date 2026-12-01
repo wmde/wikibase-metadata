@@ -2,7 +2,7 @@
 
 import asyncio
 from collections.abc import Iterable
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 import re
 from typing import List, Optional
 
@@ -55,7 +55,7 @@ async def compile_data_from_url(
         requests.get, url, timeout=300, allow_redirects=True
     ) as response:
 
-        model.data_fetched = datetime.now(timezone.utc)
+        model.data_fetched = datetime.now(UTC)
         logger.info(f"{response.url}: {response.status_code}")
 
         if response.status_code != 200:

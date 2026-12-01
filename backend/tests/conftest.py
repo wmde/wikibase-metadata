@@ -1,6 +1,6 @@
 """Conftest"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from unittest.mock import patch
 
 from dotenv import load_dotenv
@@ -160,9 +160,9 @@ async def wikibase_with_first_month_log_observations(
             wikibase_id=wikibase.id, first_month=True
         )
         obs0.returned_data = True
-        obs0.observation_date = datetime(2024, 2, 1, tzinfo=timezone.utc)
-        obs0.first_log_date = datetime(2024, 1, 1, tzinfo=timezone.utc)
-        obs0.last_log_date = datetime(2024, 1, 1, tzinfo=timezone.utc)
+        obs0.observation_date = datetime(2024, 2, 1, tzinfo=UTC)
+        obs0.first_log_date = datetime(2024, 1, 1, tzinfo=UTC)
+        obs0.last_log_date = datetime(2024, 1, 1, tzinfo=UTC)
         obs0.last_log_user_type = None
         obs0.log_count = 1
         obs0.user_count = 0
@@ -176,8 +176,8 @@ async def wikibase_with_first_month_log_observations(
         lt0 = WikibaseLogMonthLogTypeObservationModel()
         lt0.log_month_observation_id = obs0.id
         lt0.log_type = WikibaseLogType.THANK
-        lt0.first_log_date = datetime(2024, 1, 1, tzinfo=timezone.utc)
-        lt0.last_log_date = datetime(2024, 1, 1, tzinfo=timezone.utc)
+        lt0.first_log_date = datetime(2024, 1, 1, tzinfo=UTC)
+        lt0.last_log_date = datetime(2024, 1, 1, tzinfo=UTC)
         lt0.log_count = 1
         lt0.user_count = 0
         lt0.active_user_count = 0
@@ -194,9 +194,9 @@ async def wikibase_with_first_month_log_observations(
             wikibase_id=wikibase.id, first_month=True
         )
         obs1.returned_data = True
-        obs1.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
-        obs1.first_log_date = datetime(2023, 10, 24, tzinfo=timezone.utc)
-        obs1.last_log_date = datetime(2023, 11, 23, tzinfo=timezone.utc)
+        obs1.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
+        obs1.first_log_date = datetime(2023, 10, 24, tzinfo=UTC)
+        obs1.last_log_date = datetime(2023, 11, 23, tzinfo=UTC)
         obs1.last_log_user_type = WikibaseUserType.USER
         obs1.log_count = 31
         obs1.user_count = 3
@@ -210,8 +210,8 @@ async def wikibase_with_first_month_log_observations(
         lt1 = WikibaseLogMonthLogTypeObservationModel()
         lt1.log_month_observation_id = obs1.id
         lt1.log_type = WikibaseLogType.THANK
-        lt1.first_log_date = datetime(2023, 10, 24, tzinfo=timezone.utc)
-        lt1.last_log_date = datetime(2023, 11, 23, tzinfo=timezone.utc)
+        lt1.first_log_date = datetime(2023, 10, 24, tzinfo=UTC)
+        lt1.last_log_date = datetime(2023, 11, 23, tzinfo=UTC)
         lt1.log_count = 31
         lt1.user_count = 3
         lt1.active_user_count = 3
@@ -260,8 +260,8 @@ async def wikibase_with_first_month_log_observations(
             ut = WikibaseLogMonthUserTypeObservationModel()
             ut.log_month_observation_id = obs1.id
             ut.user_type = user_type
-            ut.first_log_date = first_date.replace(tzinfo=timezone.utc)
-            ut.last_log_date = last_date.replace(tzinfo=timezone.utc)
+            ut.first_log_date = first_date.replace(tzinfo=UTC)
+            ut.last_log_date = last_date.replace(tzinfo=UTC)
             ut.log_count = log_count
             ut.user_count = user_count
             ut.active_user_count = active_count
@@ -275,7 +275,7 @@ async def wikibase_with_first_month_log_observations(
             wikibase_id=wikibase.id, first_month=True
         )
         obs2.returned_data = False
-        obs2.observation_date = datetime(2024, 3, 2, tzinfo=timezone.utc)
+        obs2.observation_date = datetime(2024, 3, 2, tzinfo=UTC)
         session.add(obs2)
         await session.flush()
         await session.refresh(obs2)
@@ -307,7 +307,7 @@ async def wikibase_with_three_property_popularity_observations(
         obs0 = WikibasePropertyPopularityObservationModel()
         obs0.wikibase_id = wikibase.id
         obs0.returned_data = True
-        obs0.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs0.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         session.add(obs0)
         await session.flush()
         await session.refresh(obs0)
@@ -316,7 +316,7 @@ async def wikibase_with_three_property_popularity_observations(
         obs1 = WikibasePropertyPopularityObservationModel()
         obs1.wikibase_id = wikibase.id
         obs1.returned_data = True
-        obs1.observation_date = datetime(2024, 3, 2, tzinfo=timezone.utc)
+        obs1.observation_date = datetime(2024, 3, 2, tzinfo=UTC)
         session.add(obs1)
         await session.flush()
         await session.refresh(obs1)
@@ -337,7 +337,7 @@ async def wikibase_with_three_property_popularity_observations(
         obs2 = WikibasePropertyPopularityObservationModel()
         obs2.wikibase_id = wikibase.id
         obs2.returned_data = False
-        obs2.observation_date = datetime(2024, 3, 3, tzinfo=timezone.utc)
+        obs2.observation_date = datetime(2024, 3, 3, tzinfo=UTC)
         session.add(obs2)
         await session.flush()
         await session.refresh(obs2)
@@ -375,7 +375,7 @@ async def wikibase_with_user_observation(
         observation = WikibaseUserObservationModel()
         observation.wikibase_id = wikibase.id
         observation.returned_data = True
-        observation.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        observation.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         observation.total_users = 2000
         session.add(observation)
         await session.flush()

@@ -1,6 +1,6 @@
 """Test update_out_of_date_recent_changes_observations"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy import select
@@ -146,8 +146,8 @@ async def test_update_out_of_date_recent_changes_observations_success(
         assert observation.bot_change_user_count == 2
         assert observation.bot_change_active_user_count == 1
         assert observation.first_change_date == datetime(
-            2024, 3, 1, 12, 0, 0, tzinfo=timezone.utc
+            2024, 3, 1, 12, 0, 0, tzinfo=UTC
         )
         assert observation.last_change_date == datetime(
-            2024, 3, 5, 12, 0, 0, tzinfo=timezone.utc
+            2024, 3, 5, 12, 0, 0, tzinfo=UTC
         )

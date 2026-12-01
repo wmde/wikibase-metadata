@@ -1,6 +1,6 @@
 """Test Aggregate Statistics Query"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -61,7 +61,7 @@ async def wikibases_with_statistics(db_session):
         obs = WikibaseStatisticsObservationModel()
         obs.wikibase_id = wikibase.id
         obs.returned_data = True
-        obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         obs.total_pages = 12655622
         obs.content_pages = 851723
         obs.total_files = 30
@@ -87,7 +87,7 @@ async def wikibases_with_statistics(db_session):
         suite_obs = WikibaseStatisticsObservationModel()
         suite_obs.wikibase_id = wikibase_suite.id
         suite_obs.returned_data = True
-        suite_obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        suite_obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         suite_obs.total_pages = 100
         suite_obs.content_pages = 50
         suite_obs.total_files = 5
