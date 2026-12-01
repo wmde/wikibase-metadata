@@ -1,6 +1,6 @@
 """Test Wikibase Most Recent Connectivity Observation"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from freezegun import freeze_time
 import pytest
@@ -55,7 +55,7 @@ async def wikibase_with_complex_connectivity(db_session):
         obs = WikibaseConnectivityObservationModel()
         obs.wikibase_id = wikibase.id
         obs.returned_data = True
-        obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         obs.returned_links = 6
         obs.connectivity = 2 / (3 * (3 - 1))
         obs.average_connected_distance = 4 / 3

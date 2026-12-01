@@ -1,6 +1,6 @@
 """Test Aggregate Users Query"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -48,7 +48,7 @@ async def wikibases_with_user_observation(
         observation = WikibaseUserObservationModel()
         observation.wikibase_id = wikibase.id
         observation.returned_data = True
-        observation.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        observation.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         observation.total_users = 2000
         session.add(observation)
         await session.flush()
@@ -83,7 +83,7 @@ async def wikibases_with_user_observation(
         suite_obs = WikibaseUserObservationModel()
         suite_obs.wikibase_id = wikibase_suite.id
         suite_obs.returned_data = True
-        suite_obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        suite_obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         suite_obs.total_users = 10
         session.add(suite_obs)
         await session.flush()

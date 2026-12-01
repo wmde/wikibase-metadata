@@ -1,6 +1,6 @@
 """Test Aggregate Created Query"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -39,9 +39,9 @@ async def wikibase_with_first_month_log(db_session):
             wikibase_id=wikibase.id, first_month=True
         )
         observation.returned_data = True
-        observation.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
-        observation.first_log_date = datetime(2020, 5, 15, tzinfo=timezone.utc)
-        observation.last_log_date = datetime(2020, 6, 1, tzinfo=timezone.utc)
+        observation.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
+        observation.first_log_date = datetime(2020, 5, 15, tzinfo=UTC)
+        observation.last_log_date = datetime(2020, 6, 1, tzinfo=UTC)
         session.add(observation)
         await session.flush()
 

@@ -1,6 +1,6 @@
 """Test Aggregated Extensions Query"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -54,7 +54,7 @@ async def wikibase_with_three_extensions(db_session):
         obs = WikibaseSoftwareVersionObservationModel()
         obs.wikibase_id = wikibase.id
         obs.returned_data = True
-        obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         session.add(obs)
         await session.flush()
         await session.refresh(obs)
@@ -93,7 +93,7 @@ async def wikibases_with_extensions_for_filter(db_session):
         obs_unknown = WikibaseSoftwareVersionObservationModel()
         obs_unknown.wikibase_id = wikibase_unknown.id
         obs_unknown.returned_data = True
-        obs_unknown.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs_unknown.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         session.add(obs_unknown)
         await session.flush()
         await session.refresh(obs_unknown)
@@ -126,7 +126,7 @@ async def wikibases_with_extensions_for_filter(db_session):
         obs_suite = WikibaseSoftwareVersionObservationModel()
         obs_suite.wikibase_id = wikibase_suite.id
         obs_suite.returned_data = True
-        obs_suite.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs_suite.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         session.add(obs_suite)
         await session.flush()
         await session.refresh(obs_suite)

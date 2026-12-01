@@ -1,6 +1,6 @@
 """Test Wikibase Most Recent Software Version Installed Libraries Observation Query"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -131,7 +131,7 @@ async def wikibase_with_libraries_observation(db_session):
         obs = WikibaseSoftwareVersionObservationModel()
         obs.wikibase_id = wikibase.id
         obs.returned_data = True
-        obs.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         session.add(obs)
         await session.flush()
         await session.refresh(obs)

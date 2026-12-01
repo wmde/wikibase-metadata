@@ -1,6 +1,6 @@
 """Test Wikibase All User Observations Query"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -57,7 +57,7 @@ async def wikibase_with_two_user_observations(db_session):
         obs1 = WikibaseUserObservationModel()
         obs1.wikibase_id = wikibase.id
         obs1.returned_data = False
-        obs1.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs1.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
         session.add(obs1)
         await session.flush()
         await session.refresh(obs1)
@@ -66,7 +66,7 @@ async def wikibase_with_two_user_observations(db_session):
         obs2 = WikibaseUserObservationModel()
         obs2.wikibase_id = wikibase.id
         obs2.returned_data = True
-        obs2.observation_date = datetime(2024, 3, 2, tzinfo=timezone.utc)
+        obs2.observation_date = datetime(2024, 3, 2, tzinfo=UTC)
         obs2.total_users = 20
         session.add(obs2)
         await session.flush()

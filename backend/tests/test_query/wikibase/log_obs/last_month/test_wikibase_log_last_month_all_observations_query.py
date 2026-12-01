@@ -1,6 +1,6 @@
 """Test Wikibase All Log Observations Query"""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from freezegun import freeze_time
 import pytest
@@ -64,9 +64,9 @@ async def wikibase_with_four_log_observations(db_session):
             wikibase_id=wikibase.id, first_month=False
         )
         obs0.returned_data = True
-        obs0.observation_date = datetime(2024, 2, 1, tzinfo=timezone.utc)
-        obs0.first_log_date = datetime(2024, 2, 1, tzinfo=timezone.utc)
-        obs0.last_log_date = datetime(2024, 2, 1, tzinfo=timezone.utc)
+        obs0.observation_date = datetime(2024, 2, 1, tzinfo=UTC)
+        obs0.first_log_date = datetime(2024, 2, 1, tzinfo=UTC)
+        obs0.last_log_date = datetime(2024, 2, 1, tzinfo=UTC)
         obs0.log_count = 1
         obs0.user_count = 0
         obs0.active_user_count = 0
@@ -79,8 +79,8 @@ async def wikibase_with_four_log_observations(db_session):
         lt0 = WikibaseLogMonthLogTypeObservationModel()
         lt0.log_month_observation_id = obs0.id
         lt0.log_type = WikibaseLogType.THANK
-        lt0.first_log_date = datetime(2024, 2, 1, tzinfo=timezone.utc)
-        lt0.last_log_date = datetime(2024, 2, 1, tzinfo=timezone.utc)
+        lt0.first_log_date = datetime(2024, 2, 1, tzinfo=UTC)
+        lt0.last_log_date = datetime(2024, 2, 1, tzinfo=UTC)
         lt0.log_count = 1
         lt0.user_count = 0
         lt0.active_user_count = 0
@@ -97,9 +97,9 @@ async def wikibase_with_four_log_observations(db_session):
             wikibase_id=wikibase.id, first_month=False
         )
         obs1.returned_data = True
-        obs1.observation_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
-        obs1.first_log_date = datetime(2024, 1, 31, tzinfo=timezone.utc)
-        obs1.last_log_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        obs1.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
+        obs1.first_log_date = datetime(2024, 1, 31, tzinfo=UTC)
+        obs1.last_log_date = datetime(2024, 3, 1, tzinfo=UTC)
         obs1.log_count = 31
         obs1.user_count = 0
         obs1.active_user_count = 0
@@ -112,8 +112,8 @@ async def wikibase_with_four_log_observations(db_session):
         lt1 = WikibaseLogMonthLogTypeObservationModel()
         lt1.log_month_observation_id = obs1.id
         lt1.log_type = WikibaseLogType.THANK
-        lt1.first_log_date = datetime(2024, 1, 31, tzinfo=timezone.utc)
-        lt1.last_log_date = datetime(2024, 3, 1, tzinfo=timezone.utc)
+        lt1.first_log_date = datetime(2024, 1, 31, tzinfo=UTC)
+        lt1.last_log_date = datetime(2024, 3, 1, tzinfo=UTC)
         lt1.log_count = 31
         lt1.user_count = 0
         lt1.active_user_count = 0
@@ -130,7 +130,7 @@ async def wikibase_with_four_log_observations(db_session):
             wikibase_id=wikibase.id, first_month=False
         )
         obs2.returned_data = False
-        obs2.observation_date = datetime(2024, 3, 2, tzinfo=timezone.utc)
+        obs2.observation_date = datetime(2024, 3, 2, tzinfo=UTC)
         session.add(obs2)
         await session.flush()
         await session.refresh(obs2)
@@ -141,7 +141,7 @@ async def wikibase_with_four_log_observations(db_session):
             wikibase_id=wikibase.id, first_month=False
         )
         obs3.returned_data = True
-        obs3.observation_date = datetime(2024, 3, 3, tzinfo=timezone.utc)
+        obs3.observation_date = datetime(2024, 3, 3, tzinfo=UTC)
         obs3.first_log_date = None
         obs3.last_log_date = None
         obs3.log_count = 0
