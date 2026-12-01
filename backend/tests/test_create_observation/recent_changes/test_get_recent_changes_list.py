@@ -1,6 +1,6 @@
 """Test get_recent_changes_list"""
 
-from datetime import datetime, timedelta, UTC, timezone
+from datetime import datetime, timedelta, UTC
 
 from freezegun import freeze_time
 import pytest
