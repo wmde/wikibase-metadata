@@ -21,7 +21,7 @@ from model.database import (
     WikibaseUserObservationModel,
 )
 from model.enum import WikibaseLogType, WikibaseUserType, WikibaseType
-from resolvers.get_wikibase_list import clear_wikibase_page_cache
+from wikibase_page_cache import clear_wikibase_page_cache
 
 load_dotenv()
 
