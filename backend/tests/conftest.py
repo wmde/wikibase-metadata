@@ -400,7 +400,9 @@ async def wikibase_with_user_observation(
 
 
 @pytest.fixture(autouse=True)
-def clear_wikibase_page_cache_fixture(db_session): # pylint: disable=redefined-outer-name, unused-argument
+def clear_wikibase_page_cache_fixture(
+    db_session,
+):  # pylint: disable=redefined-outer-name, unused-argument
     """Clear the Wikibase page cache between tests."""
 
     clear_wikibase_page_cache()

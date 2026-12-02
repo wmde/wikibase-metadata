@@ -3,6 +3,7 @@
 from data.database_connection import get_async_session
 from fetch_data.utils import get_wikibase_from_database
 from logger import logger
+from wikibase_page_cache import clear_wikibase_page_cache
 
 
 async def update_wikibase_reuse_flag(wikibase_id: int, reuse: bool) -> bool:
@@ -15,6 +16,8 @@ async def update_wikibase_reuse_flag(wikibase_id: int, reuse: bool) -> bool:
         wikibase.reuse = reuse
 
         await async_session.commit()
+
+    clear_wikibase_page_cache()
 
     async with get_async_session() as async_session:
         wikibase = await get_wikibase_from_database(async_session, wikibase_id)
