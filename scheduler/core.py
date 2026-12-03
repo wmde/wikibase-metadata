@@ -10,6 +10,7 @@ from .jobs import (
     run_update_out_of_date_cloud_instances,
     run_update_missing_script_paths,
     run_update_missing_sparql_urls,
+    run_update_out_of_date_api_quantity_observations,
     run_update_out_of_date_connectivity_observations,
     run_update_out_of_date_log_first_observations,
     run_update_out_of_date_log_last_observations,
@@ -29,154 +30,118 @@ def create_scheduler() -> AsyncIOScheduler:
 
     scheduler = AsyncIOScheduler(timezone="UTC")
 
-    job_defaults = {
-        "max_instances": 1,
-        "coalesce": True,
-        "misfire_grace_time": 3600,
-    }
+    job_defaults = {"max_instances": 1, "coalesce": True, "misfire_grace_time": 3600}
 
     scheduler.add_job(
         run_update_software_data,
         IntervalTrigger(hours=2),
         id="update_software_data",
-        **job_defaults,
+        **job_defaults
     )
 
     scheduler.add_job(
         run_update_out_of_date_cloud_instances,
-        CronTrigger(
-            day_of_week=6,
-            hour=20,
-        ),
+        CronTrigger(day_of_week=6, hour=20),
         id="update_out_of_date_cloud_instances",
-        **job_defaults,
+        **job_defaults
     )
 
     scheduler.add_job(
         run_update_missing_script_paths,
         CronTrigger(day_of_week=6, hour=22),
         id="update_missing_script_paths",
-        **job_defaults,
+        **job_defaults
     )
 
     scheduler.add_job(
         run_update_missing_sparql_urls,
-        CronTrigger(
-            day_of_week=6,
-            hour=23,
-        ),
+        CronTrigger(day_of_week=6, hour=23),
         id="update_missing_sparql_urls",
-        **job_defaults,
+        **job_defaults
     )
 
     scheduler.add_job(
         run_update_out_of_date_connectivity_observations,
-        CronTrigger(
-            day_of_week=0,
-            hour=0,
-        ),
+        CronTrigger(day_of_week=0, hour=0),
         id="update_out_of_date_connectivity_observations",
-        **job_defaults,
+        **job_defaults
     )
 
     scheduler.add_job(
         run_update_out_of_date_log_first_observations,
-        CronTrigger(
-            day_of_week=0,
-            hour=1,
-        ),
+        CronTrigger(day_of_week=0, hour=1),
         id="update_out_of_date_log_first_observations",
-        **job_defaults,
+        **job_defaults
     )
 
     scheduler.add_job(
         run_update_out_of_date_log_last_observations,
-        CronTrigger(
-            day_of_week=0,
-            hour=2,
-        ),
+        CronTrigger(day_of_week=0, hour=2),
         id="update_out_of_date_log_last_observations",
-        **job_defaults,
+        **job_defaults
     )
 
     scheduler.add_job(
         run_update_out_of_date_recent_changes_observations,
-        CronTrigger(
-            day_of_week=0,
-            hour=3,
-        ),
+        CronTrigger(day_of_week=0, hour=3),
         id="update_out_of_date_recent_changes_observations",
-        **job_defaults,
+        **job_defaults
     )
 
     scheduler.add_job(
         run_update_out_of_date_property_observations,
-        CronTrigger(
-            day_of_week=0,
-            hour=4,
-        ),
+        CronTrigger(day_of_week=0, hour=4),
         id="update_out_of_date_property_observations",
-        **job_defaults,
+        **job_defaults
     )
 
     scheduler.add_job(
         run_update_out_of_date_quantity_observations,
-        CronTrigger(
-            day_of_week=0,
-            hour=5,
-        ),
+        CronTrigger(day_of_week=0, hour=5),
         id="update_out_of_date_quantity_observations",
-        **job_defaults,
+        **job_defaults
     )
 
     scheduler.add_job(
         run_update_out_of_date_software_observations,
-        CronTrigger(
-            day_of_week=0,
-            hour=6,
-        ),
+        CronTrigger(day_of_week=0, hour=6),
         id="update_out_of_date_software_observations",
-        **job_defaults,
+        **job_defaults
     )
 
     scheduler.add_job(
         run_update_out_of_date_stats_observations,
-        CronTrigger(
-            day_of_week=0,
-            hour=7,
-        ),
+        CronTrigger(day_of_week=0, hour=7),
         id="update_out_of_date_stats_observations",
-        **job_defaults,
+        **job_defaults
     )
 
     scheduler.add_job(
         run_update_out_of_date_time_to_first_value_observations,
-        CronTrigger(
-            day_of_week=0,
-            hour=8,
-        ),
+        CronTrigger(day_of_week=0, hour=8),
         id="update_out_of_date_time_to_first_value_observations",
-        **job_defaults,
+        **job_defaults
     )
 
     scheduler.add_job(
         run_update_out_of_date_user_observations,
-        CronTrigger(
-            day_of_week=0,
-            hour=9,
-        ),
+        CronTrigger(day_of_week=0, hour=9),
         id="update_out_of_date_user_observations",
-        **job_defaults,
+        **job_defaults
     )
 
     scheduler.add_job(
         run_update_out_of_date_external_identifier_observations,
-        CronTrigger(
-            day_of_week=0,
-            hour=10,
-        ),
+        CronTrigger(day_of_week=0, hour=10),
         id="update_out_of_date_external_identifier_observations",
-        **job_defaults,
+        **job_defaults
+    )
+
+    scheduler.add_job(
+        run_update_out_of_date_api_quantity_observations,
+        CronTrigger(day_of_week=0, hour=11),
+        id="update_out_of_date_api_quantity_observations",
+        **job_defaults
     )
 
     return scheduler

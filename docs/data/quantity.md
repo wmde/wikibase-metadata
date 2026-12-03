@@ -68,6 +68,32 @@ Result:
 }
 ```
 
+To fetch data for _all_ wikibases:
+
+```graphql
+mutation MyMutation {
+	updateAllApiQuantityData {
+		failure
+		success
+		total
+	}
+}
+```
+
+Result:
+
+```json
+{
+	"data": {
+		"updateAllApiQuantityData": {
+			"failure": 5,
+			"success": 10,
+			"total": 15
+		}
+	}
+}
+```
+
 #### SPARQL Quantity
 
 Using SPARQL, we query for the total number of items, lexemes, and properties in the data.

@@ -15,10 +15,11 @@ DATA_DIRECTORY = "tests/test_create_observation/api_quantity/data"
 
 ALL_PAGES_API_URL = re.compile(
     # pylint: disable-next=line-too-long
-    r"^https://example\.com/w/api\.php\?action=query&list=allpages&apnamespace=(\d+)&aplimit=max&format=json(|&apcontinue=Q\d+)$"
+    r"^https://[a-z\-]*example\.com/w/api\.php\?action=query&list=allpages&apnamespace=(\d+)&aplimit=max&format=json(|&apcontinue=Q\d+)$"
 )
 NAMESPACE_API_URL = re.compile(
-    r"^https://example\.com/w/api\.php\?action=query&meta=siteinfo&siprop=namespaces&format=json$"
+    # pylint: disable-next=line-too-long
+    r"^https://[a-z\-]*example\.com/w/api\.php\?action=query&meta=siteinfo&siprop=namespaces&format=json$"
 )
 
 

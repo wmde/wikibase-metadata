@@ -92,6 +92,16 @@ fragment WB on Wikibase {
       id
     }
   }
+  statisticsObservations {
+    mostRecent {
+      id
+    }
+  }
+  timeToFirstValueObservations {
+    mostRecent {
+      id
+    }
+  }
   userObservations {
     mostRecent {
       id

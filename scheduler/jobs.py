@@ -38,6 +38,11 @@ async def run_update_missing_sparql_urls() -> None:
     await _run_backend_job("update-missing-sparql-urls")
 
 
+async def run_update_out_of_date_api_quantity_observations() -> None:
+    """Run Update Out Of Date API Qauntity Observations"""
+    await _run_backend_job("update-out-of-date-api-quantity-observations")
+
+
 async def run_update_out_of_date_connectivity_observations() -> None:
     """Run Update Out Of Date Connectivity Observations"""
     await _run_backend_job("update-out-of-date-connectivity-observations")

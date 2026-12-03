@@ -7,6 +7,7 @@ Allow up to 64 simultaneous tasks across all observation types
 import asyncio
 from sqlalchemy import Select
 from fetch_data.api_data import (
+    create_api_quantity_observation,
     create_log_observation,
     create_recent_changes_observation,
     create_time_to_first_value_observation,
@@ -28,6 +29,39 @@ from logger import logger
 from model.database.wikibase_model import WikibaseModel
 
 sem = asyncio.Semaphore(10)
+
+
+async def safe_update_api_quantity_obs(wikibase_id: int) -> bool:
+    """Waits for available worker, returns success/failure boolean"""
+    async with sem:
+        try:
+            return await create_api_quantity_observation(wikibase_id)
+        # pylint: disable-next=bare-except
+        except:
+            logger.error(
+                "APIQuantityDataError",
+                exc_info=True,
+                stack_info=True,
+                extra={"wikibase": wikibase_id},
+            )
+        return False
+
+
+async def update_bulk_api_quantity_observations(
+    query: Select[tuple[WikibaseModel]],
+) -> BulkTaskResult:
+    """Update API Quantity Observations"""
+
+    wikibases = await get_wikibase_list(query)
+    logger.info(f"API Quantity: {len(wikibases)} Wikibases to Update")
+
+    tasks = [
+        asyncio.ensure_future(safe_update_api_quantity_obs(wiki.id))
+        for wiki in wikibases
+    ]
+    await asyncio.gather(*tasks)
+
+    return BulkTaskResult(tasks)
 
 
 async def safe_update_connectivity_obs(wikibase_id: int) -> bool:

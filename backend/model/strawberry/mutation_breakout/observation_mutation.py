@@ -15,6 +15,7 @@ from fetch_data import (
     create_special_statistics_observation,
     create_time_to_first_value_observation,
     create_user_observation,
+    update_all_api_quantity_observations,
     update_all_connectivity_observations,
     update_all_external_identifier_observations,
     update_all_log_observations,
@@ -43,6 +44,15 @@ class ObservationMutation:
 
         authenticate(info)
         return await create_api_quantity_observation(wikibase_id)
+
+    @strawberry.mutation(
+        description="Fetch API-Based Quantity Data from All Wikibase Instances"
+    )
+    async def update_all_api_quantity_data(self, info: Info) -> BulkTaskResult:
+        """Fetch API-Based Data from All Wikibase Instances"""
+
+        authenticate(info)
+        return await update_all_api_quantity_observations()
 
     @strawberry.mutation(
         description="Fetch Connectivity Data from Specified Wikibase Instance"
