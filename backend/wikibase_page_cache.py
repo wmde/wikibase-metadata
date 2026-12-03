@@ -3,6 +3,7 @@
 from collections import OrderedDict
 import json
 from time import monotonic
+from functools import wraps
 
 WIKIBASE_PAGE_CACHE_TTL = 60
 WIKIBASE_PAGE_CACHE_MAXSIZE = 500
@@ -62,7 +63,15 @@ def cache_wikibase_page(cache_key, page):
         _wikibase_page_cache.popitem(last=False)
 
 
-def clear_wikibase_page_cache():
-    """Clear all cached Wikibase pages."""
+def clear_wikibase_page_cache(func):
+    """Clear Wikibase page cache after a successful mutation."""
 
-    _wikibase_page_cache.clear()
+    @wraps(func)
+    async def wrapper(*args, **kwargs):
+        result = await func(*args, **kwargs)
+
+        _wikibase_page_cache.clear()
+
+        return result
+
+    return wrapper

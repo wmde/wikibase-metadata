@@ -8,6 +8,7 @@ from wikibase_cache import invalidate_wikibase_cache_after_mutation
 
 
 @invalidate_wikibase_cache_after_mutation
+@clear_wikibase_page_cache
 async def update_wikibase_reuse_flag(wikibase_id: int, reuse: bool) -> bool:
     """Update Wikibase Reuse Flag"""
 
@@ -18,8 +19,6 @@ async def update_wikibase_reuse_flag(wikibase_id: int, reuse: bool) -> bool:
         wikibase.reuse = reuse
 
         await async_session.commit()
-
-    clear_wikibase_page_cache()
 
     async with get_async_session() as async_session:
         wikibase = await get_wikibase_from_database(async_session, wikibase_id)

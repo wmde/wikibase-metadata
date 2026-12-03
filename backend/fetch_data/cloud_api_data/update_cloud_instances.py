@@ -91,6 +91,7 @@ def _create_new_wikibase(cloud: WikibaseCloudInstance) -> WikibaseModel:
     return new_wikibase
 
 
+@clear_wikibase_page_cache
 async def update_cloud_instances() -> bool:
     """
     Get the current list of known wikibase cloud instances and upsert them in the local database.
@@ -114,7 +115,5 @@ async def update_cloud_instances() -> bool:
                 async_session.add(new_wikibase)
 
         await async_session.commit()
-
-    clear_wikibase_page_cache()
 
     return True
