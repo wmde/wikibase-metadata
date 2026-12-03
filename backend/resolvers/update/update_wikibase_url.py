@@ -10,8 +10,10 @@ from model.database.wikibase_url_model import WikibaseURLModel
 from model.enum import WikibaseURLType
 from logger import logger
 from resolvers.util.clean_wikibase_url import clean_up_url
+from wikibase_cache import invalidate_wikibase_cache_after_mutation
 
 
+@invalidate_wikibase_cache_after_mutation
 async def upsert_wikibase_url(
     wikibase_id: int, url: str, url_type: WikibaseURLType
 ) -> bool:
@@ -53,6 +55,7 @@ async def upsert_wikibase_url(
         return wikibase_url is not None and wikibase_url.url == clean_url
 
 
+@invalidate_wikibase_cache_after_mutation
 async def remove_wikibase_url(wikibase_id: int, url_type: WikibaseURLType) -> bool:
     """Remove URL from Wikibase"""
 

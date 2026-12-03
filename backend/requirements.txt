@@ -11,3 +11,4 @@ sqlalchemy[asyncio]>=2.1
 strawberry-graphql[fastapi]>=0.341
 tqdm>=4.70
 uvicorn[standard]>=0.54
+cachetools==8.0.5

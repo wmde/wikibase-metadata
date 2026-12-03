@@ -4,8 +4,10 @@ from data.database_connection import get_async_session
 from fetch_data.utils import get_wikibase_from_database
 from logger import logger
 from wikibase_page_cache import clear_wikibase_page_cache
+from wikibase_cache import invalidate_wikibase_cache_after_mutation
 
 
+@invalidate_wikibase_cache_after_mutation
 async def update_wikibase_reuse_flag(wikibase_id: int, reuse: bool) -> bool:
     """Update Wikibase Reuse Flag"""
 

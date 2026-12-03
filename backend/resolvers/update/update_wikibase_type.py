@@ -5,8 +5,10 @@ from data.database_connection import get_async_session
 from fetch_data.utils import get_wikibase_from_database
 from model.database import WikibaseModel
 from model.enum import WikibaseType
+from wikibase_cache import invalidate_wikibase_cache_after_mutation
 
 
+@invalidate_wikibase_cache_after_mutation
 async def update_wikibase_type(
     wikibase_id: int, wikibase_type: Optional[WikibaseType]
 ) -> bool:
