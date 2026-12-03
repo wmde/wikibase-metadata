@@ -18,3 +18,6 @@ A Wikibase's observation is considered stale under the following conditions:
 | User Data           | >=4 weeks                   | >=1 week                      |
 
 That is, for Connectivity Observations, if a Wikibase's most recent observation was successful, it is considered stale if that observation is more than 4 weeks old. If the most recent observation was _unsuccessful_, it is considered stale if that observation is more than 1 week old.
+
+
+Data retrieved for the Wikibase List (specifically via the `get_wikibase` and `get_wikibase_page` functions) is cached on the server for 10 minutes. The cache is invalidated if a Wikibase mutation occurs. 
