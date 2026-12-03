@@ -1,0 +1,22 @@
+{
+	"data": {
+		"asset": {
+			"id": "33da3b54-3e07-4662-8a6d-e6496af3083f",
+			"name": "wikibase_api_quantity_observation_table"
+		},
+		"batch_definition": {
+			"id": "61db5212-083d-44d0-be5d-6fa46c2a6f8c",
+			"name": "FULL_TABLE"
+		},
+		"datasource": {
+			"id": "4a58b404-1ee3-4e91-a373-78d1b365f987",
+			"name": "wikibase_datasource"
+		}
+	},
+	"id": "34a72cda-6bca-49c8-8364-2d13f2a89eca",
+	"name": "obs_wikibase_api_quantity_observation_validation_definition",
+	"suite": {
+		"id": "a5f967b2-e9e0-4b2c-8dd3-46acbbb2401a",
+		"name": "wikibase_observation_expectation_suite"
+	}
+}

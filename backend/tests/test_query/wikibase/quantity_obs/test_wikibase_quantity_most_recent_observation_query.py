@@ -27,10 +27,6 @@ query MyQuery($wikibaseId: Int!) {
 
 """ + WIKIBASE_QUANTITY_OBSERVATION_FRAGMENT
 
-FETCH_QUANTITY_MUTATION = """mutation MyMutation($wikibaseId: Int!) {
-  fetchQuantityData(wikibaseId: $wikibaseId)
-}"""
-
 
 @pytest.fixture
 async def wikibase_with_quantity_observation(
