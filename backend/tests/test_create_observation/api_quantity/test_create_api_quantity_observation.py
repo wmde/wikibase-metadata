@@ -18,6 +18,7 @@ ALL_PAGES_API_URL = re.compile(
     r"^https://[a-z\-]*example\.com/w/api\.php\?action=query&list=allpages&apnamespace=(\d+)&aplimit=max&format=json(|&apcontinue=Q\d+)$"
 )
 NAMESPACE_API_URL = re.compile(
+    # pylint: disable-next=line-too-long
     r"^https://[a-z\-]*example\.com/w/api\.php\?action=query&meta=siteinfo&siprop=namespaces&format=json$"
 )
 
