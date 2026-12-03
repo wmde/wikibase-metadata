@@ -11,6 +11,7 @@ from fetch_data.cloud_api_data.wikibase_cloud_instance import WikibaseCloudInsta
 from logger import logger
 from model.database import WikibaseModel, WikibaseURLModel
 from model.enum import WikibaseType
+from wikibase_page_cache import clear_wikibase_page_cache
 
 
 async def _find_existing_wikibase(
@@ -113,5 +114,7 @@ async def update_cloud_instances() -> bool:
                 async_session.add(new_wikibase)
 
         await async_session.commit()
+
+    clear_wikibase_page_cache()
 
     return True
