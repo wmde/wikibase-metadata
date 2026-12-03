@@ -1,6 +1,8 @@
-from cachetools import TTLCache
+"""Wikibase Page Cache"""
+
 from functools import wraps
 from inspect import signature
+from cachetools import TTLCache
 
 wikibase_cache = TTLCache(maxsize=500, ttl=60)
 
