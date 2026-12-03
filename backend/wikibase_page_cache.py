@@ -54,7 +54,7 @@ def clear_wikibase_page_cache():
     _wikibase_page_cache.clear()
 
 
-def clear_wikibase_page_cache_after_mutation(func):
+def invalidate_wikibase_page_cache_after_mutation(func):
     """Clear Wikibase page cache after a successful mutation."""
 
     @wraps(func)

@@ -11,7 +11,7 @@ from fetch_data.cloud_api_data.wikibase_cloud_instance import WikibaseCloudInsta
 from logger import logger
 from model.database import WikibaseModel, WikibaseURLModel
 from model.enum import WikibaseType
-from wikibase_page_cache import clear_wikibase_page_cache_after_mutation
+from wikibase_page_cache import invalidate_wikibase_page_cache_after_mutation
 
 
 async def _find_existing_wikibase(
@@ -91,7 +91,7 @@ def _create_new_wikibase(cloud: WikibaseCloudInstance) -> WikibaseModel:
     return new_wikibase
 
 
-@clear_wikibase_page_cache_after_mutation
+@invalidate_wikibase_page_cache_after_mutation
 async def update_cloud_instances() -> bool:
     """
     Get the current list of known wikibase cloud instances and upsert them in the local database.
