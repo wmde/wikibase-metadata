@@ -20,11 +20,6 @@ def cache_wikibase(wikibase_id: int, wikibase):
     wikibase_cache[wikibase_id] = wikibase
 
 
-def clear_wikibase_cache():
-    """Clear cached Wikibases."""
-    wikibase_cache.clear()
-
-
 def invalidate_wikibase_cache(wikibase_id: int):
     """Invalidate a single cached Wikibase."""
     wikibase_cache.pop(wikibase_id, None)
