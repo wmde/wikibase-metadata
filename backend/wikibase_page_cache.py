@@ -5,7 +5,7 @@ import json
 from time import monotonic
 from functools import wraps
 
-WIKIBASE_PAGE_CACHE_TTL = 60
+WIKIBASE_PAGE_CACHE_TTL = 600  # 10 minutes
 WIKIBASE_PAGE_CACHE_MAXSIZE = 500
 
 # Cache entries contain (expiry_time, Page).

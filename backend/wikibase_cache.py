@@ -4,7 +4,10 @@ from functools import wraps
 from inspect import signature
 from cachetools import TTLCache
 
-wikibase_cache = TTLCache(maxsize=500, ttl=60)
+WIKIBASE_CACHE_TTL = 600  # 10 minutes
+WIKIBASE_CACHE_MAXSIZE = 500
+
+wikibase_cache = TTLCache(maxsize=WIKIBASE_CACHE_MAXSIZE, ttl=WIKIBASE_CACHE_TTL)
 
 
 def get_cached_wikibase(wikibase_id: int):
