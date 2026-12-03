@@ -63,6 +63,12 @@ def cache_wikibase_page(cache_key, page):
         _wikibase_page_cache.popitem(last=False)
 
 
+def clear_wikibase_page_cache():
+    """Clear all cached Wikibase pages."""
+
+    _wikibase_page_cache.clear()
+
+
 def clear_wikibase_page_cache(func):
     """Clear Wikibase page cache after a successful mutation."""
 
