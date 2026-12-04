@@ -6,6 +6,25 @@ from model.database import WikibaseModel, WikibaseURLModel
 from model.enum import WikibaseType
 
 
+def get_api_quantity_obs_wikibases_query() -> Select[tuple[WikibaseModel]]:
+    """Query Wikibases that Can Have API Quantity Observations"""
+
+    query = select(WikibaseModel).where(
+        and_(
+            WikibaseModel.checked,
+            or_(
+                # pylint: disable-next=singleton-comparison
+                WikibaseModel.wikibase_type == None,
+                WikibaseModel.wikibase_type != WikibaseType.TEST,
+            ),
+            # pylint: disable-next=singleton-comparison
+            WikibaseModel.script_path.has(WikibaseURLModel.id != None),
+        )
+    )
+
+    return query
+
+
 def get_connectivity_obs_wikibases_query() -> Select[tuple[WikibaseModel]]:
     """Query Wikibases that Can Have Connectivity Observations"""
 

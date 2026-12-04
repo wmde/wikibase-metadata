@@ -2,6 +2,7 @@
 
 from fetch_data.bulk.bulk_task_result import BulkTaskResult
 from fetch_data.bulk.get_wikibase_query import (
+    get_api_quantity_obs_wikibases_query,
     get_connectivity_obs_wikibases_query,
     get_external_identifier_obs_wikibases_query,
     get_log_obs_wikibases_query,
@@ -14,6 +15,7 @@ from fetch_data.bulk.get_wikibase_query import (
     get_user_obs_wikibases_query,
 )
 from fetch_data.bulk.update_bulk import (
+    update_bulk_api_quantity_observations,
     update_bulk_connectivity_observations,
     update_bulk_external_identifier_observations,
     update_bulk_log_observations,
@@ -25,6 +27,13 @@ from fetch_data.bulk.update_bulk import (
     update_bulk_time_to_first_value_observations,
     update_bulk_user_observations,
 )
+
+
+async def update_all_api_quantity_observations() -> BulkTaskResult:
+    """Update All API Quantity Observations"""
+
+    query = get_api_quantity_obs_wikibases_query()
+    return await update_bulk_api_quantity_observations(query)
 
 
 async def update_all_connectivity_observations() -> BulkTaskResult:

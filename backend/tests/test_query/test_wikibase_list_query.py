@@ -161,6 +161,8 @@ async def test_wikibase_list_query(
         "propertyPopularityObservations",
         "quantityObservations",
         "softwareVersionObservations",
+        "statisticsObservations",
+        "timeToFirstValueObservations",
         "userObservations",
     ]:
         assert obs in result_datum

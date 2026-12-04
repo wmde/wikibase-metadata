@@ -10,7 +10,7 @@ from model.database import WikibaseCategoryModel, WikibaseModel, WikibaseURLMode
 from model.enum import WikibaseCategory, WikibaseType, WikibaseURLType
 from tests.test_schema import test_schema
 
-ADD_WIKIBASE_QUERY = """
+ADD_WIKIBASE_MUTATION = """
 mutation MyMutation($wikibaseInput: WikibaseInput!) {
   addWikibase(wikibaseInput: $wikibaseInput) {
     id
@@ -22,7 +22,7 @@ async def execute_add_wikibase(name: str, urls: dict):
     """Run the addWikibase mutation with a name and URLs"""
 
     return await test_schema.execute(
-        ADD_WIKIBASE_QUERY,
+        ADD_WIKIBASE_MUTATION,
         variable_values={
             "wikibaseInput": {"wikibaseName": name, "urls": urls, "optIn": True}
         },
@@ -50,7 +50,7 @@ async def test_add_wikibase_mutation(
     """Test Add Wikibase"""
 
     result = await test_schema.execute(
-        ADD_WIKIBASE_QUERY,
+        ADD_WIKIBASE_MUTATION,
         variable_values={
             "wikibaseInput": {
                 "wikibaseName": "Mock Wikibase",
@@ -112,7 +112,7 @@ async def test_updates_wikibase_if_base_url_already_exists(
     original_id = int(result.data["addWikibase"]["id"])
 
     result = await test_schema.execute(
-        ADD_WIKIBASE_QUERY,
+        ADD_WIKIBASE_MUTATION,
         variable_values={
             "wikibaseInput": {
                 "wikibaseName": "Example Wikibase 2",
@@ -326,7 +326,7 @@ async def test_normalizes_urls(
     base_url = "example-1234.com"
 
     result = await test_schema.execute(
-        ADD_WIKIBASE_QUERY,
+        ADD_WIKIBASE_MUTATION,
         variable_values={
             "wikibaseInput": {
                 "wikibaseName": "Mock Wikibase Normalize",
@@ -354,7 +354,7 @@ async def test_normalizes_urls(
 
     for i, url in enumerate(url_variations):
         result = await test_schema.execute(
-            ADD_WIKIBASE_QUERY,
+            ADD_WIKIBASE_MUTATION,
             variable_values={
                 "wikibaseInput": {
                     "wikibaseName": f"Wikibase {i}",
@@ -405,7 +405,7 @@ async def test_marks_localhost_urls_as_test(
     """Test marks all Wikibases with a URL containing 'localhost' as test"""
 
     result = await test_schema.execute(
-        ADD_WIKIBASE_QUERY,
+        ADD_WIKIBASE_MUTATION,
         variable_values={
             "wikibaseInput": {
                 "wikibaseName": "Localhost Wikibase",
@@ -442,7 +442,7 @@ async def test_add_wikibase_opted_out_stores_only_necessary_data(
     base_url = "https://example-opted-out.com"
 
     result = await test_schema.execute(
-        ADD_WIKIBASE_QUERY,
+        ADD_WIKIBASE_MUTATION,
         variable_values={
             "wikibaseInput": {
                 "wikibaseName": "Private Wikibase",

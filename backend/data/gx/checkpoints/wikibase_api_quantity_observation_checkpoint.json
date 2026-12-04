@@ -1,0 +1,22 @@
+{
+	"actions": [
+		{
+			"name": "update_all_data_docs",
+			"site_names": [],
+			"type": "update_data_docs"
+		}
+	],
+	"id": "3391bca6-4a89-4d25-b319-05730414bb3d",
+	"name": "wikibase_api_quantity_observation_checkpoint",
+	"result_format": "SUMMARY",
+	"validation_definitions": [
+		{
+			"id": "34a72cda-6bca-49c8-8364-2d13f2a89eca",
+			"name": "obs_wikibase_api_quantity_observation_validation_definition"
+		},
+		{
+			"id": "34cf24cc-a5f1-41f5-a3f4-892083d30e76",
+			"name": "wikibase_api_quantity_observation_validation_definition"
+		}
+	]
+}

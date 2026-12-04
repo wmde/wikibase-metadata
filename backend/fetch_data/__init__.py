@@ -2,12 +2,14 @@
 
 from fetch_data.api_data import (
     WIKIBASE_API_TIMESTAMP_FORMAT,
+    create_api_quantity_observation,
     create_log_observation,
     create_recent_changes_observation,
     create_time_to_first_value_observation,
     create_user_observation,
 )
 from fetch_data.bulk import (
+    update_all_api_quantity_observations,
     update_all_connectivity_observations,
     update_all_external_identifier_observations,
     update_all_log_observations,
@@ -18,6 +20,7 @@ from fetch_data.bulk import (
     update_all_stats_observations,
     update_all_time_to_first_value_observations,
     update_all_user_observations,
+    update_out_of_date_api_quantity_observations,
     update_out_of_date_connectivity_observations,
     update_out_of_date_external_identifier_observations,
     update_out_of_date_log_first_observations,
