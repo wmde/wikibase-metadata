@@ -70,7 +70,7 @@ async def update_software_data_endpoint(x_scheduler_token: str = Header()):
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
         raise HTTPException(status_code=403, detail="Forbidden")
 
-    from resolvers.update import update_software_data
+    from fetch_data import update_software_data
 
     result = await update_software_data()
 
@@ -86,7 +86,7 @@ async def update_out_of_date_cloud_instances_endpoint(
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
         raise HTTPException(status_code=403, detail="Forbidden")
 
-    from resolvers.update import update_out_of_date_cloud_instances
+    from fetch_data import update_out_of_date_cloud_instances
 
     result = await update_out_of_date_cloud_instances()
 
