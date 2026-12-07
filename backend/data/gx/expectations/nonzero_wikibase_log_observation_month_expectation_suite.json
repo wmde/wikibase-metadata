@@ -51,7 +51,8 @@
 			"kwargs": {
 				"column_A": "last_log_date",
 				"column_B": "first_log_date",
-				"or_equal": true
+				"or_equal": true,
+				"ignore_row_if": "either_value_is_missing"
 			},
 			"meta": {},
 			"type": "expect_column_pair_values_a_to_be_greater_than_b"
