@@ -5,7 +5,7 @@ import os
 from typing import Optional
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import PlainTextResponse, StreamingResponse
 from strawberry.fastapi import GraphQLRouter
 
 from export_csv import export_metric_csv
@@ -36,7 +36,9 @@ app.include_router(GraphQLRouter(schema=schema), prefix="/graphql")
 
 
 @app.get("/csv/metrics")
-async def metric_csv(authorization: Optional[str] = None):
+async def metric_csv(
+    authorization: Optional[str] = None,
+) -> PlainTextResponse | StreamingResponse:
     """Quantity CSV"""
 
     if authorization is None:
@@ -51,7 +53,9 @@ async def metric_csv(authorization: Optional[str] = None):
 
 
 @app.post("/internal/update-missing-script-paths")
-async def update_missing_script_paths_endpoint(x_scheduler_token: str = Header()) -> int:
+async def update_missing_script_paths_endpoint(
+    x_scheduler_token: str = Header(),
+) -> int:
     """Scheduler - Update Missing Script Paths"""
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
         raise HTTPException(status_code=403, detail="Forbidden")
@@ -60,7 +64,6 @@ async def update_missing_script_paths_endpoint(x_scheduler_token: str = Header()
     from resolvers.update import update_missing_script_paths
 
     return await update_missing_script_paths()
-
 
 
 @app.post("/internal/update_software_data")
@@ -74,10 +77,9 @@ async def update_software_data_endpoint(x_scheduler_token: str = Header()) -> No
     return await update_software_data()
 
 
-
 @app.post("/internal/update_out_of_date_cloud_instances")
 async def update_out_of_date_cloud_instances_endpoint(
-    x_scheduler_token: str = Header()
+    x_scheduler_token: str = Header(),
 ) -> None:
     """Scheduler - Update Out of Date Cloud Instances"""
 
@@ -87,7 +89,6 @@ async def update_out_of_date_cloud_instances_endpoint(
     from fetch_data import update_out_of_date_cloud_instances
 
     return await update_out_of_date_cloud_instances()
-
 
 
 @app.post("/internal/update_missing_sparql_urls")
@@ -105,7 +106,7 @@ async def update_missing_sparql_urls_endpoint(x_scheduler_token: str = Header())
 @app.post("/internal/update_out_of_date_api_quantity_observations")
 async def update_out_of_date_api_quantity_observations_endpoint(
     x_scheduler_token: str = Header(),
-):
+) -> dict[str, int]:
     """Scheduler - Update Out of Date API Quantity Observations"""
 
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
@@ -121,7 +122,7 @@ async def update_out_of_date_api_quantity_observations_endpoint(
 @app.post("/internal/update_out_of_date_connectivity_observations")
 async def update_out_of_date_connectivity_observations_endpoint(
     x_scheduler_token: str = Header(),
-):
+) -> dict[str, int]:
     """Scheduler - Update Out of Date Connectivity Observations"""
 
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
@@ -137,7 +138,7 @@ async def update_out_of_date_connectivity_observations_endpoint(
 @app.post("/internal/update_out_of_date_log_first_observations")
 async def update_out_of_date_log_first_observations_endpoint(
     x_scheduler_token: str = Header(),
-):
+) -> dict[str, int]:
     """Scheduler - Update Out of Date Log First Observations"""
 
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
@@ -153,7 +154,7 @@ async def update_out_of_date_log_first_observations_endpoint(
 @app.post("/internal/update_out_of_date_log_last_observations")
 async def update_out_of_date_log_last_observations_endpoint(
     x_scheduler_token: str = Header(),
-):
+) -> dict[str, int]:
     """Scheduler - Update Out of Date Log Last Observations"""
 
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
@@ -169,7 +170,7 @@ async def update_out_of_date_log_last_observations_endpoint(
 @app.post("/internal/update_out_of_date_recent_changes_observations")
 async def update_out_of_date_recent_changes_observations_endpoint(
     x_scheduler_token: str = Header(),
-):
+) -> dict[str, int]:
     """Scheduler - Update Out of Date Recent Changes Observations"""
 
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
@@ -185,7 +186,7 @@ async def update_out_of_date_recent_changes_observations_endpoint(
 @app.post("/internal/update_out_of_date_property_observations")
 async def update_out_of_date_property_observations_endpoint(
     x_scheduler_token: str = Header(),
-):
+) -> dict[str, int]:
     """Scheduler - Update Out of Date Property Observations"""
 
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
@@ -201,7 +202,7 @@ async def update_out_of_date_property_observations_endpoint(
 @app.post("/internal/update_out_of_date_quantity_observations")
 async def update_out_of_date_quantity_observations_endpoint(
     x_scheduler_token: str = Header(),
-):
+) -> dict[str, int]:
     """Scheduler - Update Out of Date Quantity Observations"""
 
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
@@ -217,7 +218,7 @@ async def update_out_of_date_quantity_observations_endpoint(
 @app.post("/internal/update_out_of_date_software_observations")
 async def update_out_of_date_software_observations_endpoint(
     x_scheduler_token: str = Header(),
-):
+) -> dict[str, int]:
     """Scheduler - Update Out of Date Software Observations"""
 
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
@@ -233,7 +234,7 @@ async def update_out_of_date_software_observations_endpoint(
 @app.post("/internal/update_out_of_date_stats_observations")
 async def update_out_of_date_stats_observations_endpoint(
     x_scheduler_token: str = Header(),
-):
+) -> dict[str, int]:
     """Scheduler - Update Out of Date Stats Observations"""
 
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
@@ -249,7 +250,7 @@ async def update_out_of_date_stats_observations_endpoint(
 @app.post("/internal/update_out_of_date_time_to_first_value_observations")
 async def update_out_of_date_time_to_first_value_observations_endpoint(
     x_scheduler_token: str = Header(),
-):
+) -> dict[str, int]:
     """Scheduler - Update Out of Date Time to First Value Observations"""
 
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
@@ -265,7 +266,7 @@ async def update_out_of_date_time_to_first_value_observations_endpoint(
 @app.post("/internal/update_out_of_date_user_observations")
 async def update_out_of_date_user_observations_endpoint(
     x_scheduler_token: str = Header(),
-):
+) -> dict[str, int]:
     """Scheduler - Update Out of Date User Observations"""
 
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
@@ -281,7 +282,7 @@ async def update_out_of_date_user_observations_endpoint(
 @app.post("/internal/update_out_of_date_external_identifier_observations")
 async def update_out_of_date_external_identifier_observations_endpoint(
     x_scheduler_token: str = Header(),
-):
+) -> dict[str, int]:
     """Scheduler - Update Out of Date External Identifier Observations"""
 
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
