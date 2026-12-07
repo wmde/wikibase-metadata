@@ -51,7 +51,7 @@ async def metric_csv(authorization: Optional[str] = None):
 
 
 @app.post("/internal/update-missing-script-paths")
-async def update_missing_script_paths_endpoint(x_scheduler_token: str = Header()):
+async def update_missing_script_paths_endpoint(x_scheduler_token: str = Header()) -> int:
     """Scheduler - Update Missing Script Paths"""
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
         raise HTTPException(status_code=403, detail="Forbidden")
@@ -59,28 +59,26 @@ async def update_missing_script_paths_endpoint(x_scheduler_token: str = Header()
     # These have to imported here to avoid circular imports error on app startup
     from resolvers.update import update_missing_script_paths
 
-    result = await update_missing_script_paths()
+    return await update_missing_script_paths()
 
-    return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
 @app.post("/internal/update_software_data")
-async def update_software_data_endpoint(x_scheduler_token: str = Header()):
+async def update_software_data_endpoint(x_scheduler_token: str = Header()) -> None:
     """Scheduler - Update Software Data"""
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
         raise HTTPException(status_code=403, detail="Forbidden")
 
     from fetch_data import update_software_data
 
-    result = await update_software_data()
+    return await update_software_data()
 
-    return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
 @app.post("/internal/update_out_of_date_cloud_instances")
 async def update_out_of_date_cloud_instances_endpoint(
-    x_scheduler_token: str = Header(),
-):
+    x_scheduler_token: str = Header()
+) -> None:
     """Scheduler - Update Out of Date Cloud Instances"""
 
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
@@ -88,9 +86,8 @@ async def update_out_of_date_cloud_instances_endpoint(
 
     from fetch_data import update_out_of_date_cloud_instances
 
-    result = await update_out_of_date_cloud_instances()
+    return await update_out_of_date_cloud_instances()
 
-    return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
 @app.post("/internal/update_missing_sparql_urls")
