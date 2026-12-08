@@ -5,8 +5,10 @@ from sqlalchemy import select
 from data.database_connection import get_async_session
 from model.database import WikibaseModel
 from resolvers.add.add_wikibase import clear_optional_wikibase_data
+from wikibase_cache import invalidate_wikibase_cache_after_mutation
 
 
+@invalidate_wikibase_cache_after_mutation
 async def update_wikibase_opt_in(wikibase_id: int, opt_in: bool) -> bool:
     """Update Wikibase opt-in status."""
 

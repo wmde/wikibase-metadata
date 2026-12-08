@@ -15,6 +15,11 @@ from model.strawberry.output import (
     WikibaseStrawberryModel,
 )
 from resolvers.util import get_filtered_wikibase_query, get_sorted_wikibase_query
+from wikibase_page_cache import (
+    cache_wikibase_page,
+    get_cached_wikibase_page,
+    get_wikibase_page_cache_key,
+)
 
 
 async def get_wikibase_page(
@@ -31,6 +36,13 @@ async def get_wikibase_page(
     )
     query = get_sorted_wikibase_query(query, sort_by)
 
+    cache_key = get_wikibase_page_cache_key(query, page_number, page_size)
+
+    cached_page = get_cached_wikibase_page(cache_key)
+
+    if cached_page is not None:
+        return cached_page
+
     async with get_async_session() as async_session:
         total_count = await async_session.scalar(
             # pylint: disable-next=not-callable
@@ -46,12 +58,16 @@ async def get_wikibase_page(
 
         results = (await async_session.scalars(paginated_query)).all()
 
-        return Page.marshal(
+        page = Page.marshal(
             page_number,
             page_size,
             total_count,
             [WikibaseStrawberryModel.marshal(c) for c in results],
         )
+
+    cache_wikibase_page(cache_key, page)
+
+    return page
 
 
 def compile_selected_fields(info: Info) -> list[str]:

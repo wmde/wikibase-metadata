@@ -3,8 +3,10 @@
 from data.database_connection import get_async_session
 from fetch_data.utils import get_wikibase_from_database
 from model.database import WikibaseLanguageModel, WikibaseModel
+from wikibase_cache import invalidate_wikibase_cache_after_mutation
 
 
+@invalidate_wikibase_cache_after_mutation
 async def add_wikibase_language(wikibase_id: int, language: str) -> bool:
     """
     Add Additional Language to Wikibase
@@ -34,6 +36,7 @@ async def add_wikibase_language(wikibase_id: int, language: str) -> bool:
         return clean_language in [l.language for l in wikibase.languages]
 
 
+@invalidate_wikibase_cache_after_mutation
 async def remove_wikibase_language(wikibase_id: int, language: str) -> bool:
     """
     Remove Language from Wikibase
@@ -70,6 +73,7 @@ async def remove_wikibase_language(wikibase_id: int, language: str) -> bool:
         return clean_language not in [l.language for l in wikibase.languages]
 
 
+@invalidate_wikibase_cache_after_mutation
 async def update_wikibase_primary_language(wikibase_id: int, language: str) -> bool:
     """
     Update Wikibase Language
