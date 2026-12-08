@@ -21,6 +21,7 @@ describe('WikibaseAccess', async () => {
 						sparqlFrontendUrl: 'https://query.test-wikibase-001.test',
 						scriptPath: scriptPath
 					},
+					apiQuantityObservations: { mostRecent: null },
 					externalIdentifierObservations: { mostRecent: null },
 					quantityObservations: { mostRecent: null },
 					recentChangesObservations: { mostRecent: null },
@@ -79,6 +80,7 @@ describe('WikibaseAccess', async () => {
 						scriptPath: null,
 						sparqlFrontendUrl: 'https://query.test-wikibase-001.test'
 					},
+					apiQuantityObservations: { mostRecent: null },
 					externalIdentifierObservations: { mostRecent: null },
 					quantityObservations: { mostRecent: null },
 					recentChangesObservations: { mostRecent: null },

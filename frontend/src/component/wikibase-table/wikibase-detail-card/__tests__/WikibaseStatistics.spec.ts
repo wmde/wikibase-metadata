@@ -18,6 +18,7 @@ describe('WikibaseStatistics', async () => {
 						scriptPath: null,
 						sparqlFrontendUrl: 'https://test-wikibase-001.test/query'
 					},
+					apiQuantityObservations: { mostRecent: null },
 					externalIdentifierObservations: {
 						mostRecent: {
 							id: '-1',

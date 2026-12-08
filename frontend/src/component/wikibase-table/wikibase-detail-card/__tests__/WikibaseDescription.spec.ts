@@ -18,6 +18,7 @@ describe('WikibaseDescription', async () => {
 						scriptPath: null,
 						sparqlFrontendUrl: null
 					},
+					apiQuantityObservations: { mostRecent: null },
 					externalIdentifierObservations: { mostRecent: null },
 					quantityObservations: { mostRecent: null },
 					recentChangesObservations: { mostRecent: null },
