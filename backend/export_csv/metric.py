@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncConnection
 
 from export_csv.util import export_csv
 from model.database import (
+    WikibaseAPIQuantityObservationModel,
     WikibaseExternalIdentifierObservationModel,
     WikibaseModel,
     WikibaseQuantityObservationModel,
@@ -53,12 +54,42 @@ def get_metrics_query() -> Select:
                     and_(
                         # WikibaseModel.wikibase_type != WikibaseType.CLOUD,
                         WikibaseModel.wikibase_type
-                        != WikibaseType.TEST,
+                        != WikibaseType.TEST
                     ),
                 ),
             )
         )
         .cte(name="filtered_wikibases")
+    )
+
+    api_quantity_rank_subquery = (
+        select(
+            WikibaseAPIQuantityObservationModel.id,
+            # pylint: disable-next=not-callable
+            func.rank()
+            .over(
+                partition_by=WikibaseAPIQuantityObservationModel.wikibase_id,
+                order_by=[
+                    WikibaseAPIQuantityObservationModel.observation_date.desc(),
+                    WikibaseAPIQuantityObservationModel.id,
+                ],
+            )
+            .label("rank"),
+        )
+        .where((WikibaseAPIQuantityObservationModel.returned_data))
+        .subquery()
+    )
+    most_recent_successful_api_q_obs = (
+        select(WikibaseAPIQuantityObservationModel)
+        .join(
+            api_quantity_rank_subquery,
+            onclause=and_(
+                WikibaseAPIQuantityObservationModel.id
+                == api_quantity_rank_subquery.c.id,
+                api_quantity_rank_subquery.c.rank == 1,
+            ),
+        )
+        .cte(name="filtered_api_quantity_observations")
     )
 
     external_identifier_rank_subquery = (
@@ -212,13 +243,29 @@ def get_metrics_query() -> Select:
             filtered_wikibase_subquery.c.reuse,
             filtered_wikibase_subquery.c.date_added.label("date_added"),
             WikibaseURLModel.url.label("base_url"),
-            most_recent_successful_quantity_obs.c.date.label(
-                "quantity_observation_date"
+            most_recent_successful_api_q_obs.c.date.label(
+                "api_quantity_observation_date"
             ),
-            most_recent_successful_quantity_obs.c.total_items,
-            most_recent_successful_quantity_obs.c.total_lexemes,
-            most_recent_successful_quantity_obs.c.total_properties,
-            most_recent_successful_quantity_obs.c.total_triples,
+            most_recent_successful_api_q_obs.c.total_items.label("api_total_items"),
+            most_recent_successful_api_q_obs.c.total_lexemes.label("api_total_lexemes"),
+            most_recent_successful_api_q_obs.c.total_properties.label(
+                "api_total_properties"
+            ),
+            most_recent_successful_quantity_obs.c.date.label(
+                "sparql_quantity_observation_date"
+            ),
+            most_recent_successful_quantity_obs.c.total_items.label(
+                "sparql_total_items"
+            ),
+            most_recent_successful_quantity_obs.c.total_lexemes.label(
+                "sparql_total_lexemes"
+            ),
+            most_recent_successful_quantity_obs.c.total_properties.label(
+                "sparql_total_properties"
+            ),
+            most_recent_successful_quantity_obs.c.total_triples.label(
+                "sparql_total_triples"
+            ),
             most_recent_successful_ei_obs.c.date.label("ei_observation_date"),
             most_recent_successful_ei_obs.c.total_external_identifier_properties.label(
                 "total_ei_properties"
@@ -260,6 +307,12 @@ def get_metrics_query() -> Select:
                 filtered_wikibase_subquery.c.id == WikibaseURLModel.wikibase_id,
                 WikibaseURLModel.url_type == WikibaseURLType.BASE_URL,
             ),
+        )
+        .join(
+            most_recent_successful_api_q_obs,
+            onclause=filtered_wikibase_subquery.c.id
+            == most_recent_successful_api_q_obs.c.wikibase_id,
+            isouter=True,
         )
         .join(
             most_recent_successful_quantity_obs,
