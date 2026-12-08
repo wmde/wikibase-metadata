@@ -122,7 +122,7 @@ def get_metrics_query() -> Select:
         .cte(name="filtered_external_identifier_observations")
     )
 
-    quantity_rank_subquery = (
+    sparql_quantity_rank_subquery = (
         select(
             WikibaseQuantityObservationModel.id,
             # pylint: disable-next=not-callable
@@ -139,13 +139,14 @@ def get_metrics_query() -> Select:
         .where((WikibaseQuantityObservationModel.returned_data))
         .subquery()
     )
-    most_recent_successful_quantity_obs = (
+    most_recent_successful_sparql_q_obs = (
         select(WikibaseQuantityObservationModel)
         .join(
-            quantity_rank_subquery,
+            sparql_quantity_rank_subquery,
             onclause=and_(
-                WikibaseQuantityObservationModel.id == quantity_rank_subquery.c.id,
-                quantity_rank_subquery.c.rank == 1,
+                WikibaseQuantityObservationModel.id
+                == sparql_quantity_rank_subquery.c.id,
+                sparql_quantity_rank_subquery.c.rank == 1,
             ),
         )
         .cte(name="filtered_quantity_observations")
@@ -251,19 +252,19 @@ def get_metrics_query() -> Select:
             most_recent_successful_api_q_obs.c.total_properties.label(
                 "api_total_properties"
             ),
-            most_recent_successful_quantity_obs.c.date.label(
+            most_recent_successful_sparql_q_obs.c.date.label(
                 "sparql_quantity_observation_date"
             ),
-            most_recent_successful_quantity_obs.c.total_items.label(
+            most_recent_successful_sparql_q_obs.c.total_items.label(
                 "sparql_total_items"
             ),
-            most_recent_successful_quantity_obs.c.total_lexemes.label(
+            most_recent_successful_sparql_q_obs.c.total_lexemes.label(
                 "sparql_total_lexemes"
             ),
-            most_recent_successful_quantity_obs.c.total_properties.label(
+            most_recent_successful_sparql_q_obs.c.total_properties.label(
                 "sparql_total_properties"
             ),
-            most_recent_successful_quantity_obs.c.total_triples.label(
+            most_recent_successful_sparql_q_obs.c.total_triples.label(
                 "sparql_total_triples"
             ),
             most_recent_successful_ei_obs.c.date.label("ei_observation_date"),
@@ -315,9 +316,9 @@ def get_metrics_query() -> Select:
             isouter=True,
         )
         .join(
-            most_recent_successful_quantity_obs,
+            most_recent_successful_sparql_q_obs,
             onclause=filtered_wikibase_subquery.c.id
-            == most_recent_successful_quantity_obs.c.wikibase_id,
+            == most_recent_successful_sparql_q_obs.c.wikibase_id,
             isouter=True,
         )
         .join(
