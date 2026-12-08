@@ -22,15 +22,24 @@ defineProps<{ wikibase: SingleWikibaseFragment }>()
 			/>
 			<WikibaseStatistic
 				label="Items"
-				:value="wikibase.quantityObservations.mostRecent?.totalItems"
+				:value="
+					wikibase.apiQuantityObservations.mostRecent?.totalItems ??
+					wikibase.quantityObservations.mostRecent?.totalItems
+				"
 			/>
 			<WikibaseStatistic
 				label="Properties"
-				:value="wikibase.quantityObservations.mostRecent?.totalProperties"
+				:value="
+					wikibase.apiQuantityObservations.mostRecent?.totalProperties ??
+					wikibase.quantityObservations.mostRecent?.totalProperties
+				"
 			/>
 			<WikibaseStatistic
 				label="Lexemes"
-				:value="wikibase.quantityObservations.mostRecent?.totalLexemes"
+				:value="
+					wikibase.apiQuantityObservations.mostRecent?.totalLexemes ??
+					wikibase.quantityObservations.mostRecent?.totalLexemes
+				"
 			/>
 			<WikibaseStatistic
 				label="External Identifiers"

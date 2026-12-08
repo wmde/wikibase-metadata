@@ -18,6 +18,15 @@ export const singleWikibaseQuery = gql`
 			sparqlFrontendUrl
 		}
 		wikibaseType
+		apiQuantityObservations {
+			mostRecent {
+				id
+				observationDate
+				totalItems
+				totalLexemes
+				totalProperties
+			}
+		}
 		externalIdentifierObservations {
 			mostRecent {
 				id

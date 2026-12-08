@@ -50,6 +50,15 @@ export type SingleWikibaseQuery = {
 		description: string | null
 		wikibaseType: WikibaseType
 		urls: { baseUrl: string; scriptPath: string | null; sparqlFrontendUrl: string | null }
+		apiQuantityObservations: {
+			mostRecent: {
+				id: string
+				observationDate: Date
+				totalItems: number | null
+				totalLexemes: number | null
+				totalProperties: number | null
+			} | null
+		}
 		externalIdentifierObservations: {
 			mostRecent: {
 				id: string
@@ -92,6 +101,15 @@ export type SingleWikibaseFragment = {
 	description: string | null
 	wikibaseType: WikibaseType
 	urls: { baseUrl: string; scriptPath: string | null; sparqlFrontendUrl: string | null }
+	apiQuantityObservations: {
+		mostRecent: {
+			id: string
+			observationDate: Date
+			totalItems: number | null
+			totalLexemes: number | null
+			totalProperties: number | null
+		} | null
+	}
 	externalIdentifierObservations: {
 		mostRecent: {
 			id: string
