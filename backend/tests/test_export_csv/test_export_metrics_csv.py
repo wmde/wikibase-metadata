@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from export_csv.metric import export_metric_csv
 from model.database import (
+    WikibaseAPIQuantityObservationModel,
     WikibaseExternalIdentifierObservationModel,
     WikibaseQuantityObservationModel,
     WikibaseRecentChangesObservationModel,
@@ -26,11 +27,15 @@ EXPECTED_HEADER_ROW = ",".join(
         "reuse",
         "date_added",
         "base_url",
-        "quantity_observation_date",
-        "total_items",
-        "total_lexemes",
-        "total_properties",
-        "total_triples",
+        "api_quantity_observation_date",
+        "api_total_items",
+        "api_total_lexemes",
+        "api_total_properties",
+        "sparql_quantity_observation_date",
+        "sparql_total_items",
+        "sparql_total_lexemes",
+        "sparql_total_properties",
+        "sparql_total_triples",
         "ei_observation_date",
         "total_ei_properties",
         "total_ei_statements",
@@ -59,7 +64,12 @@ EXPECTED_PATTERN_LIST = [
     re.compile(r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+\+00:00"),
     # base_url
     re.compile(r"https?://[a-z0-9\-_.\?=/]+"),
-    # Quantity
+    # API Quantity
+    re.compile(r"(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+\+00:00|)"),
+    re.compile(r"(\d+\.0|)"),
+    re.compile(r"(\d+\.0|)"),
+    re.compile(r"(\d+\.0|)"),
+    # SPARQL Quantity
     re.compile(r"(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+\+00:00|)"),
     re.compile(r"(\d+\.0|)"),
     re.compile(r"(\d+\.0|)"),
@@ -110,15 +120,24 @@ async def wikibases(db_session):  # pylint: disable=too-many-locals, too-many-st
 
         primary_wikibase_id = wikibase_ids[0]
 
-        quantity_obs = WikibaseQuantityObservationModel()
-        quantity_obs.wikibase_id = primary_wikibase_id
-        quantity_obs.returned_data = True
-        quantity_obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
-        quantity_obs.total_items = 100
-        quantity_obs.total_lexemes = 10
-        quantity_obs.total_properties = 20
-        quantity_obs.total_triples = 500
-        session.add(quantity_obs)
+        api_q_obs = WikibaseAPIQuantityObservationModel()
+        api_q_obs.wikibase_id = primary_wikibase_id
+        api_q_obs.returned_data = True
+        api_q_obs.observation_date = datetime(2026, 12, 1, tzinfo=UTC)
+        api_q_obs.total_items = 99
+        api_q_obs.total_lexemes = 9
+        api_q_obs.total_properties = 1
+        session.add(api_q_obs)
+
+        sparql_q_obs = WikibaseQuantityObservationModel()
+        sparql_q_obs.wikibase_id = primary_wikibase_id
+        sparql_q_obs.returned_data = True
+        sparql_q_obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
+        sparql_q_obs.total_items = 100
+        sparql_q_obs.total_lexemes = 10
+        sparql_q_obs.total_properties = 20
+        sparql_q_obs.total_triples = 500
+        session.add(sparql_q_obs)
 
         ei_obs = WikibaseExternalIdentifierObservationModel()
         ei_obs.wikibase_id = primary_wikibase_id
