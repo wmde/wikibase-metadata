@@ -37,8 +37,6 @@ def get_filtered_wikibase_query(
             query = query.options(
                 selectinload(WikibaseModel.property_popularity_observations)
             )
-        if "quantityObservations" in fields:
-            query = query.options(selectinload(WikibaseModel.quantity_observations))
         if "recentChangesObservations" in fields:
             query = query.options(
                 selectinload(WikibaseModel.recent_changes_observations)
@@ -46,6 +44,10 @@ def get_filtered_wikibase_query(
         if "softwareVersionObservations" in fields:
             query = query.options(
                 selectinload(WikibaseModel.software_version_observations)
+            )
+        if "sparqlQuantityOptions" in fields or "quantityObservations" in fields:
+            query = query.options(
+                selectinload(WikibaseModel.sparql_quantity_observations)
             )
         if "statisticsObservations" in fields:
             query = query.options(

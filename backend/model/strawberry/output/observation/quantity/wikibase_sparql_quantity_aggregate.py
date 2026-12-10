@@ -5,9 +5,9 @@ import strawberry
 from model.strawberry.scalars import BigInt
 
 
-@strawberry.type(name="WikibaseQuantityAggregate")
-class WikibaseQuantityAggregateStrawberryModel:
-    """Aggregate Quantity"""
+@strawberry.type(name="WikibaseSPARQLQuantityAggregate")
+class WikibaseSPARQLQuantityAggregateStrawberryModel:
+    """Aggregate SPARQL Quantity"""
 
     total_items: int = strawberry.field(description="Total Items", graphql_type=BigInt)
     total_lexemes: int = strawberry.field(

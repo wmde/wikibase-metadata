@@ -33,7 +33,7 @@ export const useWikiTotalStore = defineStore('wiki-total', (): WikibaseTotalStor
 			(data.value = {
 				totalCount: result.data.wikibaseList.meta.totalCount,
 				totalEdits: computeTotalEdits(result.data.aggregateRecentChanges),
-				totalTriples: result.data.aggregateQuantity.totalTriples
+				totalTriples: result.data.aggregateSparqlQuantity.totalTriples
 			})
 	)
 

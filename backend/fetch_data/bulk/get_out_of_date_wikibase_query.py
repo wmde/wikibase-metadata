@@ -8,9 +8,9 @@ from fetch_data.bulk.get_wikibase_query import (
     get_external_identifier_obs_wikibases_query,
     get_log_obs_wikibases_query,
     get_property_popularity_obs_wikibases_query,
-    get_quantity_obs_wikibases_query,
     get_recent_changes_obs_wikibases_query,
     get_software_obs_wikibases_query,
+    get_sparql_quantity_obs_wikibases_query,
     get_stats_obs_wikibases_query,
     get_time_to_first_value_obs_wikibases_query,
     get_user_obs_wikibases_query,
@@ -22,9 +22,9 @@ from model.database import (
     WikibaseLogMonthObservationModel,
     WikibaseModel,
     WikibasePropertyPopularityObservationModel,
-    WikibaseQuantityObservationModel,
     WikibaseRecentChangesObservationModel,
     WikibaseSoftwareVersionObservationModel,
+    WikibaseSPARQLQuantityObservationModel,
     WikibaseStatisticsObservationModel,
     WikibaseTimeToFirstValueObservationModel,
     WikibaseUserObservationModel,
@@ -209,32 +209,6 @@ def get_wikibase_with_out_of_date_property_popularity_obs_query() -> (
     return query
 
 
-def get_wikibase_with_out_of_date_quantity_obs_query() -> Select[tuple[WikibaseModel]]:
-    """Query Wikibases with Out of Date Quantity Observations"""
-
-    base_query = get_quantity_obs_wikibases_query()
-    query = base_query.where(
-        not_(
-            WikibaseModel.quantity_observations.any(
-                or_(
-                    WikibaseQuantityObservationModel.observation_date
-                    > (datetime.now(UTC) - timedelta(weeks=1, hours=SAFE_HOUR_MARGIN)),
-                    and_(
-                        WikibaseQuantityObservationModel.returned_data,
-                        WikibaseQuantityObservationModel.observation_date
-                        > (
-                            datetime.now(UTC)
-                            - timedelta(weeks=4, hours=SAFE_HOUR_MARGIN)
-                        ),
-                    ),
-                )
-            )
-        )
-    )
-
-    return query
-
-
 def get_wikibase_with_out_of_date_recent_changes_obs_query() -> (
     Select[tuple[WikibaseModel]]
 ):
@@ -276,6 +250,34 @@ def get_wikibase_with_out_of_date_software_obs_query() -> Select[tuple[WikibaseM
                     and_(
                         WikibaseSoftwareVersionObservationModel.returned_data,
                         WikibaseSoftwareVersionObservationModel.observation_date
+                        > (
+                            datetime.now(UTC)
+                            - timedelta(weeks=4, hours=SAFE_HOUR_MARGIN)
+                        ),
+                    ),
+                )
+            )
+        )
+    )
+
+    return query
+
+
+def get_wikibase_with_out_of_date_sparql_quantity_obs_query() -> (
+    Select[tuple[WikibaseModel]]
+):
+    """Query Wikibases with Out of Date SPARQL Quantity Observations"""
+
+    base_query = get_sparql_quantity_obs_wikibases_query()
+    query = base_query.where(
+        not_(
+            WikibaseModel.sparql_quantity_observations.any(
+                or_(
+                    WikibaseSPARQLQuantityObservationModel.observation_date
+                    > (datetime.now(UTC) - timedelta(weeks=1, hours=SAFE_HOUR_MARGIN)),
+                    and_(
+                        WikibaseSPARQLQuantityObservationModel.returned_data,
+                        WikibaseSPARQLQuantityObservationModel.observation_date
                         > (
                             datetime.now(UTC)
                             - timedelta(weeks=4, hours=SAFE_HOUR_MARGIN)

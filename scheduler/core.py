@@ -16,8 +16,8 @@ from .jobs import (
     run_update_out_of_date_log_last_observations,
     run_update_out_of_date_recent_changes_observations,
     run_update_out_of_date_property_observations,
-    run_update_out_of_date_quantity_observations,
     run_update_out_of_date_software_observations,
+    run_update_out_of_date_sparql_quantity_observations,
     run_update_out_of_date_stats_observations,
     run_update_out_of_date_time_to_first_value_observations,
     run_update_out_of_date_user_observations,
@@ -96,7 +96,7 @@ def create_scheduler() -> AsyncIOScheduler:
     )
 
     scheduler.add_job(
-        run_update_out_of_date_quantity_observations,
+        run_update_out_of_date_sparql_quantity_observations,
         CronTrigger(day_of_week=0, hour=5),
         id="update_out_of_date_quantity_observations",
         **job_defaults

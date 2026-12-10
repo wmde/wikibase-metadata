@@ -1,14 +1,16 @@
-"""Test Wikibase All Quantity Observations"""
+"""Test Wikibase All SPARQL Quantity Observations"""
 
 from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from model.database import WikibaseModel, WikibaseQuantityObservationModel
-from tests.test_query.wikibase.quantity_obs.assert_quantity import assert_quantity
-from tests.test_query.wikibase.quantity_obs.quantity_fragment import (
-    WIKIBASE_QUANTITY_OBSERVATION_FRAGMENT,
+from model.database import WikibaseModel, WikibaseSPARQLQuantityObservationModel
+from tests.test_query.wikibase.sparql_quantity_obs.assert_quantity import (
+    assert_quantity,
+)
+from tests.test_query.wikibase.sparql_quantity_obs.quantity_fragment import (
+    WIKIBASE_SPARQL_QUANTITY_OBSERVATION_FRAGMENT,
 )
 from tests.test_schema import test_schema
 from tests.utils import assert_property_value
@@ -17,7 +19,7 @@ WIKIBASE_QUANTITY_ALL_OBSERVATIONS_QUERY = """
 query MyQuery($wikibaseId: Int!) {
   wikibase(wikibaseId: $wikibaseId) {
     id
-    quantityObservations {
+    sparqlQuantityObservations {
       allObservations {
         ...WikibaseQuantityObservationFragment
       }
@@ -25,7 +27,7 @@ query MyQuery($wikibaseId: Int!) {
   }
 }
 
-""" + WIKIBASE_QUANTITY_OBSERVATION_FRAGMENT
+""" + WIKIBASE_SPARQL_QUANTITY_OBSERVATION_FRAGMENT
 
 
 @pytest.fixture
@@ -43,7 +45,7 @@ async def wikibase_with_two_quantity_observations(db_session):
         await session.flush()
         await session.refresh(wikibase)
 
-        obs1 = WikibaseQuantityObservationModel()
+        obs1 = WikibaseSPARQLQuantityObservationModel()
         obs1.wikibase_id = wikibase.id
         obs1.returned_data = True
         obs1.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
@@ -55,7 +57,7 @@ async def wikibase_with_two_quantity_observations(db_session):
         await session.flush()
         await session.refresh(obs1)
 
-        obs2 = WikibaseQuantityObservationModel()
+        obs2 = WikibaseSPARQLQuantityObservationModel()
         obs2.wikibase_id = wikibase.id
         obs2.returned_data = False
         obs2.observation_date = datetime(2024, 3, 2, tzinfo=UTC)
@@ -93,12 +95,12 @@ async def test_wikibase_quantity_all_observations_query(
     assert "wikibase" in result.data
     result_wikibase = result.data["wikibase"]
     assert_property_value(result_wikibase, "id", str(wikibase_id))
-    assert "quantityObservations" in result_wikibase
+    assert "sparqlQuantityObservations" in result_wikibase
 
-    assert "allObservations" in result_wikibase["quantityObservations"]
+    assert "allObservations" in result_wikibase["sparqlQuantityObservations"]
     assert (
         len(
-            quantity_observation_list := result_wikibase["quantityObservations"][
+            quantity_observation_list := result_wikibase["sparqlQuantityObservations"][
                 "allObservations"
             ]
         )

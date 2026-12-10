@@ -32,15 +32,15 @@ const pageWikibasesQuery = gql`
 			baseUrl
 		}
 		wikibaseType
-		quantityObservations {
-			mostRecent {
-				totalTriples
-			}
-		}
 		recentChangesObservations {
 			mostRecent {
 				botChangeCount
 				humanChangeCount
+			}
+		}
+		sparqlQuantityObservations {
+			mostRecent {
+				totalTriples
 			}
 		}
 	}

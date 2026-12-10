@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from model.database import WikibaseModel, WikibaseQuantityObservationModel
+from model.database import WikibaseModel, WikibaseSPARQLQuantityObservationModel
 from tests.test_query.wikibase_list_query import WIKIBASE_LIST_QUERY
 from tests.test_schema import test_schema
 from tests.utils import assert_layered_property_value, assert_page_meta
@@ -28,7 +28,7 @@ async def eleven_wikibases_with_one_quantity(db_session):
             await session.refresh(wikibase)
 
             if i == 10:
-                observation = WikibaseQuantityObservationModel()
+                observation = WikibaseSPARQLQuantityObservationModel()
                 observation.wikibase_id = wikibase.id
                 observation.returned_data = True
                 observation.observation_date = datetime(2024, 3, 6, tzinfo=UTC)

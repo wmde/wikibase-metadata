@@ -16,9 +16,9 @@ from model.strawberry.output.observation import (
     WikibaseLogObservationStrawberryModel,
     WikibaseObservationSetStrawberryModel,
     WikibasePropertyPopularityObservationStrawberryModel,
-    WikibaseQuantityObservationStrawberryModel,
     WikibaseRecentChangesObservationStrawberryModel,
     WikibaseSoftwareVersionObservationStrawberryModel,
+    WikibaseSPARQLQuantityObservationStrawberryModel,
     WikibaseStatisticsObservationStrawberryModel,
     WikibaseTimeToFirstValueObservationStrawberryModel,
     WikibaseUserObservationStrawberryModel,
@@ -66,8 +66,8 @@ class WikibaseStrawberryModel:
     _property_popularity_observations: strawberry.Private[
         Optional[list[WikibasePropertyPopularityObservationStrawberryModel]]
     ]
-    _quantity_observations: strawberry.Private[
-        Optional[list[WikibaseQuantityObservationStrawberryModel]]
+    _sparql_quantity_observations: strawberry.Private[
+        Optional[list[WikibaseSPARQLQuantityObservationStrawberryModel]]
     ]
     _recent_changes_observations: strawberry.Private[
         Optional[list[WikibaseRecentChangesObservationStrawberryModel]]
@@ -225,34 +225,15 @@ class WikibaseStrawberryModel:
                 for o in model.property_popularity_observations
             )
 
-    @strawberry.field(description="Quantity Data")
+    @strawberry.field(deprecation_reason="moved to sparqlQuantityObservations")
     async def quantity_observations(
         self,
     ) -> WikibaseObservationSetStrawberryModel[
-        WikibaseQuantityObservationStrawberryModel
+        WikibaseSPARQLQuantityObservationStrawberryModel
     ]:
-        """Summon Quantity Data on Specific Request"""
+        """moved to sparqlQuantityObservations"""
 
-        if self._quantity_observations is not None:
-            return WikibaseObservationSetStrawberryModel.marshal(
-                self._quantity_observations
-            )
-        async with get_async_session() as async_session:
-            model = (
-                (
-                    await async_session.scalars(
-                        select(WikibaseModel)
-                        .options(joinedload(WikibaseModel.quantity_observations))
-                        .where(WikibaseModel.id == int(self.id))
-                    )
-                )
-                .unique()
-                .one()
-            )
-            return WikibaseObservationSetStrawberryModel.marshal(
-                WikibaseQuantityObservationStrawberryModel.marshal(o)
-                for o in model.quantity_observations
-            )
+        return await self.sparql_quantity_observations()
 
     @strawberry.field(description="Recent Changes Data")
     async def recent_changes_observations(
@@ -312,6 +293,35 @@ class WikibaseStrawberryModel:
             return WikibaseObservationSetStrawberryModel.marshal(
                 WikibaseSoftwareVersionObservationStrawberryModel.marshal(o)
                 for o in model.software_version_observations
+            )
+
+    @strawberry.field(description="SPARQL Quantity Data")
+    async def sparql_quantity_observations(
+        self,
+    ) -> WikibaseObservationSetStrawberryModel[
+        WikibaseSPARQLQuantityObservationStrawberryModel
+    ]:
+        """Summon Quantity Data on Specific Request"""
+
+        if self._sparql_quantity_observations is not None:
+            return WikibaseObservationSetStrawberryModel.marshal(
+                self._sparql_quantity_observations
+            )
+        async with get_async_session() as async_session:
+            model = (
+                (
+                    await async_session.scalars(
+                        select(WikibaseModel)
+                        .options(joinedload(WikibaseModel.sparql_quantity_observations))
+                        .where(WikibaseModel.id == int(self.id))
+                    )
+                )
+                .unique()
+                .one()
+            )
+            return WikibaseObservationSetStrawberryModel.marshal(
+                WikibaseSPARQLQuantityObservationStrawberryModel.marshal(o)
+                for o in model.sparql_quantity_observations
             )
 
     @strawberry.field(description="Statistics Data")
@@ -414,9 +424,9 @@ class WikibaseStrawberryModel:
         external_identifier = get_preloaded("external_identifier_observations")
         log_month = get_preloaded("log_month_observations")
         property_popularity = get_preloaded("property_popularity_observations")
-        quantity = get_preloaded("quantity_observations")
         recent_changes = get_preloaded("recent_changes_observations")
         software_version = get_preloaded("software_version_observations")
+        sparql_quantity = get_preloaded("sparql_quantity_observations")
         statistics = get_preloaded("statistics_observations")
         time_to_first_value = get_preloaded("time_to_first_value_observations")
         user = get_preloaded("user_observations")
@@ -468,14 +478,6 @@ class WikibaseStrawberryModel:
                 if property_popularity is not None
                 else None
             ),
-            _quantity_observations=(
-                [
-                    WikibaseQuantityObservationStrawberryModel.marshal(o)
-                    for o in quantity
-                ]
-                if quantity is not None
-                else None
-            ),
             _recent_changes_observations=(
                 [
                     WikibaseRecentChangesObservationStrawberryModel.marshal(o)
@@ -490,6 +492,14 @@ class WikibaseStrawberryModel:
                     for o in software_version
                 ]
                 if software_version is not None
+                else None
+            ),
+            _sparql_quantity_observations=(
+                [
+                    WikibaseSPARQLQuantityObservationStrawberryModel.marshal(o)
+                    for o in sparql_quantity
+                ]
+                if sparql_quantity is not None
                 else None
             ),
             _statistics_observations=(

@@ -6,27 +6,27 @@ from sqlalchemy import Select, and_, asc, desc, func, select, cast, String
 
 from model.database import (
     WikibaseModel,
-    WikibaseQuantityObservationModel,
     WikibaseRecentChangesObservationModel,
+    WikibaseSPARQLQuantityObservationModel,
 )
 from model.strawberry.input import SortColumn, SortDirection, WikibaseSortInput
 
 Q_RANK = (
     select(
-        WikibaseQuantityObservationModel.id,
-        WikibaseQuantityObservationModel.wikibase_id,
+        WikibaseSPARQLQuantityObservationModel.id,
+        WikibaseSPARQLQuantityObservationModel.wikibase_id,
         # pylint: disable-next=not-callable
         func.rank()
         .over(
-            partition_by=WikibaseQuantityObservationModel.wikibase_id,
+            partition_by=WikibaseSPARQLQuantityObservationModel.wikibase_id,
             order_by=[
-                WikibaseQuantityObservationModel.observation_date.desc(),
-                WikibaseQuantityObservationModel.id,
+                WikibaseSPARQLQuantityObservationModel.observation_date.desc(),
+                WikibaseSPARQLQuantityObservationModel.id,
             ],
         )
         .label("rank"),
     )
-    .where((WikibaseQuantityObservationModel.returned_data))
+    .where((WikibaseSPARQLQuantityObservationModel.returned_data))
     .cte("quantity_rank_subquery")
 )
 RC_RANK = (
@@ -114,14 +114,14 @@ def get_sorted_wikibase_query(
                     ),
                 )
                 .join(
-                    WikibaseQuantityObservationModel,
+                    WikibaseSPARQLQuantityObservationModel,
                     isouter=True,
-                    onclause=Q_RANK.c.id == WikibaseQuantityObservationModel.id,
+                    onclause=Q_RANK.c.id == WikibaseSPARQLQuantityObservationModel.id,
                 )
                 .order_by(
-                    WikibaseQuantityObservationModel.total_triples.asc().nulls_first()
+                    WikibaseSPARQLQuantityObservationModel.total_triples.asc().nulls_first()
                     if sort_by.dir == SortDirection.ASC
-                    else WikibaseQuantityObservationModel.total_triples.desc().nulls_last()
+                    else WikibaseSPARQLQuantityObservationModel.total_triples.desc().nulls_last()
                 )
             )
 

@@ -18,8 +18,8 @@ from model.strawberry.output.observation.property_popularity import (
 )
 from model.strawberry.output.observation.quantity import (
     WikibaseAPIQuantityObservationStrawberryModel,
-    WikibaseQuantityAggregateStrawberryModel,
-    WikibaseQuantityObservationStrawberryModel,
+    WikibaseSPARQLQuantityAggregateStrawberryModel,
+    WikibaseSPARQLQuantityObservationStrawberryModel,
 )
 from model.strawberry.output.observation.recent_changes import (
     WikibaseRecentChangesAggregateStrawberryModel,

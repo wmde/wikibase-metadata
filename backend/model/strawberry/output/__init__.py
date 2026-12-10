@@ -3,9 +3,9 @@
 from model.strawberry.output.observation import (
     WikibaseExternalIdentifierAggregateStrawberryModel,
     WikibasePropertyPopularityAggregateCountStrawberryModel,
-    WikibaseQuantityAggregateStrawberryModel,
     WikibaseSoftwareVersionAggregateStrawberryModel,
     WikibaseSoftwareVersionDoubleAggregateStrawberryModel,
+    WikibaseSPARQLQuantityAggregateStrawberryModel,
     WikibaseStatisticsAggregateStrawberryModel,
     WikibaseUserAggregateStrawberryModel,
     WikibaseYearCreatedAggregateStrawberryModel,

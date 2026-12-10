@@ -7,8 +7,8 @@ const testWikibases: WbFragment[] = [
 		category: null,
 		description: 'An Example for the Purposes of Testing',
 		urls: { baseUrl: 'test-wikibase-001.test' },
-		quantityObservations: { mostRecent: null },
 		recentChangesObservations: { mostRecent: null },
+		sparqlQuantityObservations: { mostRecent: null },
 		wikibaseType: 'CLOUD'
 	},
 	{
@@ -17,8 +17,8 @@ const testWikibases: WbFragment[] = [
 		category: 'FICTIONAL_AND_CREATIVE_WORKS',
 		description: null,
 		urls: { baseUrl: 'test-wikibase-002.test' },
-		quantityObservations: { mostRecent: { totalTriples: 14 } },
 		recentChangesObservations: { mostRecent: null },
+		sparqlQuantityObservations: { mostRecent: { totalTriples: 14 } },
 		wikibaseType: 'SUITE'
 	},
 	{
@@ -27,8 +27,8 @@ const testWikibases: WbFragment[] = [
 		category: null,
 		description: null,
 		urls: { baseUrl: 'test-wikibase-003.test' },
-		quantityObservations: { mostRecent: { totalTriples: 1 } },
 		recentChangesObservations: { mostRecent: { botChangeCount: 100, humanChangeCount: null } },
+		sparqlQuantityObservations: { mostRecent: { totalTriples: 1 } },
 		wikibaseType: 'OTHER'
 	},
 	{
@@ -37,8 +37,8 @@ const testWikibases: WbFragment[] = [
 		category: 'TECHNOLOGY_AND_OPEN_SOURCE',
 		description: null,
 		urls: { baseUrl: 'test-wikibase-004.test' },
-		quantityObservations: { mostRecent: { totalTriples: null } },
 		recentChangesObservations: { mostRecent: { botChangeCount: null, humanChangeCount: 31 } },
+		sparqlQuantityObservations: { mostRecent: { totalTriples: null } },
 		wikibaseType: 'SUITE'
 	},
 	{
@@ -47,8 +47,8 @@ const testWikibases: WbFragment[] = [
 		category: null,
 		description: null,
 		urls: { baseUrl: 'test-wikibase-005.test' },
-		quantityObservations: { mostRecent: { totalTriples: 300 } },
 		recentChangesObservations: { mostRecent: { humanChangeCount: 31, botChangeCount: 69 } },
+		sparqlQuantityObservations: { mostRecent: { totalTriples: 300 } },
 		wikibaseType: 'UNKNOWN'
 	}
 ]

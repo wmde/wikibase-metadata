@@ -1,4 +1,4 @@
-"""Test create_quantity_observation"""
+"""Test create_sparql_quantity_observation"""
 
 from urllib.error import HTTPError
 
@@ -6,13 +6,13 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from fetch_data import create_quantity_observation
-from model.database import WikibaseModel, WikibaseQuantityObservationModel
+from fetch_data import create_sparql_quantity_observation
+from model.database import WikibaseModel, WikibaseSPARQLQuantityObservationModel
 from tests.test_schema import test_schema
 from tests.utils import get_mock_context
 
-FETCH_QUANTITY_MUTATION = """mutation MyMutation($wikibaseId: Int!) {
-  fetchQuantityData(wikibaseId: $wikibaseId)
+FETCH_SPARQL_QUANTITY_MUTATION = """mutation MyMutation($wikibaseId: Int!) {
+  fetchSparqlQuantityData(wikibaseId: $wikibaseId)
 }"""
 
 
@@ -38,22 +38,22 @@ async def wikibase_with_sparql_quantity(db_session):
 @pytest.mark.mutation
 @pytest.mark.quantity
 @pytest.mark.sparql
-async def test_create_quantity_observation_success(
+async def test_create_sparql_quantity_observation_success(
     db_session, wikibase_with_sparql_quantity, mocker
 ):
     """Test"""
 
     async with AsyncSession(bind=db_session) as session:
         before = await session.scalar(
-            select(WikibaseQuantityObservationModel).where(
-                WikibaseQuantityObservationModel.wikibase_id
+            select(WikibaseSPARQLQuantityObservationModel).where(
+                WikibaseSPARQLQuantityObservationModel.wikibase_id
                 == wikibase_with_sparql_quantity.id
             )
         )
         assert before is None
 
     mocker.patch(
-        "fetch_data.sparql_data.create_quantity_data_observation.get_sparql_results",
+        "fetch_data.sparql_data.create_sparql_quantity_data_observation.get_sparql_results",
         side_effect=[
             {"results": {"bindings": [{"count": {"value": 1}}]}},  # Properties
             {"results": {"bindings": [{"count": {"value": 2}}]}},  # Items
@@ -63,19 +63,19 @@ async def test_create_quantity_observation_success(
     )
 
     result = await test_schema.execute(
-        FETCH_QUANTITY_MUTATION,
+        FETCH_SPARQL_QUANTITY_MUTATION,
         variable_values={"wikibaseId": wikibase_with_sparql_quantity.id},
         context_value=get_mock_context("test-auth-token"),
     )
 
     assert result.errors is None
     assert result.data is not None
-    assert result.data["fetchQuantityData"]
+    assert result.data["fetchSparqlQuantityData"]
 
     async with AsyncSession(bind=db_session) as session:
         after = await session.scalar(
-            select(WikibaseQuantityObservationModel).where(
-                WikibaseQuantityObservationModel.wikibase_id
+            select(WikibaseSPARQLQuantityObservationModel).where(
+                WikibaseSPARQLQuantityObservationModel.wikibase_id
                 == wikibase_with_sparql_quantity.id
             )
         )
@@ -88,22 +88,22 @@ async def test_create_quantity_observation_success(
 @pytest.mark.asyncio
 @pytest.mark.quantity
 @pytest.mark.sparql
-async def test_create_quantity_observation_failure(
+async def test_create_sparql_quantity_observation_failure(
     db_session, wikibase_with_sparql_quantity, mocker
 ):
     """Test"""
 
     async with AsyncSession(bind=db_session) as session:
         before = await session.scalar(
-            select(WikibaseQuantityObservationModel).where(
-                WikibaseQuantityObservationModel.wikibase_id
+            select(WikibaseSPARQLQuantityObservationModel).where(
+                WikibaseSPARQLQuantityObservationModel.wikibase_id
                 == wikibase_with_sparql_quantity.id
             )
         )
         assert before is None
 
     mocker.patch(
-        "fetch_data.sparql_data.create_quantity_data_observation.get_sparql_results",
+        "fetch_data.sparql_data.create_sparql_quantity_data_observation.get_sparql_results",
         side_effect=[
             {"results": {"bindings": [{"count": {"value": 1}}]}},  # Properties
             {"results": {"bindings": [{"count": {"value": 2}}]}},  # Items
@@ -116,13 +116,13 @@ async def test_create_quantity_observation_failure(
             ),
         ],
     )
-    success = await create_quantity_observation(wikibase_with_sparql_quantity.id)
+    success = await create_sparql_quantity_observation(wikibase_with_sparql_quantity.id)
     assert success is False
 
     async with AsyncSession(bind=db_session) as session:
         after = await session.scalar(
-            select(WikibaseQuantityObservationModel).where(
-                WikibaseQuantityObservationModel.wikibase_id
+            select(WikibaseSPARQLQuantityObservationModel).where(
+                WikibaseSPARQLQuantityObservationModel.wikibase_id
                 == wikibase_with_sparql_quantity.id
             )
         )

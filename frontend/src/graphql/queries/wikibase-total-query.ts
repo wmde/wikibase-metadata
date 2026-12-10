@@ -7,12 +7,12 @@ const totalWikibasesQuery = gql`
 				totalCount
 			}
 		}
-		aggregateQuantity {
-			totalTriples
-		}
 		aggregateRecentChanges {
 			botChangeCount
 			humanChangeCount
+		}
+		aggregateSparqlQuantity {
+			totalTriples
 		}
 	}
 `

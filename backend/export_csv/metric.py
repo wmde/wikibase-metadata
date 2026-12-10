@@ -11,11 +11,11 @@ from model.database import (
     WikibaseAPIQuantityObservationModel,
     WikibaseExternalIdentifierObservationModel,
     WikibaseModel,
-    WikibaseQuantityObservationModel,
     WikibaseRecentChangesObservationModel,
     WikibaseSoftwareVersionModel,
     WikibaseSoftwareVersionObservationModel,
     WikibaseSoftwareModel,
+    WikibaseSPARQLQuantityObservationModel,
     WikibaseURLModel,
 )
 from model.enum import WikibaseType, WikibaseURLType
@@ -124,32 +124,32 @@ def get_metrics_query() -> Select:
 
     sparql_quantity_rank_subquery = (
         select(
-            WikibaseQuantityObservationModel.id,
+            WikibaseSPARQLQuantityObservationModel.id,
             # pylint: disable-next=not-callable
             func.rank()
             .over(
-                partition_by=WikibaseQuantityObservationModel.wikibase_id,
+                partition_by=WikibaseSPARQLQuantityObservationModel.wikibase_id,
                 order_by=[
-                    WikibaseQuantityObservationModel.observation_date.desc(),
-                    WikibaseQuantityObservationModel.id,
+                    WikibaseSPARQLQuantityObservationModel.observation_date.desc(),
+                    WikibaseSPARQLQuantityObservationModel.id,
                 ],
             )
             .label("rank"),
         )
-        .where((WikibaseQuantityObservationModel.returned_data))
+        .where((WikibaseSPARQLQuantityObservationModel.returned_data))
         .subquery()
     )
     most_recent_successful_sparql_q_obs = (
-        select(WikibaseQuantityObservationModel)
+        select(WikibaseSPARQLQuantityObservationModel)
         .join(
             sparql_quantity_rank_subquery,
             onclause=and_(
-                WikibaseQuantityObservationModel.id
+                WikibaseSPARQLQuantityObservationModel.id
                 == sparql_quantity_rank_subquery.c.id,
                 sparql_quantity_rank_subquery.c.rank == 1,
             ),
         )
-        .cte(name="filtered_quantity_observations")
+        .cte(name="filtered_sparql_quantity_observations")
     )
 
     rc_rank_subquery = (

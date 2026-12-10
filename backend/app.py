@@ -195,22 +195,6 @@ async def update_out_of_date_property_observations_endpoint(
     return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
-@app.post("/internal/update_out_of_date_quantity_observations")
-async def update_out_of_date_quantity_observations_endpoint(
-    x_scheduler_token: str = Header(),
-):
-    """Scheduler - Update Out of Date Quantity Observations"""
-
-    if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
-        raise HTTPException(status_code=403, detail="Forbidden")
-
-    from fetch_data import update_out_of_date_quantity_observations
-
-    result = await update_out_of_date_quantity_observations()
-
-    return {"success": result.success, "failure": result.failure, "total": result.total}
-
-
 @app.post("/internal/update_out_of_date_software_observations")
 async def update_out_of_date_software_observations_endpoint(
     x_scheduler_token: str = Header(),
@@ -223,6 +207,22 @@ async def update_out_of_date_software_observations_endpoint(
     from fetch_data import update_out_of_date_software_observations
 
     result = await update_out_of_date_software_observations()
+
+    return {"success": result.success, "failure": result.failure, "total": result.total}
+
+
+@app.post("/internal/update_out_of_date_sparql_quantity_observations")
+async def update_out_of_date_quantity_observations_endpoint(
+    x_scheduler_token: str = Header(),
+):
+    """Scheduler - Update Out of Date SPARQL Quantity Observations"""
+
+    if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
+        raise HTTPException(status_code=403, detail="Forbidden")
+
+    from fetch_data import update_out_of_date_sparql_quantity_observations
+
+    result = await update_out_of_date_sparql_quantity_observations()
 
     return {"success": result.success, "failure": result.failure, "total": result.total}
 

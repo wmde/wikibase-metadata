@@ -34,7 +34,15 @@ export const singleWikibaseQuery = gql`
 				totalExternalIdentifierStatements
 			}
 		}
-		quantityObservations {
+		recentChangesObservations {
+			mostRecent {
+				id
+				observationDate
+				botChangeCount
+				humanChangeCount
+			}
+		}
+		sparqlQuantityObservations {
 			mostRecent {
 				id
 				observationDate
@@ -42,14 +50,6 @@ export const singleWikibaseQuery = gql`
 				totalLexemes
 				totalProperties
 				totalTriples
-			}
-		}
-		recentChangesObservations {
-			mostRecent {
-				id
-				observationDate
-				botChangeCount
-				humanChangeCount
 			}
 		}
 		timeToFirstValueObservations {

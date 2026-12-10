@@ -5,14 +5,14 @@ from datetime import UTC, datetime
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from model.database import WikibaseModel, WikibaseQuantityObservationModel
+from model.database import WikibaseModel, WikibaseSPARQLQuantityObservationModel
 from model.enum import WikibaseType
 from tests.test_schema import test_schema
 from tests.utils import assert_layered_property_value
 
-AGGREGATED_QUANTITY_QUERY = """
+AGGREGATED_SPARQL_QUANTITY_QUERY = """
 query MyQuery($wikibaseFilter: WikibaseFilterInput) {
-  aggregateQuantity(wikibaseFilter: $wikibaseFilter) {
+  aggregateSparqlQuantity(wikibaseFilter: $wikibaseFilter) {
     totalItems
     totalLexemes
     totalProperties
@@ -24,10 +24,10 @@ query MyQuery($wikibaseFilter: WikibaseFilterInput) {
 
 
 @pytest.fixture
-async def wikibases_with_quantity_observation(
+async def wikibases_with_sparql_quantity_observation(
     db_session,
 ):  # pylint: disable=unused-argument
-    """Create a wikibase with a quantity observation for aggregate tests"""
+    """Create a wikibase with a SPARQL quantity observation for aggregate tests"""
     async with AsyncSession(bind=db_session) as session:
         wikibase = WikibaseModel(
             wikibase_name="Aggregate Quantity Test Wikibase",
@@ -41,7 +41,7 @@ async def wikibases_with_quantity_observation(
         await session.flush()
         await session.refresh(wikibase)
 
-        obs = WikibaseQuantityObservationModel()
+        obs = WikibaseSPARQLQuantityObservationModel()
         obs.wikibase_id = wikibase.id
         obs.returned_data = True
         obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
@@ -64,7 +64,7 @@ async def wikibases_with_quantity_observation(
         await session.flush()
         await session.refresh(wikibase_suite)
 
-        suite_obs = WikibaseQuantityObservationModel()
+        suite_obs = WikibaseSPARQLQuantityObservationModel()
         suite_obs.wikibase_id = wikibase_suite.id
         suite_obs.returned_data = True
         suite_obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
@@ -82,36 +82,38 @@ async def wikibases_with_quantity_observation(
 @pytest.mark.agg
 @pytest.mark.quantity
 @pytest.mark.query
-async def test_aggregate_quantity_query(
-    wikibases_with_quantity_observation,
+async def test_aggregate_sparql_quantity_query(
+    wikibases_with_sparql_quantity_observation,
 ):  # pylint: disable=redefined-outer-name, unused-argument
-    """Test Aggregate Quantity Query"""
+    """Test Aggregate SPARQL Quantity Query"""
 
-    obs, suite_obs = wikibases_with_quantity_observation
+    obs, suite_obs = wikibases_with_sparql_quantity_observation
 
-    result = await test_schema.execute(AGGREGATED_QUANTITY_QUERY)
+    result = await test_schema.execute(AGGREGATED_SPARQL_QUANTITY_QUERY)
 
     assert result.errors is None
     assert result.data is not None
 
     expected_total_items = obs.total_items + suite_obs.total_items
     assert_layered_property_value(
-        result.data, ["aggregateQuantity", "totalItems"], expected_total_items
+        result.data, ["aggregateSparqlQuantity", "totalItems"], expected_total_items
     )
     expected_total_lexemes = obs.total_lexemes + suite_obs.total_lexemes
     assert_layered_property_value(
-        result.data, ["aggregateQuantity", "totalLexemes"], expected_total_lexemes
+        result.data, ["aggregateSparqlQuantity", "totalLexemes"], expected_total_lexemes
     )
     expected_total_properties = obs.total_properties + suite_obs.total_properties
     assert_layered_property_value(
-        result.data, ["aggregateQuantity", "totalProperties"], expected_total_properties
+        result.data,
+        ["aggregateSparqlQuantity", "totalProperties"],
+        expected_total_properties,
     )
     expected_total_triples = obs.total_triples + suite_obs.total_triples
     assert_layered_property_value(
-        result.data, ["aggregateQuantity", "totalTriples"], expected_total_triples
+        result.data, ["aggregateSparqlQuantity", "totalTriples"], expected_total_triples
     )
     assert_layered_property_value(
-        result.data, ["aggregateQuantity", "wikibaseCount"], 2
+        result.data, ["aggregateSparqlQuantity", "wikibaseCount"], 2
     )
 
 
@@ -132,13 +134,13 @@ async def test_aggregate_quantity_query(
     ],
 )
 @pytest.mark.user
-async def test_aggregate_quantity_query_filtered(
-    wikibases_with_quantity_observation, exclude: list, expected_count: int
+async def test_aggregate_sparql_quantity_query_filtered(
+    wikibases_with_sparql_quantity_observation, exclude: list, expected_count: int
 ):  # pylint: disable=redefined-outer-name, unused-argument
     """Test Aggregate Quantity Query"""
 
     result = await test_schema.execute(
-        AGGREGATED_QUANTITY_QUERY,
+        AGGREGATED_SPARQL_QUANTITY_QUERY,
         variable_values={"wikibaseFilter": {"wikibaseType": {"exclude": exclude}}},
     )
 
@@ -146,5 +148,5 @@ async def test_aggregate_quantity_query_filtered(
     assert result.data is not None
 
     assert_layered_property_value(
-        result.data, ["aggregateQuantity", "wikibaseCount"], expected_count
+        result.data, ["aggregateSparqlQuantity", "wikibaseCount"], expected_count
     )

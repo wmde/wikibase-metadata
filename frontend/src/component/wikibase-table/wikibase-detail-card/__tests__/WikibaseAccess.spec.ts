@@ -23,8 +23,8 @@ describe('WikibaseAccess', async () => {
 					},
 					apiQuantityObservations: { mostRecent: null },
 					externalIdentifierObservations: { mostRecent: null },
-					quantityObservations: { mostRecent: null },
 					recentChangesObservations: { mostRecent: null },
+					sparqlQuantityObservations: { mostRecent: null },
 					timeToFirstValueObservations: { mostRecent: null },
 					wikibaseType: 'CLOUD'
 				}
@@ -82,8 +82,8 @@ describe('WikibaseAccess', async () => {
 					},
 					apiQuantityObservations: { mostRecent: null },
 					externalIdentifierObservations: { mostRecent: null },
-					quantityObservations: { mostRecent: null },
 					recentChangesObservations: { mostRecent: null },
+					sparqlQuantityObservations: { mostRecent: null },
 					timeToFirstValueObservations: { mostRecent: null },
 					wikibaseType: 'CLOUD'
 				}

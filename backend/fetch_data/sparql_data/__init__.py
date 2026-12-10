@@ -9,6 +9,6 @@ from fetch_data.sparql_data.create_external_identifier_data_observation import (
 from fetch_data.sparql_data.create_property_popularity_data_observation import (
     create_property_popularity_observation,
 )
-from fetch_data.sparql_data.create_quantity_data_observation import (
-    create_quantity_observation,
+from fetch_data.sparql_data.create_sparql_quantity_data_observation import (
+    create_sparql_quantity_observation,
 )

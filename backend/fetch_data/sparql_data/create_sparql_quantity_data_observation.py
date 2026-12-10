@@ -19,24 +19,26 @@ from fetch_data.sparql_data.sparql_queries import (
 )
 from fetch_data.utils import get_wikibase_from_database
 from logger import logger
-from model.database import WikibaseModel, WikibaseQuantityObservationModel
+from model.database import WikibaseModel, WikibaseSPARQLQuantityObservationModel
 
 
-async def create_quantity_observation(wikibase_id: int) -> bool:
-    """Create Quantity Data Observation"""
+async def create_sparql_quantity_observation(wikibase_id: int) -> bool:
+    """Create SPARQL Quantity Data Observation"""
 
-    logger.debug("Quantity: Attempting Observation", extra={"wikibase": wikibase_id})
+    logger.debug(
+        "SPARQL Quantity: Attempting Observation", extra={"wikibase": wikibase_id}
+    )
 
     async with get_async_session() as async_session:
         wikibase: WikibaseModel = await get_wikibase_from_database(
             async_session=async_session,
             wikibase_id=wikibase_id,
-            join_quantity_observations=True,
+            join_sparql_quantity_observations=True,
             require_sparql_endpoint=True,
         )
         sparql_endpoint_url = wikibase.sparql_endpoint_url.url
 
-    observation = await compile_quantity_observation(
+    observation = await compile_sparql_quantity_observation(
         wikibase_id=wikibase_id,
         sparql_endpoint_url=sparql_endpoint_url,
     )
@@ -45,11 +47,11 @@ async def create_quantity_observation(wikibase_id: int) -> bool:
         wikibase = await get_wikibase_from_database(
             async_session=async_session,
             wikibase_id=wikibase_id,
-            join_quantity_observations=True,
+            join_sparql_quantity_observations=True,
             require_sparql_endpoint=True,
         )
 
-        wikibase.quantity_observations.append(observation)
+        wikibase.sparql_quantity_observations.append(observation)
 
         await async_session.commit()
 
@@ -61,13 +63,12 @@ async def create_quantity_observation(wikibase_id: int) -> bool:
     return observation.returned_data
 
 
-async def compile_quantity_observation(
-    wikibase_id: int,
-    sparql_endpoint_url: str,
-) -> WikibaseQuantityObservationModel:
+async def compile_sparql_quantity_observation(
+    wikibase_id: int, sparql_endpoint_url: str
+) -> WikibaseSPARQLQuantityObservationModel:
     """Compile Quantity Observation"""
 
-    observation = WikibaseQuantityObservationModel()
+    observation = WikibaseSPARQLQuantityObservationModel()
     try:
         logger.info("Fetching Property Count", extra={"wikibase": wikibase_id})
         property_count_results = await get_sparql_results(

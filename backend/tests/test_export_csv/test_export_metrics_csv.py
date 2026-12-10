@@ -10,11 +10,11 @@ from export_csv.metric import export_metric_csv
 from model.database import (
     WikibaseAPIQuantityObservationModel,
     WikibaseExternalIdentifierObservationModel,
-    WikibaseQuantityObservationModel,
     WikibaseRecentChangesObservationModel,
     WikibaseSoftwareModel,
     WikibaseSoftwareVersionModel,
     WikibaseSoftwareVersionObservationModel,
+    WikibaseSPARQLQuantityObservationModel,
 )
 from model.enum import WikibaseType, WikibaseSoftwareType
 
@@ -129,7 +129,7 @@ async def wikibases(db_session):  # pylint: disable=too-many-locals, too-many-st
         api_q_obs.total_properties = 1
         session.add(api_q_obs)
 
-        sparql_q_obs = WikibaseQuantityObservationModel()
+        sparql_q_obs = WikibaseSPARQLQuantityObservationModel()
         sparql_q_obs.wikibase_id = primary_wikibase_id
         sparql_q_obs.returned_data = True
         sparql_q_obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)

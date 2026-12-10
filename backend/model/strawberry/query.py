@@ -12,10 +12,10 @@ from model.strawberry.output import (
     WikibaseExternalIdentifierAggregateStrawberryModel,
     WikibaseLanguageAggregateStrawberryModel,
     WikibasePropertyPopularityAggregateCountStrawberryModel,
-    WikibaseQuantityAggregateStrawberryModel,
     WikibaseRecentChangesAggregateStrawberryModel,
     WikibaseSoftwareVersionDoubleAggregateStrawberryModel,
     WikibaseSoftwareStrawberryModel,
+    WikibaseSPARQLQuantityAggregateStrawberryModel,
     WikibaseStatisticsAggregateStrawberryModel,
     WikibaseStrawberryModel,
     WikibaseUserAggregateStrawberryModel,
@@ -25,8 +25,8 @@ from resolvers import (
     get_aggregate_created,
     get_aggregate_external_identifier,
     get_aggregate_property_popularity,
-    get_aggregate_quantity,
     get_aggregate_recent_changes,
+    get_aggregate_sparql_quantity,
     get_aggregate_statistics,
     get_aggregate_users,
     get_aggregate_version,
@@ -154,13 +154,13 @@ class Query:
             wikibase_filter=wikibase_filter,
         )
 
-    @strawberry.field(description="Aggregated Quantity")
+    @strawberry.field(deprecation_reason="Moved to aggregateSparqlQuantity")
     async def aggregate_quantity(
         self, wikibase_filter: Optional[WikibaseFilterInput] = None
-    ) -> WikibaseQuantityAggregateStrawberryModel:
+    ) -> WikibaseSPARQLQuantityAggregateStrawberryModel:
         """Aggregated Quantity"""
 
-        return await get_aggregate_quantity(wikibase_filter)
+        return await self.aggregate_sparql_quantity(wikibase_filter)
 
     @strawberry.field(description="Aggregated Recent Changes")
     async def aggregate_recent_changes(
@@ -201,6 +201,14 @@ class Query:
             page_size=page_size,
             wikibase_filter=wikibase_filter,
         )
+
+    @strawberry.field(description="Aggregated SPARQL Quantity")
+    async def aggregate_sparql_quantity(
+        self, wikibase_filter: Optional[WikibaseFilterInput] = None
+    ) -> WikibaseSPARQLQuantityAggregateStrawberryModel:
+        """Aggregated SPARQL Quantity"""
+
+        return await get_aggregate_sparql_quantity(wikibase_filter)
 
     @strawberry.field(description="Aggregated Statistics")
     async def aggregate_statistics(

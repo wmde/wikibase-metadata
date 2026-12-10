@@ -14,7 +14,7 @@ defineProps<{ wikibase: WbFragment }>()
 			<a :href="wikibase.urls.baseUrl" class="wikibase-title-link">{{ wikibase.title }}</a>
 		</td>
 		<td class="wikibase-table-cell">
-			<LocaleNumber :stat="wikibase.quantityObservations.mostRecent?.totalTriples" />
+			<LocaleNumber :stat="wikibase.sparqlQuantityObservations.mostRecent?.totalTriples" />
 		</td>
 		<td class="wikibase-table-cell">
 			<LocaleNumber :stat="computeTotalEdits(wikibase.recentChangesObservations.mostRecent)" />

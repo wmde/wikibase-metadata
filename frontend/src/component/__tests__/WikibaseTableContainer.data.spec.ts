@@ -46,7 +46,7 @@ vi.mock('@/stores/wikibase-total-store', () => ({
 						0
 					),
 				totalTriples: testWikibases
-					.map((w) => w.quantityObservations.mostRecent)
+					.map((w) => w.sparqlQuantityObservations.mostRecent)
 					.reduce((sum: number, current) => sum + (current?.totalTriples ?? 0), 0)
 			}
 		}
