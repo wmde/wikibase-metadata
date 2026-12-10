@@ -14,7 +14,7 @@ async def test_update_out_of_date_sparql_quantity_observations_success(
     """Test"""
 
     mocker.patch(
-        "fetch_data.sparql_data.create_quantity_data_observation.get_sparql_results",
+        "fetch_data.sparql_data.create_sparql_quantity_data_observation.get_sparql_results",
         side_effect=[],
     )
     result = await update_out_of_date_sparql_quantity_observations()

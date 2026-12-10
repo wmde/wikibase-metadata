@@ -46,7 +46,7 @@ async def test_update_all_sparql_quantity_observations_fail(
         raise RuntimeError
 
     mocker.patch(
-        "fetch_data.sparql_data.create_quantity_data_observation.get_sparql_results",
+        "fetch_data.sparql_data.create_sparql_quantity_data_observation.get_sparql_results",
         side_effect=mockery,
     )
 
@@ -56,7 +56,7 @@ async def test_update_all_sparql_quantity_observations_fail(
     )
     assert result.errors is None
     assert result.data is not None
-    assert result.data.get("updateAllQuantityData") is not None
-    assert result.data["updateAllQuantityData"].get("failure") == 10
-    assert result.data["updateAllQuantityData"].get("success") == 0
-    assert result.data["updateAllQuantityData"].get("total") == 10
+    assert result.data.get("updateAllSparqlQuantityData") is not None
+    assert result.data["updateAllSparqlQuantityData"].get("failure") == 10
+    assert result.data["updateAllSparqlQuantityData"].get("success") == 0
+    assert result.data["updateAllSparqlQuantityData"].get("total") == 10

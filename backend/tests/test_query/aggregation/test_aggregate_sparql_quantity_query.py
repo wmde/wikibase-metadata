@@ -96,22 +96,24 @@ async def test_aggregate_sparql_quantity_query(
 
     expected_total_items = obs.total_items + suite_obs.total_items
     assert_layered_property_value(
-        result.data, ["aggregateQuantity", "totalItems"], expected_total_items
+        result.data, ["aggregateSparqlQuantity", "totalItems"], expected_total_items
     )
     expected_total_lexemes = obs.total_lexemes + suite_obs.total_lexemes
     assert_layered_property_value(
-        result.data, ["aggregateQuantity", "totalLexemes"], expected_total_lexemes
+        result.data, ["aggregateSparqlQuantity", "totalLexemes"], expected_total_lexemes
     )
     expected_total_properties = obs.total_properties + suite_obs.total_properties
     assert_layered_property_value(
-        result.data, ["aggregateQuantity", "totalProperties"], expected_total_properties
+        result.data,
+        ["aggregateSparqlQuantity", "totalProperties"],
+        expected_total_properties,
     )
     expected_total_triples = obs.total_triples + suite_obs.total_triples
     assert_layered_property_value(
-        result.data, ["aggregateQuantity", "totalTriples"], expected_total_triples
+        result.data, ["aggregateSparqlQuantity", "totalTriples"], expected_total_triples
     )
     assert_layered_property_value(
-        result.data, ["aggregateQuantity", "wikibaseCount"], 2
+        result.data, ["aggregateSparqlQuantity", "wikibaseCount"], 2
     )
 
 
@@ -146,5 +148,5 @@ async def test_aggregate_sparql_quantity_query_filtered(
     assert result.data is not None
 
     assert_layered_property_value(
-        result.data, ["aggregateQuantity", "wikibaseCount"], expected_count
+        result.data, ["aggregateSparqlQuantity", "wikibaseCount"], expected_count
     )

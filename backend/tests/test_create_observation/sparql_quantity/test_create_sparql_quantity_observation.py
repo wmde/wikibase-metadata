@@ -12,7 +12,7 @@ from tests.test_schema import test_schema
 from tests.utils import get_mock_context
 
 FETCH_SPARQL_QUANTITY_MUTATION = """mutation MyMutation($wikibaseId: Int!) {
-  fetchSPARQLQuantityData(wikibaseId: $wikibaseId)
+  fetchSparqlQuantityData(wikibaseId: $wikibaseId)
 }"""
 
 
@@ -53,7 +53,7 @@ async def test_create_sparql_quantity_observation_success(
         assert before is None
 
     mocker.patch(
-        "fetch_data.sparql_data.create_quantity_data_observation.get_sparql_results",
+        "fetch_data.sparql_data.create_sparql_quantity_data_observation.get_sparql_results",
         side_effect=[
             {"results": {"bindings": [{"count": {"value": 1}}]}},  # Properties
             {"results": {"bindings": [{"count": {"value": 2}}]}},  # Items
@@ -70,7 +70,7 @@ async def test_create_sparql_quantity_observation_success(
 
     assert result.errors is None
     assert result.data is not None
-    assert result.data["fetchQuantityData"]
+    assert result.data["fetchSparqlQuantityData"]
 
     async with AsyncSession(bind=db_session) as session:
         after = await session.scalar(
@@ -103,7 +103,7 @@ async def test_create_sparql_quantity_observation_failure(
         assert before is None
 
     mocker.patch(
-        "fetch_data.sparql_data.create_quantity_data_observation.get_sparql_results",
+        "fetch_data.sparql_data.create_sparql_quantity_data_observation.get_sparql_results",
         side_effect=[
             {"results": {"bindings": [{"count": {"value": 1}}]}},  # Properties
             {"results": {"bindings": [{"count": {"value": 2}}]}},  # Items

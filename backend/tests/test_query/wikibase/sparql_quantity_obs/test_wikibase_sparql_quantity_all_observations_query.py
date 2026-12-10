@@ -1,4 +1,4 @@
-"""Test Wikibase Most Recent Quantity Observation Query"""
+"""Test Wikibase All SPARQL Quantity Observations"""
 
 from datetime import UTC, datetime
 
@@ -15,12 +15,12 @@ from tests.test_query.wikibase.sparql_quantity_obs.quantity_fragment import (
 from tests.test_schema import test_schema
 from tests.utils import assert_property_value
 
-WIKIBASE_QUANTITY_MOST_RECENT_OBSERVATION_QUERY = """
+WIKIBASE_QUANTITY_ALL_OBSERVATIONS_QUERY = """
 query MyQuery($wikibaseId: Int!) {
   wikibase(wikibaseId: $wikibaseId) {
     id
-    quantityObservations {
-      mostRecent {
+    sparqlQuantityObservations {
+      allObservations {
         ...WikibaseQuantityObservationFragment
       }
     }
@@ -31,9 +31,7 @@ query MyQuery($wikibaseId: Int!) {
 
 
 @pytest.fixture
-async def wikibase_with_quantity_observation(
-    db_session,
-):  # pylint: disable=unused-argument
+async def wikibase_with_two_quantity_observations(db_session):
     """Create a wikibase with two quantity observations"""
     async with AsyncSession(bind=db_session) as session:
         wikibase = WikibaseModel(
@@ -59,23 +57,36 @@ async def wikibase_with_quantity_observation(
         await session.flush()
         await session.refresh(obs1)
 
+        obs2 = WikibaseSPARQLQuantityObservationModel()
+        obs2.wikibase_id = wikibase.id
+        obs2.returned_data = False
+        obs2.observation_date = datetime(2024, 3, 2, tzinfo=UTC)
+        obs2.total_items = 2
+        obs2.total_lexemes = None
+        obs2.total_properties = 1
+        obs2.total_triples = None
+        session.add(obs2)
+        await session.flush()
+        await session.refresh(obs2)
+
         wikibase_id = wikibase.id
         obs1_id = str(obs1.id)
-    return wikibase_id, obs1_id
+        obs2_id = str(obs2.id)
+    return wikibase_id, obs1_id, obs2_id
 
 
 @pytest.mark.asyncio
 @pytest.mark.query
 @pytest.mark.quantity
-async def test_wikibase_quantity_most_recent_observation_query(
-    wikibase_with_quantity_observation,
+async def test_wikibase_quantity_all_observations_query(
+    wikibase_with_two_quantity_observations,
 ):  # pylint: disable=redefined-outer-name
-    """Test Wikibase Most Recent Quantity Observation"""
+    """Test Wikibase All Quantity Observations"""
 
-    wikibase_id, obs1_id = wikibase_with_quantity_observation
+    wikibase_id, obs1_id, obs2_id = wikibase_with_two_quantity_observations
 
     result = await test_schema.execute(
-        WIKIBASE_QUANTITY_MOST_RECENT_OBSERVATION_QUERY,
+        WIKIBASE_QUANTITY_ALL_OBSERVATIONS_QUERY,
         variable_values={"wikibaseId": wikibase_id},
     )
 
@@ -84,8 +95,37 @@ async def test_wikibase_quantity_most_recent_observation_query(
     assert "wikibase" in result.data
     result_wikibase = result.data["wikibase"]
     assert_property_value(result_wikibase, "id", str(wikibase_id))
-    assert "quantityObservations" in result_wikibase
-    assert "mostRecent" in result_wikibase["quantityObservations"]
-    most_recent = result_wikibase["quantityObservations"]["mostRecent"]
+    assert "sparqlQuantityObservations" in result_wikibase
 
-    assert_quantity(most_recent, str(obs1_id), True, 2, 4, 1, 8)
+    assert "allObservations" in result_wikibase["sparqlQuantityObservations"]
+    assert (
+        len(
+            quantity_observation_list := result_wikibase["sparqlQuantityObservations"][
+                "allObservations"
+            ]
+        )
+        == 2
+    )
+
+    for index, (
+        expected_id,
+        expected_returned_data,
+        expected_items,
+        expected_lexemes,
+        expected_properties,
+        expected_triples,
+    ) in enumerate(
+        [
+            (obs1_id, True, 2, 4, 1, 8),
+            (obs2_id, False, 2, None, 1, None),
+        ]
+    ):
+        assert_quantity(
+            quantity_observation_list[index],
+            expected_id,
+            expected_returned_data,
+            expected_items,
+            expected_lexemes,
+            expected_properties,
+            expected_triples,
+        )

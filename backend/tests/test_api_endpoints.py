@@ -33,7 +33,7 @@ OBSERVATION_ENDPOINTS = [
     ),
     (
         "/internal/update_out_of_date_quantity_observations",
-        "update_out_of_date_quantity_observations",
+        "update_out_of_date_sparql_quantity_observations",
     ),
     (
         "/internal/update_out_of_date_software_observations",
