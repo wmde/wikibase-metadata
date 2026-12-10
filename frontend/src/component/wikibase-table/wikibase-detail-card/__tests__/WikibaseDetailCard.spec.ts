@@ -52,6 +52,14 @@ describe('WikibaseDetailCard', async () => {
 					},
 					apiQuantityObservations: { mostRecent: null },
 					externalIdentifierObservations: { mostRecent: null },
+					recentChangesObservations: {
+						mostRecent: {
+							id: '-1',
+							observationDate: new Date(0),
+							botChangeCount: 8,
+							humanChangeCount: 13
+						}
+					},
 					sparqlQuantityObservations: {
 						mostRecent: {
 							id: '-1',
@@ -60,14 +68,6 @@ describe('WikibaseDetailCard', async () => {
 							totalLexemes: 2,
 							totalProperties: 3,
 							totalTriples: 5
-						}
-					},
-					recentChangesObservations: {
-						mostRecent: {
-							id: '-1',
-							observationDate: new Date(0),
-							botChangeCount: 8,
-							humanChangeCount: 13
 						}
 					},
 					timeToFirstValueObservations: {

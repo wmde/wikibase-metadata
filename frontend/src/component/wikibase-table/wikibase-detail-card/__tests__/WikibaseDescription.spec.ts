@@ -20,8 +20,8 @@ describe('WikibaseDescription', async () => {
 					},
 					apiQuantityObservations: { mostRecent: null },
 					externalIdentifierObservations: { mostRecent: null },
-					sparqlQuantityObservations: { mostRecent: null },
 					recentChangesObservations: { mostRecent: null },
+					sparqlQuantityObservations: { mostRecent: null },
 					timeToFirstValueObservations: { mostRecent: null },
 					wikibaseType: 'CLOUD'
 				}
