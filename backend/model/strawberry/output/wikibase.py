@@ -310,7 +310,7 @@ class WikibaseStrawberryModel:
                 (
                     await async_session.scalars(
                         select(WikibaseModel)
-                        .options(joinedload(WikibaseModel.quantity_observations))
+                        .options(joinedload(WikibaseModel.sparql_quantity_observations))
                         .where(WikibaseModel.id == int(self.id))
                     )
                 )
@@ -319,7 +319,7 @@ class WikibaseStrawberryModel:
             )
             return WikibaseObservationSetStrawberryModel.marshal(
                 WikibaseSPARQLQuantityObservationStrawberryModel.marshal(o)
-                for o in model.quantity_observations
+                for o in model.sparql_quantity_observations
             )
 
     @strawberry.field(description="Statistics Data")

@@ -215,7 +215,7 @@ def get_wikibase_with_out_of_date_quantity_obs_query() -> Select[tuple[WikibaseM
     base_query = get_quantity_obs_wikibases_query()
     query = base_query.where(
         not_(
-            WikibaseModel.quantity_observations.any(
+            WikibaseModel.sparql_quantity_observations.any(
                 or_(
                     WikibaseSPARQLQuantityObservationModel.observation_date
                     > (datetime.now(UTC) - timedelta(weeks=1, hours=SAFE_HOUR_MARGIN)),

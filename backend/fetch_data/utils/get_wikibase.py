@@ -16,9 +16,9 @@ async def get_wikibase_from_database(
     join_external_identifier_observations: bool = False,
     join_log_observations: bool = False,
     join_property_popularity_observations: bool = False,
-    join_quantity_observations: bool = False,
     join_recent_changes_observations: bool = False,
     join_software_version_observations: bool = False,
+    join_sparql_quantity_observations: bool = False,
     join_statistics_observations: bool = False,
     join_time_to_first_value_observations: bool = False,
     join_user_observations: bool = False,
@@ -45,12 +45,12 @@ async def get_wikibase_from_database(
         query = query.options(
             joinedload(WikibaseModel.property_popularity_observations)
         )
-    if join_quantity_observations:
-        query = query.options(joinedload(WikibaseModel.quantity_observations))
     if join_recent_changes_observations:
         query = query.options(joinedload(WikibaseModel.recent_changes_observations))
     if join_software_version_observations:
         query = query.options(joinedload(WikibaseModel.software_version_observations))
+    if join_sparql_quantity_observations:
+        query = query.options(joinedload(WikibaseModel.sparql_quantity_observations))
     if join_statistics_observations:
         query = query.options(joinedload(WikibaseModel.statistics_observations))
     if join_time_to_first_value_observations:

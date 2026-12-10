@@ -290,13 +290,6 @@ class WikibaseModel(ModelBase):
     )
     """Property Popularity Observations"""
 
-    quantity_observations: Mapped[list[WikibaseSPARQLQuantityObservationModel]] = (
-        relationship(
-            "WikibaseQuantityObservationModel", back_populates="wikibase", lazy="select"
-        )
-    )
-    """Quantity Observations"""
-
     recent_changes_observations: Mapped[list[WikibaseRecentChangesObservationModel]] = (
         relationship(
             "WikibaseRecentChangesObservationModel",
@@ -314,6 +307,15 @@ class WikibaseModel(ModelBase):
         lazy="select",
     )
     """Software Version Observations"""
+
+    sparql_quantity_observations: Mapped[
+        list[WikibaseSPARQLQuantityObservationModel]
+    ] = relationship(
+        "WikibaseSPARQLQuantityObservationModel",
+        back_populates="wikibase",
+        lazy="select",
+    )
+    """SPARQL Quantity Observations"""
 
     statistics_observations: Mapped[list[WikibaseStatisticsObservationModel]] = (
         relationship(

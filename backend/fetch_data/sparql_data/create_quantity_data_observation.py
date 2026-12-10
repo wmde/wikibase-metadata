@@ -31,7 +31,7 @@ async def create_quantity_observation(wikibase_id: int) -> bool:
         wikibase: WikibaseModel = await get_wikibase_from_database(
             async_session=async_session,
             wikibase_id=wikibase_id,
-            join_quantity_observations=True,
+            join_sparql_quantity_observations=True,
             require_sparql_endpoint=True,
         )
         sparql_endpoint_url = wikibase.sparql_endpoint_url.url
@@ -45,11 +45,11 @@ async def create_quantity_observation(wikibase_id: int) -> bool:
         wikibase = await get_wikibase_from_database(
             async_session=async_session,
             wikibase_id=wikibase_id,
-            join_quantity_observations=True,
+            join_sparql_quantity_observations=True,
             require_sparql_endpoint=True,
         )
 
-        wikibase.quantity_observations.append(observation)
+        wikibase.sparql_quantity_observations.append(observation)
 
         await async_session.commit()
 
