@@ -149,7 +149,7 @@ def get_metrics_query() -> Select:
                 sparql_quantity_rank_subquery.c.rank == 1,
             ),
         )
-        .cte(name="filtered_quantity_observations")
+        .cte(name="filtered_sparql_quantity_observations")
     )
 
     rc_rank_subquery = (

@@ -6,9 +6,11 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from model.database import WikibaseModel, WikibaseSPARQLQuantityObservationModel
-from tests.test_query.wikibase.quantity_obs.assert_quantity import assert_quantity
-from tests.test_query.wikibase.quantity_obs.quantity_fragment import (
-    WIKIBASE_QUANTITY_OBSERVATION_FRAGMENT,
+from tests.test_query.wikibase.sparql_quantity_obs.assert_quantity import (
+    assert_quantity,
+)
+from tests.test_query.wikibase.sparql_quantity_obs.quantity_fragment import (
+    WIKIBASE_SPARQL_QUANTITY_OBSERVATION_FRAGMENT,
 )
 from tests.test_schema import test_schema
 from tests.utils import assert_property_value
@@ -17,7 +19,7 @@ WIKIBASE_QUANTITY_ALL_OBSERVATIONS_QUERY = """
 query MyQuery($wikibaseId: Int!) {
   wikibase(wikibaseId: $wikibaseId) {
     id
-    quantityObservations {
+    sparqlQuantityObservations {
       allObservations {
         ...WikibaseQuantityObservationFragment
       }
@@ -25,7 +27,7 @@ query MyQuery($wikibaseId: Int!) {
   }
 }
 
-""" + WIKIBASE_QUANTITY_OBSERVATION_FRAGMENT
+""" + WIKIBASE_SPARQL_QUANTITY_OBSERVATION_FRAGMENT
 
 
 @pytest.fixture

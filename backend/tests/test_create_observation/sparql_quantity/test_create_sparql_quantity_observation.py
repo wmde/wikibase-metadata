@@ -1,4 +1,4 @@
-"""Test create_quantity_observation"""
+"""Test create_sparql_quantity_observation"""
 
 from urllib.error import HTTPError
 
@@ -11,8 +11,8 @@ from model.database import WikibaseModel, WikibaseSPARQLQuantityObservationModel
 from tests.test_schema import test_schema
 from tests.utils import get_mock_context
 
-FETCH_QUANTITY_MUTATION = """mutation MyMutation($wikibaseId: Int!) {
-  fetchQuantityData(wikibaseId: $wikibaseId)
+FETCH_SPARQL_QUANTITY_MUTATION = """mutation MyMutation($wikibaseId: Int!) {
+  fetchSPARQLQuantityData(wikibaseId: $wikibaseId)
 }"""
 
 
@@ -38,7 +38,7 @@ async def wikibase_with_sparql_quantity(db_session):
 @pytest.mark.mutation
 @pytest.mark.quantity
 @pytest.mark.sparql
-async def test_create_quantity_observation_success(
+async def test_create_sparql_quantity_observation_success(
     db_session, wikibase_with_sparql_quantity, mocker
 ):
     """Test"""
@@ -63,7 +63,7 @@ async def test_create_quantity_observation_success(
     )
 
     result = await test_schema.execute(
-        FETCH_QUANTITY_MUTATION,
+        FETCH_SPARQL_QUANTITY_MUTATION,
         variable_values={"wikibaseId": wikibase_with_sparql_quantity.id},
         context_value=get_mock_context("test-auth-token"),
     )
@@ -88,7 +88,7 @@ async def test_create_quantity_observation_success(
 @pytest.mark.asyncio
 @pytest.mark.quantity
 @pytest.mark.sparql
-async def test_create_quantity_observation_failure(
+async def test_create_sparql_quantity_observation_failure(
     db_session, wikibase_with_sparql_quantity, mocker
 ):
     """Test"""

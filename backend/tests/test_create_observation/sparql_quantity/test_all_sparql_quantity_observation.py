@@ -1,4 +1,4 @@
-"""Test Bulk Quantity Update"""
+"""Test Bulk SPARQL Quantity Update"""
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -7,9 +7,9 @@ from model.database import WikibaseModel
 from tests.test_schema import test_schema
 from tests.utils import get_mock_context
 
-ALL_QUANTITY_DATA_MUTATION = """
+ALL_SPARQL_QUANTITY_DATA_MUTATION = """
 mutation MyMutation {
-  updateAllQuantityData {
+  updateAllSparqlQuantityData {
     failure
     success
     total
@@ -37,7 +37,9 @@ async def ten_wikibases_with_sparql(db_session):
 
 @pytest.mark.asyncio
 @pytest.mark.mutation
-async def test_update_all_quantity_observations_fail(ten_wikibases_with_sparql, mocker):
+async def test_update_all_sparql_quantity_observations_fail(
+    ten_wikibases_with_sparql, mocker
+):
     """Test Weird Error Scenario"""
 
     def mockery(*args, **kwargs):
@@ -49,7 +51,7 @@ async def test_update_all_quantity_observations_fail(ten_wikibases_with_sparql, 
     )
 
     result = await test_schema.execute(
-        ALL_QUANTITY_DATA_MUTATION,
+        ALL_SPARQL_QUANTITY_DATA_MUTATION,
         context_value=get_mock_context("test-auth-token"),
     )
     assert result.errors is None
