@@ -231,6 +231,8 @@ class WikibaseStrawberryModel:
     ) -> WikibaseObservationSetStrawberryModel[
         WikibaseSPARQLQuantityObservationStrawberryModel
     ]:
+        """moved to sparqlQuantityObservations"""
+
         return await self.sparql_quantity_observations()
 
     @strawberry.field(description="Recent Changes Data")
