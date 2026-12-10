@@ -18,11 +18,11 @@ from model.database import (
     WikibaseLogMonthObservationModel,
     WikibaseModel,
     WikibasePropertyPopularityObservationModel,
-    WikibaseQuantityObservationModel,
     WikibaseRecentChangesObservationModel,
     WikibaseSoftwareModel,
     WikibaseSoftwareTagModel,
     WikibaseSoftwareVersionObservationModel,
+    WikibaseSPARQLQuantityObservationModel,
     WikibaseStatisticsObservationModel,
     WikibaseTimeToFirstValueObservationModel,
     WikibaseURLModel,
@@ -75,7 +75,7 @@ LOG_OBS_QUERY = select(WikibaseLogMonthObservationModel).options(
 PP_OBS_QUERY = select(WikibasePropertyPopularityObservationModel).options(
     joinedload(WikibasePropertyPopularityObservationModel.property_count_observations)
 )
-Q_OBS_QUERY = select(WikibaseQuantityObservationModel)
+Q_OBS_QUERY = select(WikibaseSPARQLQuantityObservationModel)
 RC_OBS_QUERY = select(WikibaseRecentChangesObservationModel)
 SV_OBS_QUERY = select(WikibaseSoftwareVersionObservationModel).options(
     joinedload(WikibaseSoftwareVersionObservationModel.software_versions)

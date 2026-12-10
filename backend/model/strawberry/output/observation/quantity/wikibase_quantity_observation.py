@@ -3,7 +3,7 @@
 from typing import Optional
 import strawberry
 
-from model.database import WikibaseQuantityObservationModel
+from model.database import WikibaseSPARQLQuantityObservationModel
 from model.strawberry.output.observation.wikibase_observation import (
     WikibaseObservationStrawberryModel,
 )
@@ -29,7 +29,7 @@ class WikibaseQuantityObservationStrawberryModel(WikibaseObservationStrawberryMo
 
     @classmethod
     def marshal(
-        cls, model: WikibaseQuantityObservationModel
+        cls, model: WikibaseSPARQLQuantityObservationModel
     ) -> "WikibaseQuantityObservationStrawberryModel":
         """Coerce Database Model to Strawberry Model"""
 

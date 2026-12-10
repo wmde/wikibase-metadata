@@ -19,7 +19,7 @@ from fetch_data.sparql_data.sparql_queries import (
 )
 from fetch_data.utils import get_wikibase_from_database
 from logger import logger
-from model.database import WikibaseModel, WikibaseQuantityObservationModel
+from model.database import WikibaseModel, WikibaseSPARQLQuantityObservationModel
 
 
 async def create_quantity_observation(wikibase_id: int) -> bool:
@@ -64,10 +64,10 @@ async def create_quantity_observation(wikibase_id: int) -> bool:
 async def compile_quantity_observation(
     wikibase_id: int,
     sparql_endpoint_url: str,
-) -> WikibaseQuantityObservationModel:
+) -> WikibaseSPARQLQuantityObservationModel:
     """Compile Quantity Observation"""
 
-    observation = WikibaseQuantityObservationModel()
+    observation = WikibaseSPARQLQuantityObservationModel()
     try:
         logger.info("Fetching Property Count", extra={"wikibase": wikibase_id})
         property_count_results = await get_sparql_results(

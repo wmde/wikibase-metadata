@@ -24,9 +24,9 @@ from model.database.wikibase_observation import (
     WikibaseExternalIdentifierObservationModel,
     WikibaseLogMonthObservationModel,
     WikibasePropertyPopularityObservationModel,
-    WikibaseQuantityObservationModel,
     WikibaseRecentChangesObservationModel,
     WikibaseSoftwareVersionObservationModel,
+    WikibaseSPARQLQuantityObservationModel,
     WikibaseStatisticsObservationModel,
     WikibaseTimeToFirstValueObservationModel,
     WikibaseUserObservationModel,
@@ -290,7 +290,7 @@ class WikibaseModel(ModelBase):
     )
     """Property Popularity Observations"""
 
-    quantity_observations: Mapped[list[WikibaseQuantityObservationModel]] = (
+    quantity_observations: Mapped[list[WikibaseSPARQLQuantityObservationModel]] = (
         relationship(
             "WikibaseQuantityObservationModel", back_populates="wikibase", lazy="select"
         )

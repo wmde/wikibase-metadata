@@ -22,9 +22,9 @@ from model.database import (
     WikibaseLogMonthObservationModel,
     WikibaseModel,
     WikibasePropertyPopularityObservationModel,
-    WikibaseQuantityObservationModel,
     WikibaseRecentChangesObservationModel,
     WikibaseSoftwareVersionObservationModel,
+    WikibaseSPARQLQuantityObservationModel,
     WikibaseStatisticsObservationModel,
     WikibaseTimeToFirstValueObservationModel,
     WikibaseUserObservationModel,
@@ -217,11 +217,11 @@ def get_wikibase_with_out_of_date_quantity_obs_query() -> Select[tuple[WikibaseM
         not_(
             WikibaseModel.quantity_observations.any(
                 or_(
-                    WikibaseQuantityObservationModel.observation_date
+                    WikibaseSPARQLQuantityObservationModel.observation_date
                     > (datetime.now(UTC) - timedelta(weeks=1, hours=SAFE_HOUR_MARGIN)),
                     and_(
-                        WikibaseQuantityObservationModel.returned_data,
-                        WikibaseQuantityObservationModel.observation_date
+                        WikibaseSPARQLQuantityObservationModel.returned_data,
+                        WikibaseSPARQLQuantityObservationModel.observation_date
                         > (
                             datetime.now(UTC)
                             - timedelta(weeks=4, hours=SAFE_HOUR_MARGIN)

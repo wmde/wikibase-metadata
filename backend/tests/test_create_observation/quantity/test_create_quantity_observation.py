@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from fetch_data import create_quantity_observation
-from model.database import WikibaseModel, WikibaseQuantityObservationModel
+from model.database import WikibaseModel, WikibaseSPARQLQuantityObservationModel
 from tests.test_schema import test_schema
 from tests.utils import get_mock_context
 
@@ -45,8 +45,8 @@ async def test_create_quantity_observation_success(
 
     async with AsyncSession(bind=db_session) as session:
         before = await session.scalar(
-            select(WikibaseQuantityObservationModel).where(
-                WikibaseQuantityObservationModel.wikibase_id
+            select(WikibaseSPARQLQuantityObservationModel).where(
+                WikibaseSPARQLQuantityObservationModel.wikibase_id
                 == wikibase_with_sparql_quantity.id
             )
         )
@@ -74,8 +74,8 @@ async def test_create_quantity_observation_success(
 
     async with AsyncSession(bind=db_session) as session:
         after = await session.scalar(
-            select(WikibaseQuantityObservationModel).where(
-                WikibaseQuantityObservationModel.wikibase_id
+            select(WikibaseSPARQLQuantityObservationModel).where(
+                WikibaseSPARQLQuantityObservationModel.wikibase_id
                 == wikibase_with_sparql_quantity.id
             )
         )
@@ -95,8 +95,8 @@ async def test_create_quantity_observation_failure(
 
     async with AsyncSession(bind=db_session) as session:
         before = await session.scalar(
-            select(WikibaseQuantityObservationModel).where(
-                WikibaseQuantityObservationModel.wikibase_id
+            select(WikibaseSPARQLQuantityObservationModel).where(
+                WikibaseSPARQLQuantityObservationModel.wikibase_id
                 == wikibase_with_sparql_quantity.id
             )
         )
@@ -121,8 +121,8 @@ async def test_create_quantity_observation_failure(
 
     async with AsyncSession(bind=db_session) as session:
         after = await session.scalar(
-            select(WikibaseQuantityObservationModel).where(
-                WikibaseQuantityObservationModel.wikibase_id
+            select(WikibaseSPARQLQuantityObservationModel).where(
+                WikibaseSPARQLQuantityObservationModel.wikibase_id
                 == wikibase_with_sparql_quantity.id
             )
         )

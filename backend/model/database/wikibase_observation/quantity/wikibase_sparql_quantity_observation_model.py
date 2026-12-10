@@ -10,7 +10,7 @@ from model.database.wikibase_observation.wikibase_observation_model import (
 )
 
 
-class WikibaseQuantityObservationModel(ModelBase, WikibaseObservationModel):
+class WikibaseSPARQLQuantityObservationModel(ModelBase, WikibaseObservationModel):
     """Wikibase Quantity Observation Table"""
 
     __tablename__ = "wikibase_quantity_observation"

@@ -13,7 +13,7 @@ import sqlalchemy as sa
 
 from model.database import (
     WikibaseExternalIdentifierObservationModel,
-    WikibaseQuantityObservationModel,
+    WikibaseSPARQLQuantityObservationModel,
 )
 
 # revision identifiers, used by Alembic.
@@ -53,9 +53,9 @@ def upgrade() -> None:
             WikibaseExternalIdentifierObservationModel.total_url_statements,
         ],
         sa.select(
-            WikibaseQuantityObservationModel.wikibase_id,
-            WikibaseQuantityObservationModel.observation_date,
-            WikibaseQuantityObservationModel.returned_data,
+            WikibaseSPARQLQuantityObservationModel.wikibase_id,
+            WikibaseSPARQLQuantityObservationModel.observation_date,
+            WikibaseSPARQLQuantityObservationModel.returned_data,
             sa.text("total_external_identifier_properties"),
             sa.text("total_external_identifier_statements"),
             sa.text("total_url_properties"),
@@ -72,12 +72,12 @@ def upgrade() -> None:
     op.execute(insert_query)
 
     # Update Quantity to reflect lower expectations
-    update_query = sa.update(WikibaseQuantityObservationModel).values(
+    update_query = sa.update(WikibaseSPARQLQuantityObservationModel).values(
         returned_data=sa.and_(
-            WikibaseQuantityObservationModel.total_items != None,
-            WikibaseQuantityObservationModel.total_lexemes != None,
-            WikibaseQuantityObservationModel.total_properties != None,
-            WikibaseQuantityObservationModel.total_triples != None,
+            WikibaseSPARQLQuantityObservationModel.total_items != None,
+            WikibaseSPARQLQuantityObservationModel.total_lexemes != None,
+            WikibaseSPARQLQuantityObservationModel.total_properties != None,
+            WikibaseSPARQLQuantityObservationModel.total_triples != None,
         )
     )
     op.execute(update_query)

@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from model.database import WikibaseModel, WikibaseQuantityObservationModel
+from model.database import WikibaseModel, WikibaseSPARQLQuantityObservationModel
 from model.enum import WikibaseType
 from tests.test_schema import test_schema
 from tests.utils import assert_layered_property_value
@@ -41,7 +41,7 @@ async def wikibases_with_quantity_observation(
         await session.flush()
         await session.refresh(wikibase)
 
-        obs = WikibaseQuantityObservationModel()
+        obs = WikibaseSPARQLQuantityObservationModel()
         obs.wikibase_id = wikibase.id
         obs.returned_data = True
         obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)
@@ -64,7 +64,7 @@ async def wikibases_with_quantity_observation(
         await session.flush()
         await session.refresh(wikibase_suite)
 
-        suite_obs = WikibaseQuantityObservationModel()
+        suite_obs = WikibaseSPARQLQuantityObservationModel()
         suite_obs.wikibase_id = wikibase_suite.id
         suite_obs.returned_data = True
         suite_obs.observation_date = datetime(2024, 3, 1, tzinfo=UTC)

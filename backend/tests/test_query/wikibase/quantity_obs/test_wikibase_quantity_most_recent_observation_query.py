@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from model.database import WikibaseModel, WikibaseQuantityObservationModel
+from model.database import WikibaseModel, WikibaseSPARQLQuantityObservationModel
 from tests.test_query.wikibase.quantity_obs.assert_quantity import assert_quantity
 from tests.test_query.wikibase.quantity_obs.quantity_fragment import (
     WIKIBASE_QUANTITY_OBSERVATION_FRAGMENT,
@@ -45,7 +45,7 @@ async def wikibase_with_quantity_observation(
         await session.flush()
         await session.refresh(wikibase)
 
-        obs1 = WikibaseQuantityObservationModel()
+        obs1 = WikibaseSPARQLQuantityObservationModel()
         obs1.wikibase_id = wikibase.id
         obs1.returned_data = True
         obs1.observation_date = datetime(2024, 3, 1, tzinfo=UTC)

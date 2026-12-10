@@ -19,7 +19,7 @@ from model.database.wikibase_observation.property import (
 )
 from model.database.wikibase_observation.quantity import (
     WikibaseAPIQuantityObservationModel,
-    WikibaseQuantityObservationModel,
+    WikibaseSPARQLQuantityObservationModel,
 )
 from model.database.wikibase_observation.recent_changes import (
     WikibaseRecentChangesObservationModel,
