@@ -52,7 +52,7 @@ describe('WikibaseDetailCard', async () => {
 					},
 					apiQuantityObservations: { mostRecent: null },
 					externalIdentifierObservations: { mostRecent: null },
-					quantityObservations: {
+					sparqlQuantityObservations: {
 						mostRecent: {
 							id: '-1',
 							observationDate: new Date(0),

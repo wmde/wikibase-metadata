@@ -34,7 +34,7 @@ export const singleWikibaseQuery = gql`
 				totalExternalIdentifierStatements
 			}
 		}
-		quantityObservations {
+		sparqlQuantityObservations {
 			mostRecent {
 				id
 				observationDate

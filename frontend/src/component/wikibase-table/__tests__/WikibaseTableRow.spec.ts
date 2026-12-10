@@ -20,7 +20,7 @@ describe('WikibaseTableRow', async () => {
 					category: null,
 					description: null,
 					urls: { baseUrl: 'wikibase.test' },
-					quantityObservations: { mostRecent: null },
+					sparqlQuantityObservations: { mostRecent: null },
 					recentChangesObservations: { mostRecent: null },
 					wikibaseType: 'UNKNOWN'
 				},
@@ -55,7 +55,7 @@ describe('WikibaseTableRow', async () => {
 					description: 'BEHOLD! A test Wikibase!',
 					category: 'EXPERIMENTAL_AND_PROTOTYPE_PROJECTS',
 					urls: { baseUrl: 'wikibase.test' },
-					quantityObservations: { mostRecent: { totalTriples: 1 } },
+					sparqlQuantityObservations: { mostRecent: { totalTriples: 1 } },
 					recentChangesObservations: { mostRecent: { botChangeCount: 2, humanChangeCount: 3 } }
 				},
 				index: 3
@@ -89,7 +89,7 @@ describe('WikibaseTableRow', async () => {
 					category: null,
 					description: null,
 					urls: { baseUrl: 'wikibase.test' },
-					quantityObservations: { mostRecent: { totalTriples: 1 } },
+					sparqlQuantityObservations: { mostRecent: { totalTriples: 1 } },
 					recentChangesObservations: { mostRecent: { botChangeCount: 2, humanChangeCount: 3 } }
 				},
 				index: 4

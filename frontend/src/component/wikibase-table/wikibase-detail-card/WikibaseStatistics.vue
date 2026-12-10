@@ -13,7 +13,7 @@ defineProps<{ wikibase: SingleWikibaseFragment }>()
 		<v-container class="ma-0 pa-0 stats-container">
 			<WikibaseStatistic
 				label="Total Triples"
-				:value="wikibase.quantityObservations.mostRecent?.totalTriples"
+				:value="wikibase.sparqlQuantityObservations.mostRecent?.totalTriples"
 			/>
 			<WikibaseStatistic
 				v-if="wikibase.recentChangesObservations.mostRecent"
@@ -24,21 +24,21 @@ defineProps<{ wikibase: SingleWikibaseFragment }>()
 				label="Items"
 				:value="
 					wikibase.apiQuantityObservations.mostRecent?.totalItems ??
-					wikibase.quantityObservations.mostRecent?.totalItems
+					wikibase.sparqlQuantityObservations.mostRecent?.totalItems
 				"
 			/>
 			<WikibaseStatistic
 				label="Properties"
 				:value="
 					wikibase.apiQuantityObservations.mostRecent?.totalProperties ??
-					wikibase.quantityObservations.mostRecent?.totalProperties
+					wikibase.sparqlQuantityObservations.mostRecent?.totalProperties
 				"
 			/>
 			<WikibaseStatistic
 				label="Lexemes"
 				:value="
 					wikibase.apiQuantityObservations.mostRecent?.totalLexemes ??
-					wikibase.quantityObservations.mostRecent?.totalLexemes
+					wikibase.sparqlQuantityObservations.mostRecent?.totalLexemes
 				"
 			/>
 			<WikibaseStatistic

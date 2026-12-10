@@ -26,7 +26,7 @@ describe('WikibaseStatistics', async () => {
 							totalExternalIdentifierStatements: 5
 						}
 					},
-					quantityObservations: {
+					sparqlQuantityObservations: {
 						mostRecent: {
 							id: '-1',
 							observationDate: new Date(0),

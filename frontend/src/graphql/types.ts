@@ -66,7 +66,7 @@ export type SingleWikibaseQuery = {
 				totalExternalIdentifierStatements: number | null
 			} | null
 		}
-		quantityObservations: {
+		sparqlQuantityObservations: {
 			mostRecent: {
 				id: string
 				observationDate: Date
@@ -117,7 +117,7 @@ export type SingleWikibaseFragment = {
 			totalExternalIdentifierStatements: number | null
 		} | null
 	}
-	quantityObservations: {
+	sparqlQuantityObservations: {
 		mostRecent: {
 			id: string
 			observationDate: Date
@@ -176,7 +176,7 @@ export type PageWikibasesQuery = {
 			description: string | null
 			wikibaseType: WikibaseType
 			urls: { baseUrl: string }
-			quantityObservations: { mostRecent: { totalTriples: number | null } | null }
+			sparqlQuantityObservations: { mostRecent: { totalTriples: number | null } | null }
 			recentChangesObservations: {
 				mostRecent: { botChangeCount: number | null; humanChangeCount: number | null } | null
 			}
@@ -191,7 +191,7 @@ export type WbFragment = {
 	description: string | null
 	wikibaseType: WikibaseType
 	urls: { baseUrl: string }
-	quantityObservations: { mostRecent: { totalTriples: number | null } | null }
+	sparqlQuantityObservations: { mostRecent: { totalTriples: number | null } | null }
 	recentChangesObservations: {
 		mostRecent: { botChangeCount: number | null; humanChangeCount: number | null } | null
 	}
@@ -201,6 +201,6 @@ export type TotalWikibasesQueryVariables = Exact<{ [key: string]: never }>
 
 export type TotalWikibasesQuery = {
 	wikibaseList: { meta: { totalCount: number } }
-	aggregateQuantity: { totalTriples: number }
+	aggregateSparqlQuantity: { totalTriples: number }
 	aggregateRecentChanges: { botChangeCount: number; humanChangeCount: number }
 }

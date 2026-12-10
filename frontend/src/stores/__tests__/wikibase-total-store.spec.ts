@@ -28,7 +28,7 @@ describe('useWikiTotalStore', async () => {
 	it('reflects query results', async () => {
 		const results: TotalWikibasesQuery = {
 			wikibaseList: { meta: { totalCount: 0 } },
-			aggregateQuantity: { totalTriples: 0 },
+			aggregateSparqlQuantity: { totalTriples: 0 },
 			aggregateRecentChanges: { botChangeCount: 0, humanChangeCount: 0 }
 		}
 		mockOnResult.mockImplementationOnce((fn) => fn({ data: results }))
@@ -44,7 +44,7 @@ describe('useWikiTotalStore', async () => {
 	it('calls load on fetchWikibaseTotal', async () => {
 		const results: TotalWikibasesQuery = {
 			wikibaseList: { meta: { totalCount: 0 } },
-			aggregateQuantity: { totalTriples: 0 },
+			aggregateSparqlQuantity: { totalTriples: 0 },
 			aggregateRecentChanges: { botChangeCount: 0, humanChangeCount: 0 }
 		}
 		mockOnResult.mockImplementationOnce((fn) => fn({ data: results }))

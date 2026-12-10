@@ -23,8 +23,8 @@ vi.mock('@/stores/wikibase-page-store', () => ({
 				meta: { totalCount: testWikibases.length, totalPages: 1 },
 				data: testWikibases.sort(
 					(a, b) =>
-						(b.quantityObservations.mostRecent?.totalTriples ?? 0) -
-						(a.quantityObservations.mostRecent?.totalTriples ?? 0)
+						(b.sparqlQuantityObservations.mostRecent?.totalTriples ?? 0) -
+						(a.sparqlQuantityObservations.mostRecent?.totalTriples ?? 0)
 				)
 			}
 		}
