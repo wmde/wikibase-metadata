@@ -23,7 +23,7 @@ from fetch_data.sparql_data import (
     create_connectivity_observation,
     create_external_identifier_observation,
     create_property_popularity_observation,
-    create_quantity_observation,
+    create_sparql_quantity_observation,
 )
 from logger import logger
 from model.database.wikibase_model import WikibaseModel
@@ -195,38 +195,6 @@ async def update_bulk_property_observations(
     return BulkTaskResult(tasks)
 
 
-async def safe_update_quantity_obs(wikibase_id: int) -> bool:
-    """Waits for available worker, returns success/failure boolean"""
-    async with sem:
-        try:
-            return await create_quantity_observation(wikibase_id)
-        # pylint: disable-next=bare-except
-        except:
-            logger.error(
-                "QuantityDataError",
-                exc_info=True,
-                stack_info=True,
-                extra={"wikibase": wikibase_id},
-            )
-        return False
-
-
-async def update_bulk_quantity_observations(
-    query: Select[tuple[WikibaseModel]],
-) -> BulkTaskResult:
-    """Update Bulk Quantity Observations"""
-
-    wikibases = await get_wikibase_list(query)
-    logger.info(f"Quantity: {len(wikibases)} Wikibases to Update")
-
-    tasks = [
-        asyncio.ensure_future(safe_update_quantity_obs(wiki.id)) for wiki in wikibases
-    ]
-    await asyncio.gather(*tasks)
-
-    return BulkTaskResult(tasks)
-
-
 async def safe_update_recent_changes_obs(wikibase_id: int) -> bool:
     """Waits for available worker, returns success/failure boolean"""
     async with sem:
@@ -286,6 +254,39 @@ async def update_bulk_software_observations(
 
     tasks = [
         asyncio.ensure_future(safe_update_software_obs(wiki.id)) for wiki in wikibases
+    ]
+    await asyncio.gather(*tasks)
+
+    return BulkTaskResult(tasks)
+
+
+async def safe_update_sparql_quantity_obs(wikibase_id: int) -> bool:
+    """Waits for available worker, returns success/failure boolean"""
+    async with sem:
+        try:
+            return await create_sparql_quantity_observation(wikibase_id)
+        # pylint: disable-next=bare-except
+        except:
+            logger.error(
+                "QuantityDataError",
+                exc_info=True,
+                stack_info=True,
+                extra={"wikibase": wikibase_id},
+            )
+        return False
+
+
+async def update_bulk_sparql_quantity_observations(
+    query: Select[tuple[WikibaseModel]],
+) -> BulkTaskResult:
+    """Update Bulk SPARQL Quantity Observations"""
+
+    wikibases = await get_wikibase_list(query)
+    logger.info(f"SPARQL Quantity: {len(wikibases)} Wikibases to Update")
+
+    tasks = [
+        asyncio.ensure_future(safe_update_sparql_quantity_obs(wiki.id))
+        for wiki in wikibases
     ]
     await asyncio.gather(*tasks)
 

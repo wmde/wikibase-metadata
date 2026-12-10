@@ -8,9 +8,9 @@ from fetch_data.bulk.get_out_of_date_wikibase_query import (
     get_wikibase_with_out_of_date_log_first_obs_query,
     get_wikibase_with_out_of_date_log_last_obs_query,
     get_wikibase_with_out_of_date_property_popularity_obs_query,
-    get_wikibase_with_out_of_date_quantity_obs_query,
     get_wikibase_with_out_of_date_recent_changes_obs_query,
     get_wikibase_with_out_of_date_software_obs_query,
+    get_wikibase_with_out_of_date_sparql_quantity_obs_query,
     get_wikibase_with_out_of_date_stats_obs_query,
     get_wikibase_with_out_of_date_time_to_first_value_obs_query,
     get_wikibase_with_out_of_date_user_obs_query,
@@ -21,9 +21,9 @@ from fetch_data.bulk.update_bulk import (
     update_bulk_external_identifier_observations,
     update_bulk_log_observations,
     update_bulk_property_observations,
-    update_bulk_quantity_observations,
     update_bulk_recent_changes_observations,
     update_bulk_software_observations,
+    update_bulk_sparql_quantity_observations,
     update_bulk_stats_observations,
     update_bulk_time_to_first_value_observations,
     update_bulk_user_observations,
@@ -74,13 +74,6 @@ async def update_out_of_date_property_observations() -> BulkTaskResult:
     return await update_bulk_property_observations(query)
 
 
-async def update_out_of_date_quantity_observations() -> BulkTaskResult:
-    """Update Out of Date Quantity Observations"""
-
-    query = get_wikibase_with_out_of_date_quantity_obs_query()
-    return await update_bulk_quantity_observations(query)
-
-
 async def update_out_of_date_recent_changes_observations() -> BulkTaskResult:
     """Update Out of Date Recent Changes Observations"""
 
@@ -93,6 +86,13 @@ async def update_out_of_date_software_observations() -> BulkTaskResult:
 
     query = get_wikibase_with_out_of_date_software_obs_query()
     return await update_bulk_software_observations(query)
+
+
+async def update_out_of_date_sparql_quantity_observations() -> BulkTaskResult:
+    """Update Out of Date SPARQL Quantity Observations"""
+
+    query = get_wikibase_with_out_of_date_sparql_quantity_obs_query()
+    return await update_bulk_sparql_quantity_observations(query)
 
 
 async def update_out_of_date_stats_observations() -> BulkTaskResult:

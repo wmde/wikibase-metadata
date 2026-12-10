@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from fetch_data import create_quantity_observation
+from fetch_data import create_sparql_quantity_observation
 from model.database import WikibaseModel, WikibaseSPARQLQuantityObservationModel
 from tests.test_schema import test_schema
 from tests.utils import get_mock_context
@@ -116,7 +116,7 @@ async def test_create_quantity_observation_failure(
             ),
         ],
     )
-    success = await create_quantity_observation(wikibase_with_sparql_quantity.id)
+    success = await create_sparql_quantity_observation(wikibase_with_sparql_quantity.id)
     assert success is False
 
     async with AsyncSession(bind=db_session) as session:

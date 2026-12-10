@@ -22,10 +22,12 @@ from logger import logger
 from model.database import WikibaseModel, WikibaseSPARQLQuantityObservationModel
 
 
-async def create_quantity_observation(wikibase_id: int) -> bool:
-    """Create Quantity Data Observation"""
+async def create_sparql_quantity_observation(wikibase_id: int) -> bool:
+    """Create SPARQL Quantity Data Observation"""
 
-    logger.debug("Quantity: Attempting Observation", extra={"wikibase": wikibase_id})
+    logger.debug(
+        "SPARQL Quantity: Attempting Observation", extra={"wikibase": wikibase_id}
+    )
 
     async with get_async_session() as async_session:
         wikibase: WikibaseModel = await get_wikibase_from_database(
@@ -36,7 +38,7 @@ async def create_quantity_observation(wikibase_id: int) -> bool:
         )
         sparql_endpoint_url = wikibase.sparql_endpoint_url.url
 
-    observation = await compile_quantity_observation(
+    observation = await compile_sparql_quantity_observation(
         wikibase_id=wikibase_id,
         sparql_endpoint_url=sparql_endpoint_url,
     )
@@ -61,9 +63,8 @@ async def create_quantity_observation(wikibase_id: int) -> bool:
     return observation.returned_data
 
 
-async def compile_quantity_observation(
-    wikibase_id: int,
-    sparql_endpoint_url: str,
+async def compile_sparql_quantity_observation(
+    wikibase_id: int, sparql_endpoint_url: str
 ) -> WikibaseSPARQLQuantityObservationModel:
     """Compile Quantity Observation"""
 

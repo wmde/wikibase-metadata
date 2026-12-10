@@ -109,25 +109,6 @@ def get_property_popularity_obs_wikibases_query() -> Select[tuple[WikibaseModel]
     return query
 
 
-def get_quantity_obs_wikibases_query() -> Select[tuple[WikibaseModel]]:
-    """Query Wikibases that Can Have Quantity Observations"""
-
-    query = select(WikibaseModel).where(
-        and_(
-            WikibaseModel.checked,
-            or_(
-                # pylint: disable-next=singleton-comparison
-                WikibaseModel.wikibase_type == None,
-                WikibaseModel.wikibase_type != WikibaseType.TEST,
-            ),
-            # pylint: disable-next=singleton-comparison
-            WikibaseModel.sparql_endpoint_url.has(WikibaseURLModel.id != None),
-        )
-    )
-
-    return query
-
-
 def get_recent_changes_obs_wikibases_query() -> Select[tuple[WikibaseModel]]:
     """Query Wikibases that Can Have Recent Changes Observations"""
 
@@ -166,6 +147,25 @@ def get_software_obs_wikibases_query() -> Select[tuple[WikibaseModel]]:
             ),
             # pylint: disable-next=singleton-comparison
             WikibaseModel.article_path.has(WikibaseURLModel.id != None),
+        )
+    )
+
+    return query
+
+
+def get_sparql_quantity_obs_wikibases_query() -> Select[tuple[WikibaseModel]]:
+    """Query Wikibases that Can Have SPARQL Quantity Observations"""
+
+    query = select(WikibaseModel).where(
+        and_(
+            WikibaseModel.checked,
+            or_(
+                # pylint: disable-next=singleton-comparison
+                WikibaseModel.wikibase_type == None,
+                WikibaseModel.wikibase_type != WikibaseType.TEST,
+            ),
+            # pylint: disable-next=singleton-comparison
+            WikibaseModel.sparql_endpoint_url.has(WikibaseURLModel.id != None),
         )
     )
 

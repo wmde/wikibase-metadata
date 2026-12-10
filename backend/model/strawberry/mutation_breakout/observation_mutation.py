@@ -9,9 +9,9 @@ from fetch_data import (
     create_external_identifier_observation,
     create_log_observation,
     create_property_popularity_observation,
-    create_quantity_observation,
     create_recent_changes_observation,
     create_software_version_observation,
+    create_sparql_quantity_observation,
     create_special_statistics_observation,
     create_time_to_first_value_observation,
     create_user_observation,
@@ -20,9 +20,9 @@ from fetch_data import (
     update_all_external_identifier_observations,
     update_all_log_observations,
     update_all_property_observations,
-    update_all_quantity_observations,
     update_all_recent_changes_observations,
     update_all_software_observations,
+    update_all_sparql_quantity_observations,
     update_all_stats_observations,
     update_all_time_to_first_value_observations,
     update_all_user_observations,
@@ -137,14 +137,14 @@ class ObservationMutation:
         """Fetch Quantity Data from Specified Wikibase Instance"""
 
         authenticate(info)
-        return await create_quantity_observation(wikibase_id)
+        return await create_sparql_quantity_observation(wikibase_id)
 
     @strawberry.mutation(description="Fetch Quantity Data from All Wikibase Instances")
     async def update_all_quantity_data(self, info: Info) -> BulkTaskResult:
         """Fetch Quantity Data from All Wikibase Instances"""
 
         authenticate(info)
-        return await update_all_quantity_observations()
+        return await update_all_sparql_quantity_observations()
 
     @strawberry.mutation(
         description="Fetch Recent Changes Data from Specified Wikibase Instance"

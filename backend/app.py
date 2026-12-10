@@ -204,9 +204,9 @@ async def update_out_of_date_quantity_observations_endpoint(
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
         raise HTTPException(status_code=403, detail="Forbidden")
 
-    from fetch_data import update_out_of_date_quantity_observations
+    from fetch_data import update_out_of_date_sparql_quantity_observations
 
-    result = await update_out_of_date_quantity_observations()
+    result = await update_out_of_date_sparql_quantity_observations()
 
     return {"success": result.success, "failure": result.failure, "total": result.total}
 

@@ -7,9 +7,9 @@ from fetch_data.bulk.get_wikibase_query import (
     get_external_identifier_obs_wikibases_query,
     get_log_obs_wikibases_query,
     get_property_popularity_obs_wikibases_query,
-    get_quantity_obs_wikibases_query,
     get_recent_changes_obs_wikibases_query,
     get_software_obs_wikibases_query,
+    get_sparql_quantity_obs_wikibases_query,
     get_stats_obs_wikibases_query,
     get_time_to_first_value_obs_wikibases_query,
     get_user_obs_wikibases_query,
@@ -20,9 +20,9 @@ from fetch_data.bulk.update_bulk import (
     update_bulk_external_identifier_observations,
     update_bulk_log_observations,
     update_bulk_property_observations,
-    update_bulk_quantity_observations,
     update_bulk_recent_changes_observations,
     update_bulk_software_observations,
+    update_bulk_sparql_quantity_observations,
     update_bulk_stats_observations,
     update_bulk_time_to_first_value_observations,
     update_bulk_user_observations,
@@ -64,13 +64,6 @@ async def update_all_property_observations() -> BulkTaskResult:
     return await update_bulk_property_observations(query)
 
 
-async def update_all_quantity_observations() -> BulkTaskResult:
-    """Update All Quantity Observations"""
-
-    query = get_quantity_obs_wikibases_query()
-    return await update_bulk_quantity_observations(query)
-
-
 async def update_all_recent_changes_observations() -> BulkTaskResult:
     """Update All Recent Changes Observations"""
 
@@ -83,6 +76,13 @@ async def update_all_software_observations() -> BulkTaskResult:
 
     query = get_software_obs_wikibases_query()
     return await update_bulk_software_observations(query)
+
+
+async def update_all_sparql_quantity_observations() -> BulkTaskResult:
+    """Update All SPARQL Quantity Observations"""
+
+    query = get_sparql_quantity_obs_wikibases_query()
+    return await update_bulk_sparql_quantity_observations(query)
 
 
 async def update_all_stats_observations() -> BulkTaskResult:

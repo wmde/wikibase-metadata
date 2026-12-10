@@ -2,7 +2,7 @@
 
 import pytest
 
-from fetch_data import update_out_of_date_quantity_observations
+from fetch_data import update_out_of_date_sparql_quantity_observations
 
 
 @pytest.mark.asyncio
@@ -17,7 +17,7 @@ async def test_update_out_of_date_quantity_observations_success(
         "fetch_data.sparql_data.create_quantity_data_observation.get_sparql_results",
         side_effect=[],
     )
-    result = await update_out_of_date_quantity_observations()
+    result = await update_out_of_date_sparql_quantity_observations()
     assert result.failure == 1
     assert result.success == 0
     assert result.total == 1
