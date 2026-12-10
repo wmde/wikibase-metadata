@@ -48,6 +48,11 @@ async def run_update_out_of_date_connectivity_observations() -> None:
     await _run_backend_job("update-out-of-date-connectivity-observations")
 
 
+async def run_update_out_of_date_external_identifier_observations() -> None:
+    """Run Update Out Of Date External Identifier Observations"""
+    await _run_backend_job("update-out-of-date-external-identifier-observations")
+
+
 async def run_update_out_of_date_log_first_observations() -> None:
     """Run Update Out Of Date Log First Observations"""
     await _run_backend_job("update-out-of-date-log-first-observations")
@@ -58,19 +63,19 @@ async def run_update_out_of_date_log_last_observations() -> None:
     await _run_backend_job("update-out-of-date-log-last-observations")
 
 
-async def run_update_out_of_date_recent_changes_observations() -> None:
-    """Run Update Out Of Date Recent Changes Observations"""
-    await _run_backend_job("update-out-of-date-recent-changes-observations")
-
-
 async def run_update_out_of_date_property_observations() -> None:
     """Run Update Out Of Date Property Observations"""
     await _run_backend_job("update-out-of-date-property-observations")
 
 
-async def run_update_out_of_date_quantity_observations() -> None:
-    """Run Update Out Of Date Quantity Observations"""
-    await _run_backend_job("update-out-of-date-quantity-observations")
+async def run_update_out_of_date_recent_changes_observations() -> None:
+    """Run Update Out Of Date Recent Changes Observations"""
+    await _run_backend_job("update-out-of-date-recent-changes-observations")
+
+
+async def run_update_out_of_date_sparql_quantity_observations() -> None:
+    """Run Update Out Of Date SPARQL Quantity Observations"""
+    await _run_backend_job("update-out-of-date-sparql-quantity-observations")
 
 
 async def run_update_out_of_date_software_observations() -> None:
@@ -91,8 +96,3 @@ async def run_update_out_of_date_time_to_first_value_observations() -> None:
 async def run_update_out_of_date_user_observations() -> None:
     """Run Update Out Of Date User Observations"""
     await _run_backend_job("update-out-of-date-user-observations")
-
-
-async def run_update_out_of_date_external_identifier_observations() -> None:
-    """Run Update Out Of Date External Identifier Observations"""
-    await _run_backend_job("update-out-of-date-external-identifier-observations")
