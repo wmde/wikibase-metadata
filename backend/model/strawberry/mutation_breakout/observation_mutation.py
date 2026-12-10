@@ -130,21 +130,17 @@ class ObservationMutation:
         authenticate(info)
         return await update_all_property_observations()
 
-    @strawberry.mutation(
-        description="Fetch Quantity Data from Specified Wikibase Instance"
-    )
+    @strawberry.mutation(deprecation_reason="Moved to fetchSparqlQuantityData")
     async def fetch_quantity_data(self, info: Info, wikibase_id: int) -> bool:
         """Fetch Quantity Data from Specified Wikibase Instance"""
 
-        authenticate(info)
-        return await create_sparql_quantity_observation(wikibase_id)
+        return await self.fetch_sparql_quantity_data(info, wikibase_id)
 
-    @strawberry.mutation(description="Fetch Quantity Data from All Wikibase Instances")
+    @strawberry.mutation(deprecation_reason="Moved to updateAllSparqlQuantityData")
     async def update_all_quantity_data(self, info: Info) -> BulkTaskResult:
         """Fetch Quantity Data from All Wikibase Instances"""
 
-        authenticate(info)
-        return await update_all_sparql_quantity_observations()
+        return await self.update_all_sparql_quantity_data(info)
 
     @strawberry.mutation(
         description="Fetch Recent Changes Data from Specified Wikibase Instance"
@@ -163,6 +159,24 @@ class ObservationMutation:
 
         authenticate(info)
         return await update_all_recent_changes_observations()
+
+    @strawberry.mutation(
+        description="Fetch SPARQL Quantity Data from Specified Wikibase Instance"
+    )
+    async def fetch_sparql_quantity_data(self, info: Info, wikibase_id: int) -> bool:
+        """Fetch SPARQL Quantity Data from Specified Wikibase Instance"""
+
+        authenticate(info)
+        return await create_sparql_quantity_observation(wikibase_id)
+
+    @strawberry.mutation(
+        description="Fetch SPARQL Quantity Data from All Wikibase Instances"
+    )
+    async def update_all_sparql_quantity_data(self, info: Info) -> BulkTaskResult:
+        """Fetch SPARQL Quantity Data from All Wikibase Instances"""
+
+        authenticate(info)
+        return await update_all_sparql_quantity_observations()
 
     @strawberry.mutation(description="Fetch Special:Statistics Data")
     async def fetch_statistics_data(self, info: Info, wikibase_id: int) -> bool:
