@@ -16,9 +16,9 @@ from model.strawberry.output.observation import (
     WikibaseLogObservationStrawberryModel,
     WikibaseObservationSetStrawberryModel,
     WikibasePropertyPopularityObservationStrawberryModel,
-    WikibaseQuantityObservationStrawberryModel,
     WikibaseRecentChangesObservationStrawberryModel,
     WikibaseSoftwareVersionObservationStrawberryModel,
+    WikibaseSPARQLQuantityObservationStrawberryModel,
     WikibaseStatisticsObservationStrawberryModel,
     WikibaseTimeToFirstValueObservationStrawberryModel,
     WikibaseUserObservationStrawberryModel,
@@ -67,7 +67,7 @@ class WikibaseStrawberryModel:
         Optional[list[WikibasePropertyPopularityObservationStrawberryModel]]
     ]
     _quantity_observations: strawberry.Private[
-        Optional[list[WikibaseQuantityObservationStrawberryModel]]
+        Optional[list[WikibaseSPARQLQuantityObservationStrawberryModel]]
     ]
     _recent_changes_observations: strawberry.Private[
         Optional[list[WikibaseRecentChangesObservationStrawberryModel]]
@@ -229,7 +229,7 @@ class WikibaseStrawberryModel:
     async def quantity_observations(
         self,
     ) -> WikibaseObservationSetStrawberryModel[
-        WikibaseQuantityObservationStrawberryModel
+        WikibaseSPARQLQuantityObservationStrawberryModel
     ]:
         """Summon Quantity Data on Specific Request"""
 
@@ -250,7 +250,7 @@ class WikibaseStrawberryModel:
                 .one()
             )
             return WikibaseObservationSetStrawberryModel.marshal(
-                WikibaseQuantityObservationStrawberryModel.marshal(o)
+                WikibaseSPARQLQuantityObservationStrawberryModel.marshal(o)
                 for o in model.quantity_observations
             )
 
@@ -470,7 +470,7 @@ class WikibaseStrawberryModel:
             ),
             _quantity_observations=(
                 [
-                    WikibaseQuantityObservationStrawberryModel.marshal(o)
+                    WikibaseSPARQLQuantityObservationStrawberryModel.marshal(o)
                     for o in quantity
                 ]
                 if quantity is not None
