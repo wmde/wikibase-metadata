@@ -422,9 +422,9 @@ class WikibaseStrawberryModel:
         external_identifier = get_preloaded("external_identifier_observations")
         log_month = get_preloaded("log_month_observations")
         property_popularity = get_preloaded("property_popularity_observations")
-        quantity = get_preloaded("quantity_observations")
         recent_changes = get_preloaded("recent_changes_observations")
         software_version = get_preloaded("software_version_observations")
+        sparql_quantity = get_preloaded("sparql_quantity_observations")
         statistics = get_preloaded("statistics_observations")
         time_to_first_value = get_preloaded("time_to_first_value_observations")
         user = get_preloaded("user_observations")
@@ -476,14 +476,6 @@ class WikibaseStrawberryModel:
                 if property_popularity is not None
                 else None
             ),
-            _quantity_observations=(
-                [
-                    WikibaseSPARQLQuantityObservationStrawberryModel.marshal(o)
-                    for o in quantity
-                ]
-                if quantity is not None
-                else None
-            ),
             _recent_changes_observations=(
                 [
                     WikibaseRecentChangesObservationStrawberryModel.marshal(o)
@@ -498,6 +490,14 @@ class WikibaseStrawberryModel:
                     for o in software_version
                 ]
                 if software_version is not None
+                else None
+            ),
+            _sparql_quantity_observations=(
+                [
+                    WikibaseSPARQLQuantityObservationStrawberryModel.marshal(o)
+                    for o in sparql_quantity
+                ]
+                if sparql_quantity is not None
                 else None
             ),
             _statistics_observations=(
