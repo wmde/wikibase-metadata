@@ -6,14 +6,14 @@ from sqlalchemy import Select, and_, select, func
 from data import get_async_session
 from model.database import WikibaseSPARQLQuantityObservationModel
 from model.strawberry.input import WikibaseFilterInput
-from model.strawberry.output import WikibaseQuantityAggregateStrawberryModel
+from model.strawberry.output import WikibaseSPARQLQuantityAggregateStrawberryModel
 from resolvers.util import get_filtered_wikibase_query
 
 
-async def get_aggregate_quantity(
+async def get_aggregate_sparql_quantity(
     wikibase_filter: Optional[WikibaseFilterInput],
-) -> WikibaseQuantityAggregateStrawberryModel:
-    """Get Aggregate Quantity"""
+) -> WikibaseSPARQLQuantityAggregateStrawberryModel:
+    """Get Aggregate SPARQL Quantity"""
 
     total_quantity_query = get_total_quantity_query(wikibase_filter)
 
@@ -26,7 +26,7 @@ async def get_aggregate_quantity(
             wikibase_count,
         ) = (await async_session.execute(total_quantity_query)).one()
 
-        return WikibaseQuantityAggregateStrawberryModel(
+        return WikibaseSPARQLQuantityAggregateStrawberryModel(
             wikibase_count=wikibase_count,
             total_items=total_items or 0,
             total_lexemes=total_lexemes or 0,
