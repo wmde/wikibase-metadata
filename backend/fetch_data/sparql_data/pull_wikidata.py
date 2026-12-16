@@ -52,6 +52,8 @@ async def get_sparql_results(
             await asyncio.sleep(backup_time)
             backup_time = backup_time * backup_time_multiplier
 
+    raise AssertionError("unreachable")
+
 
 class SPARQLResponseMalformed(SPARQLWrapperException):
     """Response Unexpected Format"""

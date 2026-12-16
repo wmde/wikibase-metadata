@@ -63,3 +63,5 @@ async def fetch_api_data(
                 )
                 await asyncio.sleep(wait_time)
                 wait_time *= multiplier
+
+        raise AssertionError("unreachable")

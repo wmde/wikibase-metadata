@@ -75,12 +75,14 @@ async def compile_data_from_url(
                 permanent_link_tag = soup.find(
                     "a", string="To see the page before archival, click here."
                 )
-                return await compile_data_from_url(
+                await compile_data_from_url(
                     async_session,
                     model,
                     override_url=f"https://www.mediawiki.org{permanent_link_tag['href']}",
                     archived=True,
                 )
+
+                return
 
             model.tags = await compile_tag_list(async_session, soup)
             model.description = compile_description(soup)
