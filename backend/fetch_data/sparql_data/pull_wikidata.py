@@ -13,7 +13,7 @@ from SPARQLWrapper.SPARQLExceptions import SPARQLWrapperException
 from logger.get_logger import logger
 
 
-async def get_sparql_results(
+async def get_sparql_results(  # pylint: disable=inconsistent-return-statements
     endpoint_url: str,
     query: str,
     query_name: str,
@@ -51,8 +51,6 @@ async def get_sparql_results(
             )
             await asyncio.sleep(backup_time)
             backup_time = backup_time * backup_time_multiplier
-
-    raise AssertionError("unreachable")
 
 
 class SPARQLResponseMalformed(SPARQLWrapperException):

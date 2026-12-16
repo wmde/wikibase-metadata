@@ -41,7 +41,7 @@ async def update_software_data():
             await async_session.commit()
 
 
-async def compile_data_from_url(
+async def compile_data_from_url( # pylint: disable=inconsistent-return-statements
     async_session: AsyncSession,
     model: WikibaseSoftwareModel,
     override_url: Optional[str] = None,
@@ -75,14 +75,12 @@ async def compile_data_from_url(
                 permanent_link_tag = soup.find(
                     "a", string="To see the page before archival, click here."
                 )
-                await compile_data_from_url(
+                return await compile_data_from_url(
                     async_session,
                     model,
                     override_url=f"https://www.mediawiki.org{permanent_link_tag['href']}",
                     archived=True,
                 )
-
-                return
 
             model.tags = await compile_tag_list(async_session, soup)
             model.description = compile_description(soup)

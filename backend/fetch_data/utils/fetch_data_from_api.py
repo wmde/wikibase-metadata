@@ -11,7 +11,7 @@ class APIError(Exception):
     """API Returned Error"""
 
 
-async def fetch_api_data(
+async def fetch_api_data( # pylint: disable=inconsistent-return-statements
     url: str, initial_wait: float = 8, max_retries: int = 5, multiplier: float = 2.0
 ) -> dict:
     """Fetch API Data with retry logic on request failures."""
@@ -63,5 +63,3 @@ async def fetch_api_data(
                 )
                 await asyncio.sleep(wait_time)
                 wait_time *= multiplier
-
-        raise AssertionError("unreachable")
