@@ -41,7 +41,7 @@ async def update_software_data():
             await async_session.commit()
 
 
-async def compile_data_from_url( # pylint: disable=inconsistent-return-statements
+async def compile_data_from_url(  # pylint: disable=inconsistent-return-statements
     async_session: AsyncSession,
     model: WikibaseSoftwareModel,
     override_url: Optional[str] = None,
