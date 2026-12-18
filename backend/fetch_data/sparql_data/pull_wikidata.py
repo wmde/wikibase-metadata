@@ -13,7 +13,7 @@ from SPARQLWrapper.SPARQLExceptions import SPARQLWrapperException
 from logger.get_logger import logger
 
 
-async def get_sparql_results(
+async def get_sparql_results(  # pylint: disable=inconsistent-return-statements
     endpoint_url: str,
     query: str,
     query_name: str,

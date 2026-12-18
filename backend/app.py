@@ -62,7 +62,7 @@ async def update_missing_script_paths_endpoint(x_scheduler_token: str = Header()
     return await update_missing_script_paths()
 
 
-@app.post("/internal/update_software_data")
+@app.post("/internal/update-software-data")
 async def update_software_data_endpoint(x_scheduler_token: str = Header()):
     """Scheduler - Update Software Data"""
     if x_scheduler_token != os.environ["SCHEDULER_TOKEN"]:
@@ -73,7 +73,7 @@ async def update_software_data_endpoint(x_scheduler_token: str = Header()):
     return await update_software_data()
 
 
-@app.post("/internal/update_out_of_date_cloud_instances")
+@app.post("/internal/update-out-of-date-cloud-instances")
 async def update_out_of_date_cloud_instances_endpoint(
     x_scheduler_token: str = Header(),
 ):
@@ -87,7 +87,7 @@ async def update_out_of_date_cloud_instances_endpoint(
     return await update_out_of_date_cloud_instances()
 
 
-@app.post("/internal/update_missing_sparql_urls")
+@app.post("/internal/update-missing-sparql-urls")
 async def update_missing_sparql_urls_endpoint(x_scheduler_token: str = Header()):
     """Scheduler - Update Missing SparQL URLs"""
 
@@ -99,7 +99,7 @@ async def update_missing_sparql_urls_endpoint(x_scheduler_token: str = Header())
     return await update_missing_sparql_urls()
 
 
-@app.post("/internal/update_out_of_date_api_quantity_observations")
+@app.post("/internal/update-out-of-date-api-quantity-observations")
 async def update_out_of_date_api_quantity_observations_endpoint(
     x_scheduler_token: str = Header(),
 ):
@@ -115,7 +115,7 @@ async def update_out_of_date_api_quantity_observations_endpoint(
     return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
-@app.post("/internal/update_out_of_date_connectivity_observations")
+@app.post("/internal/update-out-of-date-connectivity-observations")
 async def update_out_of_date_connectivity_observations_endpoint(
     x_scheduler_token: str = Header(),
 ):
@@ -131,7 +131,7 @@ async def update_out_of_date_connectivity_observations_endpoint(
     return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
-@app.post("/internal/update_out_of_date_log_first_observations")
+@app.post("/internal/update-out-of-date-log-first-observations")
 async def update_out_of_date_log_first_observations_endpoint(
     x_scheduler_token: str = Header(),
 ):
@@ -147,7 +147,7 @@ async def update_out_of_date_log_first_observations_endpoint(
     return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
-@app.post("/internal/update_out_of_date_log_last_observations")
+@app.post("/internal/update-out-of-date-log-last-observations")
 async def update_out_of_date_log_last_observations_endpoint(
     x_scheduler_token: str = Header(),
 ):
@@ -163,7 +163,7 @@ async def update_out_of_date_log_last_observations_endpoint(
     return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
-@app.post("/internal/update_out_of_date_recent_changes_observations")
+@app.post("/internal/update-out-of-date-recent-changes-observations")
 async def update_out_of_date_recent_changes_observations_endpoint(
     x_scheduler_token: str = Header(),
 ):
@@ -179,7 +179,7 @@ async def update_out_of_date_recent_changes_observations_endpoint(
     return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
-@app.post("/internal/update_out_of_date_property_observations")
+@app.post("/internal/update-out-of-date-property-observations")
 async def update_out_of_date_property_observations_endpoint(
     x_scheduler_token: str = Header(),
 ):
@@ -195,7 +195,7 @@ async def update_out_of_date_property_observations_endpoint(
     return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
-@app.post("/internal/update_out_of_date_quantity_observations")
+@app.post("/internal/update-out-of-date-quantity-observations")
 async def update_out_of_date_quantity_observations_endpoint(
     x_scheduler_token: str = Header(),
 ):
@@ -211,7 +211,7 @@ async def update_out_of_date_quantity_observations_endpoint(
     return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
-@app.post("/internal/update_out_of_date_software_observations")
+@app.post("/internal/update-out-of-date-software-observations")
 async def update_out_of_date_software_observations_endpoint(
     x_scheduler_token: str = Header(),
 ):
@@ -227,7 +227,7 @@ async def update_out_of_date_software_observations_endpoint(
     return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
-@app.post("/internal/update_out_of_date_stats_observations")
+@app.post("/internal/update-out-of-date-stats-observations")
 async def update_out_of_date_stats_observations_endpoint(
     x_scheduler_token: str = Header(),
 ):
@@ -243,7 +243,7 @@ async def update_out_of_date_stats_observations_endpoint(
     return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
-@app.post("/internal/update_out_of_date_time_to_first_value_observations")
+@app.post("/internal/update-out-of-date-time-to-first-value-observations")
 async def update_out_of_date_time_to_first_value_observations_endpoint(
     x_scheduler_token: str = Header(),
 ):
@@ -259,7 +259,7 @@ async def update_out_of_date_time_to_first_value_observations_endpoint(
     return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
-@app.post("/internal/update_out_of_date_user_observations")
+@app.post("/internal/update-out-of-date-user-observations")
 async def update_out_of_date_user_observations_endpoint(
     x_scheduler_token: str = Header(),
 ):
@@ -275,7 +275,7 @@ async def update_out_of_date_user_observations_endpoint(
     return {"success": result.success, "failure": result.failure, "total": result.total}
 
 
-@app.post("/internal/update_out_of_date_external_identifier_observations")
+@app.post("/internal/update-out-of-date-external-identifier-observations")
 async def update_out_of_date_external_identifier_observations_endpoint(
     x_scheduler_token: str = Header(),
 ):

@@ -12,47 +12,47 @@ client = TestClient(app)
 
 OBSERVATION_ENDPOINTS = [
     (
-        "/internal/update_out_of_date_connectivity_observations",
+        "/internal/update-out-of-date-connectivity-observations",
         "update_out_of_date_connectivity_observations",
     ),
     (
-        "/internal/update_out_of_date_log_first_observations",
+        "/internal/update-out-of-date-log-first-observations",
         "update_out_of_date_log_first_observations",
     ),
     (
-        "/internal/update_out_of_date_log_last_observations",
+        "/internal/update-out-of-date-log-last-observations",
         "update_out_of_date_log_last_observations",
     ),
     (
-        "/internal/update_out_of_date_recent_changes_observations",
+        "/internal/update-out-of-date-recent-changes-observations",
         "update_out_of_date_recent_changes_observations",
     ),
     (
-        "/internal/update_out_of_date_property_observations",
+        "/internal/update-out-of-date-property-observations",
         "update_out_of_date_property_observations",
     ),
     (
-        "/internal/update_out_of_date_quantity_observations",
+        "/internal/update-out-of-date-quantity-observations",
         "update_out_of_date_quantity_observations",
     ),
     (
-        "/internal/update_out_of_date_software_observations",
+        "/internal/update-out-of-date-software-observations",
         "update_out_of_date_software_observations",
     ),
     (
-        "/internal/update_out_of_date_stats_observations",
+        "/internal/update-out-of-date-stats-observations",
         "update_out_of_date_stats_observations",
     ),
     (
-        "/internal/update_out_of_date_time_to_first_value_observations",
+        "/internal/update-out-of-date-time-to-first-value-observations",
         "update_out_of_date_time_to_first_value_observations",
     ),
     (
-        "/internal/update_out_of_date_user_observations",
+        "/internal/update-out-of-date-user-observations",
         "update_out_of_date_user_observations",
     ),
     (
-        "/internal/update_out_of_date_external_identifier_observations",
+        "/internal/update-out-of-date-external-identifier-observations",
         "update_out_of_date_external_identifier_observations",
     ),
 ]
