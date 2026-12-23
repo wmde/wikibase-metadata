@@ -484,7 +484,7 @@ async def test_add_wikibase_opted_out_stores_only_necessary_data(
         assert wikibase.country is None
         assert wikibase.region is None
         assert wikibase.category is None
-        assert wikibase.wikibase_type is None
+        assert wikibase.wikibase_type == WikibaseType.SUITE
         assert wikibase.reuse is False
 
         assert wikibase.article_path is None

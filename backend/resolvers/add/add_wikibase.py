@@ -80,7 +80,7 @@ async def add_wikibase(wikibase_input: WikibaseInput) -> WikibaseStrawberryModel
             organization=wikibase_input.organization if opted_in else None,
             country=wikibase_input.country if opted_in else None,
             region=wikibase_input.region if opted_in else None,
-            wikibase_type=wikibase_input.wikibase_type if opted_in else None,
+            wikibase_type=wikibase_input.wikibase_type,
             base_url=clean_base_url,
             article_path=(
                 clean_up_url(
